@@ -32,6 +32,7 @@ Lire `docs/etat.md`, `docs/pistes.md`, `A-FAIRE.md` et `docs/erreurs.md`, puis r
 - Une question précise à la fois, une génération à la fois, en partant du présent.
 - Par couple : mariage, puis naissances, puis décès.
 - Consulter « Déjà cherché » avant toute recherche. Y noter aussi les recherches vides, en disant laquelle : lu en entier, lu en partie, pas en ligne, accès restreint, erreur du site.
+- Recherche vide dans un index : noter la date et le nom exact de la collection ; la refaire quand la collection est mise à jour.
 - Avant d'écrire « rien » pour un moteur de recherche, refaire une recherche dont le résultat est connu.
 - Acte introuvable : chercher ceux des frères et sœurs.
 - Question à la famille : la poser avant de montrer un nom, une légende ou une réponse possible. Un nom reconnu ensuite est un souvenir suggéré : le noter comme tel.
