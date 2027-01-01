@@ -10,6 +10,7 @@ Les scripts sont dans `template/tools/`. Ils n'ont besoin que de Node.js et ont 
 | `node tools/data.mjs backup` | Copie `donnees.js` dans `sauvegardes/` |
 | `node tools/apply.mjs <modification.mjs>` | Sauvegarde, modifie, contrôle, et restaure si le contrôle échoue |
 | `node tools/blind.mjs S1 S2` ou `<nombre>` | Prépare une relecture à l'aveugle |
+| `node tools/booklet.mjs <livret.html>` | Contrôle un livret, puis produit son PDF ; avec `--check`, le contrôle seul |
 
 ## Ce que `check` refuse
 
@@ -58,6 +59,27 @@ Identifiants : `I12` pour une personne, `S34` pour une source, `P5` pour un lieu
 - Donnez au relecteur la liste et le dossier d'images, pas le chemin de la clé. Rien ne l'empêche techniquement de l'ouvrir : l'aveugle repose sur la consigne.
 - Supprimez ensuite les copies, qui restent dans le dossier temporaire du système.
 
+## Le livret
+
+`booklet.mjs` lit un livret écrit en HTML, comme [`livret.exemple.html`](../template/livret.exemple.html). Chaque phrase qui contient un fait porte ses sources et son niveau :
+
+```html
+<span class="f" data-s="S1" data-l="proven">Jean naît à Villefictive le 12 mars 1850.</span>
+```
+
+Un texte sans fait familial (titre, question, légende de mise en page) porte la classe `free`.
+
+- **Il refuse** tout autre texte, titres compris, une source inconnue, un niveau inconnu, un fait « prouvé » sans acte, une image absente, un script, une image ou une feuille de style en ligne, et une page de hauteur fixe.
+- **Il produit** `controle.md` : les hypothèses d'abord, puis les textes déclarés `free`, puis toutes les phrases avec leur source.
+- **Il imprime** le PDF avec Edge ou Chrome, sans ouvrir de fenêtre, et signale une page qui déborde ou un nombre de pages qui n'est pas un multiple de 4. Si `pdfimages` est installé, il signale aussi les images de moins de 300 points par pouce.
+
+Ses limites :
+
+- Il vérifie qu'une source est citée, pas qu'elle dit la même chose. C'est à vous de le relire dans `controle.md`.
+- Un fait déclaré `free` par erreur passe : relisez aussi cette liste.
+- Il ne signale ni les personnes vivantes, ni une lignée incertaine.
+- Le PDF a été produit sous Windows seulement. Ailleurs, indiquez au besoin le chemin du navigateur dans `BOOKLET_BROWSER`.
+
 ## Tests
 
-Depuis la racine de ce dépôt : `node --test tests/tools.test.mjs`. Ils utilisent la famille fictive, dans un dossier temporaire.
+Depuis la racine de ce dépôt : `node --test tests/tools.test.mjs tests/booklet.test.mjs`. Ils utilisent la famille fictive, dans un dossier temporaire.

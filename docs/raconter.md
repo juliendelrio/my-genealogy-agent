@@ -2,13 +2,13 @@
 
 Un récit, un livret, un exposé ou un film rend les recherches vivantes. Il rend aussi une erreur plus convaincante. Ces règles servent à raconter **sans dépasser les preuves**.
 
-Plusieurs idées viennent d'un [prompt partagé sur X par mstockton](https://x.com/mstockton/status/2138996407268675816) (en anglais), reprises avec nos mots. **Rien ici n'a encore été éprouvé.**
+Plusieurs idées viennent d'un [prompt partagé sur X par mstockton](https://x.com/mstockton/status/2138996407268675816) (en anglais), reprises avec nos mots. Un premier livret a été mis en page dans le projet d'origine ; **le reste n'a pas encore été éprouvé.**
 
 Dans le modèle, le skill `raconter` suit ces étapes, en [session courte ou longue](demarrer.md#session-courte-ou-session-longue).
 
 ## Avant d'écrire
 
-1. **Interroger la famille d'abord.** Un récit montré trop tôt suggère des souvenirs (voir [Interroger la famille](methode.md#interroger-la-famille)).
+1. **Interroger la famille d'abord.** Un récit montré trop tôt suggère des souvenirs (voir [Interroger la famille](methode.md#interroger-la-famille)). Relire d'abord les questions restées sans réponse, et les poser avant que quiconque voie le récit : il peut souffler la réponse, même dans sa liste de questions ouvertes. Sans réponse possible, retirer ce qui la soufflerait.
 2. **Demander** à qui le récit s'adresse, quelles personnes vivantes peuvent être nommées ou montrées, ce que la famille ne souhaite pas voir, et comment se prononcent les noms.
 3. **Faire l'inventaire** : les personnes et leurs liens, le niveau de preuve de chaque fait, les images vraiment lisibles. L'agent propose ensuite un plan, que vous validez avant qu'il écrive.
 4. **Choisir une seule histoire**, avec peu de personnages. Partir d'un acte qui pose une question, remonter dans le temps, puis revenir à cet acte à la fin.
@@ -38,15 +38,17 @@ Reprendre dans le tableau les identifiants des sources (`S1`, `S2`). Quand une s
 - Montrer le doute aussi à l'image : trait plein pour un lien prouvé, pointillé pour une hypothèse, et une marque distincte pour un témoignage. Expliquer ce code au début.
 - Ne pas générer, restaurer, coloriser ni animer un visage ou un document. S'il n'existe pas de photo, le dire.
 - Légender honnêtement les images d'époque. Si une photo ne montre ni la famille ni sa maison, la légende le dit : une carte postale du village passe vite pour une photo de famille.
-- Finir par les questions ouvertes, et demander aux proches s'ils ont des photos ou des papiers.
+- Finir par les questions ouvertes, sans y glisser de réponse possible, et demander aux proches s'ils ont des photos ou des papiers.
 
 ## Avant de partager
 
 Un récit contient des noms, des lieux et parfois des personnes vivantes : relire [Vie privée](vie-privee.md). Vérifier aussi les conditions de réutilisation de chaque image, et noter son origine.
 
-## Piste : un petit livre imprimé
+## Un petit livre imprimé
 
-**Idée à expérimenter plus tard.** Un livret d'une vingtaine de pages sur **une seule personne** de l'arbre, avec une idée par double page. Choisir quelqu'un qui a plusieurs actes et au moins un souvenir de famille, pas forcément l'ancêtre le plus ancien.
+**À l'essai.** Un premier livret A5 de 20 pages a été produit en PDF dans le projet d'origine, sous Windows. Aucun n'a encore été envoyé à un imprimeur.
+
+Un livret d'une vingtaine de pages sur **une seule personne** de l'arbre, avec une idée par double page. Choisir quelqu'un qui a plusieurs actes et au moins un souvenir de famille, pas forcément l'ancêtre le plus ancien.
 
 ### Ce qu'on peut y mettre
 
@@ -74,6 +76,19 @@ L'agent produit un PDF à partir du texte et d'un modèle de mise en page : une 
 | Fichiers | Intérieur et couverture, souvent séparés, et un PDF léger pour la famille |
 
 Un acte entier est peu lisible en A5 : le montrer en petit, avec la ligne importante agrandie à côté.
+
+### Le fabriquer avec `booklet.mjs`
+
+Le modèle contient un [livret fictif](../template/livret.exemple.html) de quatre pages et un [outil de contrôle](outils.md#le-livret) :
+
+1. Copier l'exemple dans `recits/<sujet>/livret.html`.
+2. Écrire chaque phrase avec ses sources et son niveau.
+3. Lancer `node tools/booklet.mjs recits/<sujet>/livret.html --check` : l'outil refuse une phrase sans source et produit le tableau de contrôle.
+4. Une fois le texte validé, relancer sans `--check` pour obtenir le PDF.
+
+**Regarder chaque page du PDF.** Dans le premier essai, une page de hauteur fixe coupait le texte trop long sans aucune alerte. Il faut une hauteur minimale, puis comparer le nombre de pages prévu et obtenu ; l'outil le fait.
+
+Ce PDF convient pour relire ou imprimer chez soi. Il n'a **ni fond perdu ni couverture séparée** : à ajouter si l'imprimeur les demande.
 
 ### Les étapes
 

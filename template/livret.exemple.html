@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- Fictional family. Copy to recits/<subject>/livret.html, then: node tools/booklet.mjs recits/<subject>/livret.html -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Livret fictif</title>
+<style>
+  @page { size: 148mm 210mm; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 11pt/1.5 Georgia, serif; color: #222; }
+  /* One section per page. Keep min-height: a fixed height would hide text that is too long. */
+  section { min-height: 209mm; padding: 18mm 15mm; break-after: page; }
+  section:last-child { break-after: auto; }
+  h1 { font-size: 24pt; margin: 50mm 0 6mm; }
+  h2 { font-size: 16pt; margin: 0 0 8mm; }
+  .f[data-l="testimony"] { border-bottom: 1px dotted #888; }
+  .f[data-l="hypothesis"] { border-bottom: 1px dashed #888; }
+  .free { color: #555; }
+</style>
+</head>
+<body>
+<section>
+  <h1><span class="f" data-s="S1" data-l="proven">Jean MODÈLE</span></h1>
+  <p class="free">Un petit livre pour la famille</p>
+</section>
+<section>
+  <h2 class="free">Sa naissance</h2>
+  <p><span class="f" data-s="S1" data-l="proven">Jean naît à Villefictive le 12 mars 1850, à six heures.</span></p>
+  <p><span class="f" data-s="S1" data-l="proven">Un voisin, Luc TÉMOIN, est présent à la déclaration.</span></p>
+</section>
+<section>
+  <h2 class="free">Ses parents</h2>
+  <p><span class="f" data-s="S1" data-l="proven">Son père s'appelle Paul MODÈLE.</span>
+  <span class="f" data-s="S2" data-l="hypothesis">Anne EXEMPLE est probablement sa mère.</span></p>
+  <p><span class="f" data-s="S2" data-l="testimony">D'après Zoé MODÈLE, Paul et Anne se seraient mariés vers 1848.</span></p>
+  <p class="free">Souligné en pointillés : un témoignage. En tirets : une hypothèse.</p>
+</section>
+<section>
+  <h2 class="free">Ce que nous ne savons pas</h2>
+  <p class="free">Avez-vous des photos, des lettres ou des souvenirs à partager ?</p>
+</section>
+</body>
+</html>

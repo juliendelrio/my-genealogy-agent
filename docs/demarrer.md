@@ -57,6 +57,7 @@ Après une session longue, ouvrez `A-FAIRE.md` : la partie « En attente de l'hu
 - **Longue ne veut pas dire rapide.** Toujours une vue à la fois, avec les mêmes contrôles.
 - **Pour un récit**, l'agent prépare le texte et son tableau de contrôle. La mise en forme attend votre validation.
 - **Avant de vous absenter**, connectez-vous aux sites utiles et répondez aux questions de départ.
+- **Avec plusieurs sessions en même temps**, répartissez les sites avant de partir : un site, une seule session. Chacune tient sa propre liste d'attente.
 - **L'agent peut s'arrêter trop tôt** malgré la consigne, ou parce que votre quota est atteint. Relancez-le ; dans Claude Code, `/loop /rechercher longue` peut le faire pour vous.
 
 Ces deux modes sont nouveaux et n'ont pas encore été éprouvés. Commencez par des sessions courtes.
