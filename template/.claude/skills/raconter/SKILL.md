@@ -14,11 +14,17 @@ Suivre « Récits » et « Vie privée » dans `CLAUDE.md`. Ne faire aucune nouv
 
 Écrire dans `recits/<sujet>/`, ignoré par Git.
 
+## Ce que ce skill sait produire
+
+Un **carnet de notes généalogiques** : une note par page, un document, des phrases courtes et sourcées. Le nommer ainsi dès la couverture ; ne pas le présenter comme le récit d'une vie.
+
+Si l'humain veut un livre ou un film qui raconte une histoire : lui dire que ce n'est pas encore éprouvé, et travailler d'abord un plan avec lui. En mode long, noter la demande dans « En attente de l'humain ».
+
 ## Étapes
 
 1. **Inventaire** : personnes et liens, niveau de preuve de chaque fait, images vraiment lisibles.
 2. **Questions à l'humain** : à qui le récit s'adresse, qui peut être nommé ou montré, ce qu'il faut éviter, comment se prononcent les noms, si la famille a déjà été interrogée. Relire dans `A-FAIRE.md` et `docs/pistes.md` les questions à la famille restées sans réponse, et signaler celles que le récit pourrait souffler.
-3. **Plan** : une seule histoire, peu de personnages, les actes sur lesquels elle repose.
+3. **Plan** : une seule personne ou une seule histoire, peu de personnages, les actes sur lesquels elle repose.
 4. **Texte**, avec le tableau de contrôle : chaque phrase, l'identifiant de sa source, son niveau. Pour un livret : copier `livret.exemple.html` dans `recits/<sujet>/livret.html`, puis `node tools/booklet.mjs <fichier> --check`. Ne déclarer `free` que ce qui ne contient aucun fait.
 5. **Liste des hypothèses** du récit et ce sur quoi elles reposent.
 6. **Mise en forme**, seulement après validation du texte et du tableau par l'humain. Pour un livret : la même commande sans `--check`, puis regarder chaque page du PDF.

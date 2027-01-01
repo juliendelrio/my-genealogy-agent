@@ -2,7 +2,7 @@
 
 Un récit, un livret, un exposé ou un film rend les recherches vivantes. Il rend aussi une erreur plus convaincante. Ces règles servent à raconter **sans dépasser les preuves**.
 
-Plusieurs idées viennent d'un [prompt partagé sur X par mstockton](https://x.com/mstockton/status/2138996407268675816) (en anglais), reprises avec nos mots. Un premier livret a été mis en page dans le projet d'origine ; **le reste n'a pas encore été éprouvé.**
+Plusieurs idées viennent d'un [prompt partagé sur X par mstockton](https://x.com/mstockton/status/2138996407268675816) (en anglais), reprises avec nos mots. Un premier carnet a été mis en page dans le projet d'origine ; **le reste n'a pas encore été éprouvé.**
 
 Dans le modèle, le skill `raconter` suit ces étapes, en [session courte ou longue](demarrer.md#session-courte-ou-session-longue).
 
@@ -44,11 +44,13 @@ Reprendre dans le tableau les identifiants des sources (`S1`, `S2`). Quand une s
 
 Un récit contient des noms, des lieux et parfois des personnes vivantes : relire [Vie privée](vie-privee.md). Vérifier aussi les conditions de réutilisation de chaque image, et noter son origine.
 
-## Un petit livre imprimé
+## Un carnet de notes généalogiques
 
-**À l'essai.** Un premier livret A5 de 20 pages a été produit en PDF dans le projet d'origine, sous Windows. Aucun n'a encore été envoyé à un imprimeur.
+**À l'essai.** Une note par page, un document, des phrases courtes et sourcées. Un premier carnet A5 de 20 pages a été produit en PDF dans le projet d'origine, sous Windows. Il n'a pas encore été envoyé à un imprimeur.
 
-Un livret d'une vingtaine de pages sur **une seule personne** de l'arbre, avec une idée par double page. Choisir quelqu'un qui a plusieurs actes et au moins un souvenir de famille, pas forcément l'ancêtre le plus ancien.
+Son premier lecteur l'a trouvé très réussi, mais y a vu un carnet de notes, pas un livre qui raconte une histoire. C'est l'avis d'une seule personne, mais il compte : **nommer le résultat pour ce qu'il est**, dès la couverture.
+
+Un carnet d'une vingtaine de pages sur **une seule personne** de l'arbre, avec une note par page. Choisir quelqu'un qui a plusieurs actes et au moins un souvenir de famille, pas forcément l'ancêtre le plus ancien.
 
 ### Ce qu'on peut y mettre
 
@@ -77,9 +79,9 @@ L'agent produit un PDF à partir du texte et d'un modèle de mise en page : une 
 
 Un acte entier est peu lisible en A5 : le montrer en petit, avec la ligne importante agrandie à côté.
 
-### Le fabriquer avec `booklet.mjs`
+### Fabriquer un carnet avec `booklet.mjs`
 
-Le modèle contient un [livret fictif](../template/livret.exemple.html) de quatre pages et un [outil de contrôle](outils.md#le-livret) :
+Le modèle contient un [carnet fictif](../template/livret.exemple.html) de quatre pages et un [outil de contrôle](outils.md#le-livret) :
 
 1. Copier l'exemple dans `recits/<sujet>/livret.html`.
 2. Écrire chaque phrase avec ses sources et son niveau.
@@ -100,9 +102,15 @@ Ce PDF convient pour relire ou imprimer chez soi. Il n'a **ni fond perdu ni couv
 
 L'imprimeur ou le service en ligne reçoit tout le contenu. L'agent prépare les fichiers ; c'est l'humain qui vérifie la confidentialité, obtient l'accord des personnes vivantes citées, envoie et commande.
 
+## Piste : un livre qui raconte
+
+**Idée pour plus tard.** Un livre qui raconte l'histoire d'une personne, du début à la fin, et non une suite de notes. Il demande d'abord un plan, à travailler avec l'humain. Les règles de preuve resteront les mêmes.
+
 ## Piste : un film commenté
 
 **Idée à expérimenter plus tard.** À partir des recherches, l'agent écrirait un documentaire d'une dizaine de minutes : les vrais actes à l'écran, la ligne utile éclairée, et une voix qui raconte.
+
+Le même risque existe que pour le carnet : des actes montrés l'un après l'autre donnent des notes filmées, pas une histoire. Décider d'abord lequel des deux on veut ; pour une histoire, commencer aussi par un plan.
 
 - **Premier essai envisagé** : une minute, un seul acte, un zoom lent et un soulignement.
 - **Outil envisagé** : [Remotion](https://www.remotion.dev/docs), qui fabrique une vidéo à partir de code. La voix demande un outil à part ; sa qualité en français et sur les noms propres reste à tester.

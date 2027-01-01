@@ -61,7 +61,7 @@ Identifiants : `I12` pour une personne, `S34` pour une source, `P5` pour un lieu
 
 ## Le livret
 
-`booklet.mjs` lit un livret écrit en HTML, comme [`livret.exemple.html`](../template/livret.exemple.html). Chaque phrase qui contient un fait porte ses sources et son niveau :
+`booklet.mjs` lit un livret écrit en HTML, comme [`livret.exemple.html`](../template/livret.exemple.html). L'exemple donne un **carnet de notes généalogiques**, pas un livre qui raconte une histoire (voir [Raconter](raconter.md#un-carnet-de-notes-généalogiques)). Chaque phrase qui contient un fait porte ses sources et son niveau :
 
 ```html
 <span class="f" data-s="S1" data-l="proven">Jean naît à Villefictive le 12 mars 1850.</span>
