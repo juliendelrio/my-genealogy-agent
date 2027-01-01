@@ -15,7 +15,7 @@ Pour essayer sans rien installer, voir la [version courte](version-courte.md).
 3. Copiez `donnees.exemple.js` vers `donnees.js`, lancez `node tools/data.mjs check` pour vérifier l'installation, puis remplacez la famille fictive par la vôtre (voir [Outils](outils.md)).
 4. Relisez `CLAUDE.md` et adaptez-le : ces règles seront lues à chaque session. Choisissez notamment si l'agent garde [une copie des documents ou seulement leur référence](methode.md#garder-une-copie-ou-seulement-la-référence) ; sinon, il vous le demandera.
 
-Par défaut, `.gitignore` exclut `Sources/`, `donnees.js`, les deux documents générés, `edits/` (vos fichiers de modification) et `recits/`. Ces fichiers n'ont alors **aucune sauvegarde par Git** : prévoyez-en une autre. Si votre dépôt est privé et que vous voulez les suivre, retirez ces lignes en connaissance de cause.
+Par défaut, `.gitignore` exclut `Sources/`, `donnees.js`, les deux documents générés, `edits/` (vos fichiers de modification), `recits/` et `index/`. Ces fichiers n'ont alors **aucune sauvegarde par Git** : prévoyez-en une autre. Si votre dépôt est privé et que vous voulez les suivre, retirez ces lignes en connaissance de cause.
 
 **Cela ne rend pas le dépôt partageable.** `A-FAIRE.md` et, dans `docs/`, `etat.md`, `pistes.md`, `ou-chercher.md`, `courriers.md` et `erreurs.md` sont suivis par Git et contiendront eux aussi des noms et des lieux. Les skills de sites que vous créerez aussi.
 

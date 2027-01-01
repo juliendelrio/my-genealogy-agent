@@ -87,12 +87,34 @@ Le projet d'origine demandait de garder une copie de chaque acte lu, après avoi
 
 - Transcrire fidèlement. Marquer `[illisible]` ou `[incertain : Modèle / Modelle]` dès la première lecture.
 - Si vous connaissez déjà le nom attendu, transcrire d'abord, comparer ensuite. Sinon, on lit ce qu'on espère lire.
-- Dans un recensement, remplacer chaque guillemet de répétition (ou « idem ») par le mot qu'il répète, entre crochets : « [tisserand] ». C'est surtout utile pour le métier et l'employeur. Si on ne sait pas quel mot est répété, écrire `[incertain]`.
+- Dans un recensement, remplacer chaque guillemet de répétition (ou « idem ») par le mot qu'il répète, entre crochets, avec la ligne où ce mot est écrit en toutes lettres : « [tisserand, l. 12] ». Relire d'abord cette ligne : si elle est mal lue, toutes celles qui en dépendent sont fausses. C'est surtout utile pour le métier et l'employeur. Si on ne sait pas quel mot est répété, écrire `[incertain]`.
 - Dans une liste ou un tableau en PDF, se servir du texte extrait pour trouver la page, puis lire la ligne **sur l'image de la page**. L'extraction peut décaler une colonne et donner la date de naissance du voisin. Ne retenir ni écarter personne sur le texte seul. Avec les outils Poppler : `pdftotext -table` pour chercher, `pdftoppm -r 300 -png` pour produire l'image.
 - Contrôler chaque nom propre avec les signatures, la marge et, si possible, un second acte.
 - Écrire la date telle qu'elle est en toutes lettres avant de la convertir en chiffres.
 - Garder les variantes d'orthographe. Désigner les femmes par leur nom de naissance.
 - Ne jamais modifier l'original : travailler sur une copie.
+
+## Faire l'index d'un village
+
+Relever tous les habitants d'un recensement permet de retrouver des voisins, des témoins ou des cousins sans rouvrir le registre. **C'est un index, pas une preuve** : rouvrir la vue avant d'enregistrer un fait.
+
+1. **Choisir une liste assez ancienne** pour que tous les habitants soient nés il y a plus de 110 ans. Sinon, l'agent vous demande avant de commencer.
+2. **Faire deux lectures séparées**, toutes les deux sur des bandes agrandies. La seconde part de la dernière ligne et remonte, sans connaître la première. Elle garde les numéros de ligne, laisse les « d° » et les guillemets tels quels, et n'accorde pas un nom avec ceux des lignes voisines.
+3. **Comparer les deux lectures par un script**, ligne par ligne. Le modèle n'en fournit pas : l'agent l'écrit.
+4. **Agrandir chaque écart**, puis trancher ou laisser `[incertain]`.
+5. **Comparer le nombre de lignes** au total imprimé sur le recensement.
+6. **Croiser avec les témoins** des actes déjà lus : leur âge sert de contrôle indépendant.
+
+L'index reste dans le dossier `index/` du projet, ignoré par Git. Ne le publiez pas sans vérifier les conditions du service d'archives.
+
+**Essayé une seule fois**, sur un village de quelques centaines d'habitants, à l'écriture lisible. Sur un millier de cases (nom, prénom, année), les deux lectures différaient 21 fois : 13 erreurs de la première lecture, faite sans agrandir, 1 de la seconde, faite sur des bandes agrandies trois fois, et 7 cas restés en doute. Environ trois lignes sur quatre n'avaient ni écart ni doute.
+
+- Une erreur typique : un nom mal orthographié dans la liste, « corrigé » d'après les voisins sans le dire.
+- Les lieux de naissance sont nettement moins sûrs que les noms.
+- Les écarts ont été tranchés par une IA, pas par une personne. Une erreur commune aux deux lectures reste invisible.
+- On ne sait pas ce qui a aidé, de l'agrandissement ou du sens de lecture : les deux n'ont pas été essayés séparément.
+
+L'idée vient d'un [article de Steve Little](https://vibegenealogy.ai/p/build-searchable-census-index-with-ai) (en anglais, en partie payant ; seule la partie gratuite a été lue).
 
 ## Écarter les homonymes
 
