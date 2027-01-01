@@ -8,7 +8,8 @@ Plusieurs idées viennent d'un [prompt partagé sur X par mstockton](https://x.c
 
 1. **Interroger la famille d'abord.** Un récit montré trop tôt suggère des souvenirs (voir [Interroger la famille](methode.md#interroger-la-famille)).
 2. **Demander** à qui le récit s'adresse, quelles personnes vivantes peuvent être nommées ou montrées, ce que la famille ne souhaite pas voir, et comment se prononcent les noms.
-3. **Choisir une seule histoire**, avec peu de personnages. Partir d'un acte qui pose une question, remonter dans le temps, puis revenir à cet acte à la fin.
+3. **Faire l'inventaire** : les personnes et leurs liens, le niveau de preuve de chaque fait, les images vraiment lisibles. L'agent propose ensuite un plan, que vous validez avant qu'il écrive.
+4. **Choisir une seule histoire**, avec peu de personnages. Partir d'un acte qui pose une question, remonter dans le temps, puis revenir à cet acte à la fin.
 
 ## Le tableau de contrôle
 
@@ -22,13 +23,19 @@ Avant toute mise en forme, l'agent remplit une ligne par phrase, et vous la vér
 
 Une phrase sans source est retirée. Une phrase sur un ancêtre situé au-dessus d'une hypothèse doit garder ce doute : [une lignée vaut son lien le plus faible](methode.md#une-lignée-vaut-son-lien-le-plus-faible).
 
+Reprendre dans le tableau les identifiants des sources (`S1`, `S2`). Quand une source ou un niveau de preuve change, l'agent cherche cet identifiant et signale les phrases à revoir.
+
+À la fin, l'agent donne aussi la **liste des « probablement »** : chaque hypothèse du récit, et ce sur quoi elle repose. Ce sont les passages à relire en premier.
+
 ## Pendant l'écriture
 
 - Garder les mots du doute : « probablement », « d'après sa petite-fille ». Ne pas les enlever pour faire une plus belle phrase.
 - N'inventer ni pensée, ni émotion, ni météo, ni dialogue. Poser deux faits côte à côte suffit souvent.
+- Ne pas faire se rencontrer deux personnes sans preuve. Si les actes les placent seulement au même endroit au même moment, dire exactement cela.
 - Décrire ce qui se voit sur l'acte : une correction, une signature hésitante, une note en marge.
 - Montrer le doute aussi à l'image : trait plein pour un lien prouvé, pointillé pour une hypothèse, et une marque distincte pour un témoignage. Expliquer ce code au début.
 - Ne pas générer, restaurer, coloriser ni animer un visage ou un document. S'il n'existe pas de photo, le dire.
+- Légender honnêtement les images d'époque. Si une photo ne montre ni la famille ni sa maison, la légende le dit : une carte postale du village passe vite pour une photo de famille.
 - Finir par les questions ouvertes, et demander aux proches s'ils ont des photos ou des papiers.
 
 ## Avant de partager
