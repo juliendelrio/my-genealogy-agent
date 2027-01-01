@@ -18,7 +18,7 @@ Suivre « Récits » et « Vie privée » dans `CLAUDE.md`. Ne faire aucune nouv
 
 Un **carnet de notes généalogiques** : une note par page, un document, des phrases courtes et sourcées. Le nommer ainsi dès la couverture ; ne pas le présenter comme le récit d'une vie.
 
-Si l'humain veut un livre ou un film qui raconte une histoire : lui dire que ce n'est pas encore éprouvé, et travailler d'abord un plan avec lui. En mode long, noter la demande dans « En attente de l'humain ».
+Si l'humain veut un **livre qui raconte une histoire** : lui dire que ce n'est pas encore éprouvé, puis suivre [`livre.md`](livre.md), en commençant par le plan et un seul chapitre. Pour un film : pas éprouvé non plus, travailler d'abord un plan avec lui. En mode long, noter la demande dans « En attente de l'humain ».
 
 ## Étapes
 

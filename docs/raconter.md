@@ -104,7 +104,15 @@ L'imprimeur ou le service en ligne reçoit tout le contenu. L'agent prépare les
 
 ## Piste : un livre qui raconte
 
-**Idée pour plus tard.** Un livre qui raconte l'histoire d'une personne, du début à la fin, et non une suite de notes. Il demande d'abord un plan, à travailler avec l'humain. Les règles de preuve resteront les mêmes.
+**Proposé, pas encore essayé.** Le carnet montre des documents, une note par page. Le livre se lit d'un trait : un texte suivi, des chapitres, et les documents au service de l'histoire. Les règles de preuve restent les mêmes.
+
+1. **Choisir le fil.** Une lignée, pas tout l'arbre, en cinq à huit chapitres. Une question posée par les actes court d'un bout à l'autre : pourquoi ce départ, comment ce métier s'est perdu. L'enfant d'un chapitre devient le personnage du suivant. Garder les chapitres pour ceux qui ont au moins trois actes parlants. Sans question, faire plutôt un carnet.
+2. **Valider un plan avant d'écrire**, une ligne par chapitre : la scène d'ouverture et sa source, ce qui change dans la vie de la personne, le contexte et sa source, ce qu'on ignore, le lien avec la suite.
+3. **Ouvrir chaque chapitre sur une scène tirée d'un acte**, dont chaque détail se retrouve dans la transcription. N'ajouter du contexte que s'il touche cette personne, avec sa propre source. Dire ce qu'on ne sait pas **à l'endroit où le lecteur se le demande**, pas seulement à la fin.
+4. **Essayer un seul chapitre.** Un proche le lit à voix haute, puis raconte ce qu'il a retenu. S'il cite des dates et non une histoire, revoir le plan.
+5. **Ne jamais le mettre à jour automatiquement.** Après une découverte, l'agent propose les phrases à revoir et vous validez. La page de titre porte la date de l'édition.
+
+Le détail est dans le fichier [`livre.md`](../template/.claude/skills/raconter/livre.md) du skill `raconter`.
 
 ## Piste : un film commenté
 
