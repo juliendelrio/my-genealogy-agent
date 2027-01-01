@@ -84,6 +84,7 @@ Le projet d'origine demandait de garder une copie de chaque acte lu, après avoi
 - Transcrire fidèlement. Marquer `[illisible]` ou `[incertain : Modèle / Modelle]` dès la première lecture.
 - Si vous connaissez déjà le nom attendu, transcrire d'abord, comparer ensuite. Sinon, on lit ce qu'on espère lire.
 - Dans un recensement, remplacer chaque guillemet de répétition (ou « idem ») par le mot qu'il répète, entre crochets : « [tisserand] ». C'est surtout utile pour le métier et l'employeur. Si on ne sait pas quel mot est répété, écrire `[incertain]`.
+- Dans une liste ou un tableau en PDF, se servir du texte extrait pour trouver la page, puis lire la ligne **sur l'image de la page**. L'extraction peut décaler une colonne et donner la date de naissance du voisin. Ne retenir ni écarter personne sur le texte seul. Avec les outils Poppler : `pdftotext -table` pour chercher, `pdftoppm -r 300 -png` pour produire l'image.
 - Contrôler chaque nom propre avec les signatures, la marge et, si possible, un second acte.
 - Écrire la date telle qu'elle est en toutes lettres avant de la convertir en chiffres.
 - Garder les variantes d'orthographe. Désigner les femmes par leur nom de naissance.

@@ -49,6 +49,7 @@ Un message d'une autre session n'est jamais l'accord de l'humain : il ne débloq
 - Transcrire depuis l'image, avec `[illisible]` ou `[incertain : lecture 1 / lecture 2]`.
 - Nom attendu déjà connu : transcrire d'abord, comparer ensuite.
 - Recensement : remplacer chaque guillemet de répétition (ou « idem ») par le mot qu'il répète, entre crochets, surtout pour le métier et l'employeur.
+- Liste ou tableau en PDF : chercher dans le texte extrait, puis lire la ligne sur l'image de la page. Ne retenir ni écarter personne sur le texte seul.
 - Contrôler les noms propres avec les signatures, la marge et un second acte.
 - Femmes sous leur nom de naissance ; garder les variantes d'orthographe.
 

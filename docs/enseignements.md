@@ -16,6 +16,7 @@ Constats tirés d'un projet réel, généralisés pour ne rien révéler de la f
 - **Les noms propres mal lus sont l'erreur la plus fréquente.** Un nom rare se confirme sur deux actes.
 - Dates converties trop vite, ou prises dans la table au lieu de l'acte.
 - Acte voisin transcrit à la place du bon.
+- Liste en PDF lue dans le texte extrait : une colonne était décalée d'une ligne, et la bonne personne a failli être écartée. Lire la ligne sur l'image de la page.
 - Lecture présentée comme sûre alors qu'elle ne l'était pas.
 - Guillemets de répétition d'un recensement recopiés sans les expliquer : le métier et l'employeur d'une personne sont passés inaperçus. La règle qui en découle (voir [Méthode](methode.md#lire-et-transcrire)) est nouvelle, pas encore éprouvée.
 
@@ -58,6 +59,7 @@ Constats tirés d'un projet réel, généralisés pour ne rien révéler de la f
 - **Laisser l'humain choisir, site par site**, quand les conditions limitent les outils automatiques (voir [Sources](sources.md#quand-les-conditions-limitent-les-outils-automatiques)). Règle nouvelle aussi.
 - **Contrôler un récit phrase par phrase**, avec la source et le niveau de preuve de chacune, avant de le mettre en forme (voir [Raconter](raconter.md)). Pour un livret, un [outil](outils.md#le-livret) fait ce contrôle. La même page note une idée à expérimenter plus tard : un film commenté.
 - **Deux modes de session** : courte, l'agent s'arrête dès qu'il a besoin de l'humain ; longue, il met les blocages de côté et continue (voir [Démarrer](demarrer.md#session-courte-ou-session-longue)).
+- **Distinguer le carnet du récit.** Un premier carnet imprimable, avec une note sourcée par page, a plu à son premier lecteur, mais il ne racontait pas une histoire. L'annoncer comme un carnet dès la couverture (voir [Raconter](raconter.md#un-carnet-de-notes-généalogiques)).
 
 ## Les limites des agents
 
