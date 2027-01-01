@@ -4,6 +4,8 @@ Un récit, un livret, un exposé ou un film rend les recherches vivantes. Il ren
 
 Plusieurs idées viennent d'un [prompt partagé sur X par mstockton](https://x.com/mstockton/status/2138996407268675816) (en anglais), reprises avec nos mots. **Rien ici n'a encore été éprouvé.**
 
+Dans le modèle, le skill `raconter` suit ces étapes, en [session courte ou longue](demarrer.md#session-courte-ou-session-longue).
+
 ## Avant d'écrire
 
 1. **Interroger la famille d'abord.** Un récit montré trop tôt suggère des souvenirs (voir [Interroger la famille](methode.md#interroger-la-famille)).

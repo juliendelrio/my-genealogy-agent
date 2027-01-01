@@ -56,6 +56,7 @@ Constats tirés d'un projet réel, généralisés pour ne rien révéler de la f
 - **Interroger sans souffler la réponse**, transcrire avant de comparer au nom attendu, préciser la sorte de recherche vide, et écrire toujours ce qui ne colle pas (voir [Méthode](methode.md)). Ces règles viennent d'être ajoutées.
 - **Laisser l'humain choisir, site par site**, quand les conditions limitent les outils automatiques (voir [Sources](sources.md#quand-les-conditions-limitent-les-outils-automatiques)). Règle nouvelle aussi.
 - **Contrôler un récit phrase par phrase**, avec la source et le niveau de preuve de chacune, avant de le mettre en forme (voir [Raconter](raconter.md)). La même page note deux idées à expérimenter plus tard : un petit livre imprimé et un film commenté.
+- **Deux modes de session** : courte, l'agent s'arrête dès qu'il a besoin de l'humain ; longue, il met les blocages de côté et continue (voir [Démarrer](demarrer.md#session-courte-ou-session-longue)).
 
 ## Les limites des agents
 
