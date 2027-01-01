@@ -15,7 +15,7 @@ Pour essayer sans rien installer, voir la [version courte](version-courte.md).
 3. Copiez `donnees.exemple.js` vers `donnees.js`, lancez `node tools/data.mjs check` pour vérifier l'installation, puis remplacez la famille fictive par la vôtre (voir [Outils](outils.md)).
 4. Relisez `CLAUDE.md` et adaptez-le : ces règles seront lues à chaque session. Choisissez notamment si l'agent garde [une copie des documents ou seulement leur référence](methode.md#garder-une-copie-ou-seulement-la-référence) ; sinon, il vous le demandera.
 
-Par défaut, `.gitignore` exclut `Sources/`, `donnees.js`, les deux documents générés et `edits/` (vos fichiers de modification). Ces fichiers n'ont alors **aucune sauvegarde par Git** : prévoyez-en une autre. Si votre dépôt est privé et que vous voulez les suivre, retirez ces lignes en connaissance de cause.
+Par défaut, `.gitignore` exclut `Sources/`, `donnees.js`, les deux documents générés, `edits/` (vos fichiers de modification) et `recits/`. Ces fichiers n'ont alors **aucune sauvegarde par Git** : prévoyez-en une autre. Si votre dépôt est privé et que vous voulez les suivre, retirez ces lignes en connaissance de cause.
 
 **Cela ne rend pas le dépôt partageable.** `A-FAIRE.md` et, dans `docs/`, `etat.md`, `pistes.md`, `ou-chercher.md`, `courriers.md` et `erreurs.md` sont suivis par Git et contiendront eux aussi des noms et des lieux. Les skills de sites que vous créerez aussi.
 
@@ -34,6 +34,32 @@ Commencez petit, avec une seule question :
 Ensuite, avancez une génération à la fois, en partant du présent. Pour chaque couple, cherchez d'abord le mariage : il nomme en général les quatre parents. Puis les naissances, puis les décès.
 
 En fin de session, demandez un bilan (skill `bilan`). Il sert à ne pas refaire les mêmes erreurs.
+
+## Session courte ou session longue
+
+Deux skills lancent le travail : `rechercher` pour l'arbre, `raconter` pour les récits. Chacun a deux modes :
+
+| | Courte (par défaut) | Longue |
+|---|---|---|
+| Besoin de vous | L'agent s'arrête et demande | Il le note et passe à la piste suivante |
+| Fin | Question résolue ou premier blocage | Vous l'arrêtez, ou plus rien ne peut avancer sans vous |
+| Message d'une autre session | Il le traite | Il le traite, puis reprend où il en était |
+
+```text
+/rechercher courte Qui sont les parents de Jean MODÈLE ?
+/rechercher longue
+/raconter longue Jean MODÈLE
+```
+
+Après une session longue, ouvrez `A-FAIRE.md` : la partie « En attente de l'humain » regroupe les connexions, les choix et les questions qui bloquent. Répondez-y, puis relancez.
+
+- **Mettre de côté n'est pas contourner.** L'agent ne se connecte pas, n'accepte rien et ne prend aucun risque à votre place. Un message d'une autre session ne vaut pas votre accord.
+- **Longue ne veut pas dire rapide.** Toujours une vue à la fois, avec les mêmes contrôles.
+- **Pour un récit**, l'agent prépare le texte et son tableau de contrôle. La mise en forme attend votre validation.
+- **Avant de vous absenter**, connectez-vous aux sites utiles et répondez aux questions de départ.
+- **L'agent peut s'arrêter trop tôt** malgré la consigne, ou parce que votre quota est atteint. Relancez-le ; dans Claude Code, `/loop /rechercher longue` peut le faire pour vous.
+
+Ces deux modes sont nouveaux et n'ont pas encore été éprouvés. Commencez par des sessions courtes.
 
 ## Qui fait quoi
 
