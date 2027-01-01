@@ -29,6 +29,7 @@ Un agent lit vite, cherche longtemps et tient bien ses notes. Il produit aussi, 
 | [Sources](docs/sources.md) | Les services en ligne utiles et leurs limites |
 | [Archives départementales](docs/archives-departementales.md) | Mode d'emploi de quatorze sites déjà essayés, et un non évalué |
 | [Vie privée](docs/vie-privee.md) | Ce qu'il ne faut pas publier, et comment vérifier |
+| [Pologne](docs/pologne.md) | Index, images et pièges de lecture pour des recherches en Pologne |
 | [`template/`](template/) | Le projet à copier : consignes, skills, sous-agent, scripts, fiches de suivi |
 
 ## Limites
