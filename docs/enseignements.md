@@ -55,6 +55,7 @@ Constats tirés d'un projet réel, généralisés pour ne rien révéler de la f
 - **Noter au fil de l'eau ce qui mérite d'être partagé.** Le projet privé tient un fichier d'améliorations de méthode et d'outils, écrites sans donnée familiale dès le départ, au lieu de tout nettoyer à la fin. C'est une pratique nouvelle, pas encore éprouvée. Le fichier reste privé, et chaque ajout est relu avant publication.
 - **Interroger sans souffler la réponse**, transcrire avant de comparer au nom attendu, préciser la sorte de recherche vide, et écrire toujours ce qui ne colle pas (voir [Méthode](methode.md)). Ces règles viennent d'être ajoutées.
 - **Laisser l'humain choisir, site par site**, quand les conditions limitent les outils automatiques (voir [Sources](sources.md#quand-les-conditions-limitent-les-outils-automatiques)). Règle nouvelle aussi.
+- **Contrôler un récit phrase par phrase**, avec la source et le niveau de preuve de chacune, avant de le mettre en forme (voir [Raconter](raconter.md)). La même page note l'idée d'un film commenté, à expérimenter plus tard.
 
 ## Les limites des agents
 
