@@ -29,7 +29,7 @@ Après une dizaine d'actes enregistrés avec leur image :
 2. Lancer `node tools/blind.mjs S1 S2` (ou un nombre, pour un tirage au hasard).
 3. Transmettre à l'agent `relecteur` la liste et le dossier d'images. Ne pas recopier la sortie entière : elle affiche le chemin de la clé. Ne donner ni nom attendu ni lecture précédente.
 4. Comparer. À chaque écart, rouvrir l'image et trancher soi-même.
-5. Corriger, ou marquer `[incertain]` si l'image ne permet pas de conclure.
+5. Avant de corriger une source ou une personne, lancer `node tools/data.mjs impact <S… ou I…>` et relire tout ce qui en dépend. Corriger, ou marquer `[incertain]` si l'image ne permet pas de conclure.
 6. Noter les erreurs confirmées dans `docs/erreurs.md`.
 7. Supprimer le dossier temporaire créé par le script.
 

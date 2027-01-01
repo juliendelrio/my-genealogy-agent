@@ -7,6 +7,7 @@ Les scripts sont dans `template/tools/`. Ils n'ont besoin que de Node.js et ont 
 | `node tools/data.mjs check` | Refuse les données incohérentes et signale les invraisemblances |
 | `node tools/data.mjs docs` | Génère `docs/ancetres.md` et `docs/sources.md` |
 | `node tools/data.mjs registers <texte>` | Liste les registres déjà utilisés |
+| `node tools/data.mjs impact <I… ou S…>` | Liste ce qui est à revoir si une personne ou une source est fausse |
 | `node tools/data.mjs living` | Liste les personnes à traiter comme vivantes, et ce qui les nomme |
 | `node tools/data.mjs backup` | Copie `donnees.js` dans `sauvegardes/` |
 | `node tools/apply.mjs <modification.mjs>` | Sauvegarde, modifie, contrôle, et restaure si le contrôle échoue |
@@ -29,6 +30,26 @@ Une personne compte comme vivante, sauf si son décès est établi ou si sa nais
 - `living` les liste toutes, puis les fiches, sources et récits qui les nomment.
 
 Il ne voit ni les surnoms, ni les prénoms seuls, ni les images. Il cherche les variantes du nom de famille avec le prénom principal : une variante qui change aussi le prénom est manquée. Une personne sans nom complet n'est cherchée que par son identifiant. Il donne aussi quelques fausses alertes, par exemple quand un nom de famille est aussi un prénom. Une liste vide ne remplace pas une relecture.
+
+## Et si je me suis trompé ?
+
+`node tools/data.mjs impact S12` répond à la question : « si cette source est fausse, ou parle de quelqu'un d'autre, qu'est-ce qui tombe ? » Avec `I12`, la question porte sur une personne. La commande ne modifie rien. Elle liste :
+
+- ce qui ne tient plus à son niveau de preuve, et ce qui tient encore par une autre source ;
+- les ancêtres qui ne sont plus rattachés, et leurs autres enfants. Un ancêtre atteint par un autre chemin, comme chez des cousins mariés, est gardé ;
+- les récits à relire.
+
+Elle suit les identifiants, pas les noms écrits dans les remarques, les transcriptions et les textes. Un lien « prouvé » qui perd son acte compte comme perdu, même si un témoignage peut encore le soutenir à un niveau plus faible : c'est à vous d'en juger.
+
+## Les sources qui contredisent
+
+Quand vous gardez un fait malgré une source contraire, notez-la dans `contradictedBy`, sur l'événement ou la filiation (`nameContradictedBy` pour le nom) :
+
+```json
+"father": { "id": "I2", "level": "proven", "sources": ["S1"], "contradictedBy": ["S2"] }
+```
+
+`docs` affiche alors « contredit par S2 ». `check` refuse une source inconnue, une source à la fois pour et contre, ou une valeur qui n'est pas une liste. Le champ est facultatif ; l'explication reste dans les remarques. Il est nouveau et n'a pas encore servi dans un arbre réel.
 
 ## La lignée incertaine
 

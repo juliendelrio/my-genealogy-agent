@@ -50,6 +50,8 @@ L'index d'un village et la relecture d'une liste de bas en haut viennent d'un [a
 
 La page [Raconter](docs/raconter.md) s'inspire d'un [prompt partagé sur X par mstockton](https://x.com/mstockton/status/2138996407268675816) (en anglais), qui décrit un film de famille commenté.
 
+La commande `impact` répond à une question de starl3xx, posée sous un [post de Roger Pierson](https://x.com/AegisSailor/status/2139091680879948026). Son projet [Genealogy Research Data Standard](https://github.com/AegisSailor/genealogy-research-data-standard) (en anglais, licence MIT, brouillon) a inspiré la note des sources qui contredisent un fait et la distinction entre lecture et identité. Nous n'avons pas adopté son format.
+
 Trois idées du livre qui raconte viennent d'un [post de Cryptinf sur X](https://x.com/Cryptinf/status/2139024947326464378) : ouvrir un chapitre par un acte, vérifier le contexte et écrire ce qu'on ne sait pas.
 
 ## Licence

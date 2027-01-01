@@ -1,4 +1,4 @@
-// Family data helper: node tools/data.mjs backup | check | docs | living | registers [text]
+// Family data helper: node tools/data.mjs backup | check | docs | living | registers [text] | impact <id>
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -45,7 +45,13 @@ function check(data) {
   index(data.places, places, 'Lieu');
 
   // Every claim needs a level and sources strong enough for that level.
-  const claim = (where, level, ids) => {
+  // "against" lists the sources that contradict the claim: they never support it.
+  const claim = (where, level, ids, against = []) => {
+    if (!Array.isArray(against)) errors.push(`${where} : contradictedBy doit être une liste`);
+    else for (const id of against) {
+      if (!sources.has(id)) errors.push(`${where} : source contraire ${id} inconnue`);
+      if (ids?.includes(id)) errors.push(`${where} : ${id} est à la fois pour et contre`);
+    }
     if (!LEVELS[level]) errors.push(`${where} : niveau de fiabilité absent ou inconnu`);
     if (!ids?.length) errors.push(`${where} : aucune source`);
     const found = (ids || []).map((id) => sources.get(id) || (errors.push(`${where} : source ${id} inconnue`), null)).filter(Boolean);
@@ -55,7 +61,7 @@ function check(data) {
 
   for (const p of data.persons) {
     const who = `${p.id} ${p.surname} ${p.given}`;
-    claim(`${who}, nom`, p.nameLevel, p.nameSources);
+    claim(`${who}, nom`, p.nameLevel, p.nameSources, p.nameContradictedBy);
     for (const n of p.sosa || []) {
       // Siblings may share Sosa 1, as long as they have the same parents.
       if (n === 1 && bySosa.has(1)) {
@@ -73,12 +79,12 @@ function check(data) {
       if (e.place && !places.has(e.place)) errors.push(`${where} : lieu ${e.place} inconnu`);
       if (e.spouse && !persons.has(e.spouse)) errors.push(`${where} : conjoint ${e.spouse} inconnu`);
       for (const x of e.people || []) if (x.id && !persons.has(x.id)) errors.push(`${where} : personne ${x.id} inconnue`);
-      claim(where, e.level, e.sources);
+      claim(where, e.level, e.sources, e.contradictedBy);
     }
     for (const role of ['father', 'mother']) {
       const link = p[role];
       if (!link) continue;
-      claim(`${who}, filiation (${role === 'father' ? 'père' : 'mère'})`, link.level, link.sources);
+      claim(`${who}, filiation (${role === 'father' ? 'père' : 'mère'})`, link.level, link.sources, link.contradictedBy);
       if (!persons.has(link.id)) errors.push(`${who} : parent ${link.id} inconnu`);
     }
   }
@@ -269,14 +275,108 @@ function living(data) {
   console.log('\nNon vus : surnoms, prénoms seuls, images. Une liste vide ne remplace pas une relecture.');
 }
 
+// Whether the sources are strong enough for the level, as in check().
+function supported(level, ids, sources) {
+  const kinds = (ids || []).map((id) => sources.get(id)?.kind).filter(Boolean);
+  if (level === 'proven') return kinds.includes('record');
+  if (level === 'testimony') return kinds.some((k) => k !== 'lead');
+  return kinds.length > 0;
+}
+
+// Lists what to review if a source is wrong, or if a person is not the right one. Changes nothing.
+// It follows ids only: names written in notes, transcriptions or stories are not seen.
+function impact(data, id) {
+  const persons = new Map(data.persons.map((p) => [p.id, p]));
+  const sources = new Map(data.sources.map((s) => [s.id, s]));
+  const person = persons.get(id), source = sources.get(id);
+  if (!person && !source) {
+    console.error(`Identifiant « ${id || ''} » inconnu. Usage : node tools/data.mjs impact <personne I… ou source S…>`);
+    process.exit(1);
+  }
+  const ROLES = { father: 'père', mother: 'mère' };
+  const label = (p) => `${p.id} ${p.surname} ${p.given}${p.sosa?.length ? ` [Sosa ${p.sosa.join(', ')}]` : ''}`;
+  const list = (title, rows) => {
+    if (rows.length) console.log(`\n${title} : ${rows.length}\n- ${rows.join('\n- ')}`);
+  };
+  const cited = (text) => [...String(text).matchAll(/\[(S\d+)\]/g)].map((m) => m[1]);
+  const claims = data.persons.flatMap((p) => [
+    { p, what: 'nom', level: p.nameLevel, sources: p.nameSources, against: p.nameContradictedBy },
+    ...Object.keys(ROLES).filter((role) => p[role]).map((role) => ({
+      p, role, what: `filiation (${ROLES[role]} : ${persons.has(p[role].id) ? label(persons.get(p[role].id)) : p[role].id})`, level: p[role].level, sources: p[role].sources, against: p[role].contradictedBy,
+    })),
+    ...(p.events || []).map((e) => ({ p, what: `${TYPES[e.type] || e.type}${e.date ? ` ${e.date}` : ''}`, level: e.level, sources: e.sources, against: e.contradictedBy })),
+  ]);
+  const texts = [
+    ...(data.story || []).flatMap((c) => c.paragraphs.map((p, i) => ({ what: `Récit « ${c.title} », paragraphe ${i + 1}`, level: p.level, sources: cited(p.text), persons: [] }))),
+    ...(data.highlights || []).map((h) => ({ what: `Destin « ${h.title} »`, level: h.level, sources: cited(h.text), persons: h.persons || [], image: h.image })),
+  ];
+
+  // Everyone above the given people, without using the links that fall.
+  const falls = new Set();
+  const above = (starts) => {
+    const seen = new Set(), todo = [...starts];
+    while (todo.length) {
+      const p = persons.get(todo.pop());
+      if (!p || seen.has(p.id)) continue;
+      seen.add(p.id);
+      for (const role of Object.keys(ROLES)) if (p[role] && !falls.has(`${p.id} ${role}`)) todo.push(p[role].id);
+    }
+    return seen;
+  };
+  const starts = [];
+  const roots = data.persons.filter((p) => p.sosa?.includes(1)).map((p) => p.id);
+
+  if (source) {
+    console.log(`Si ${id} est fausse ou parle d'une autre personne : ${source.title}`);
+    const using = [...claims, ...texts].filter((c) => c.sources?.includes(id));
+    const holds = (c) => supported(c.level, c.sources.filter((s) => s !== id), sources);
+    const line = (c) => `${c.p ? `${label(c.p)}, ` : ''}${c.what} (${LEVELS[c.level]})`;
+    list('Ne tient plus à ce niveau sans elle', using.filter((c) => !holds(c)).map(line));
+    list('Tient encore par une autre source, à relire', using.filter(holds).map((c) => `${line(c)} : ${c.sources.filter((s) => s !== id).join(', ')}`));
+    list('Contredit par elle, doute à revoir', claims.filter((c) => c.against?.includes(id)).map(line));
+    list('Image à remplacer', texts.filter((t) => t.image === id).map((t) => t.what));
+    for (const c of using) if (c.role && !holds(c)) {
+      falls.add(`${c.p.id} ${c.role}`);
+      starts.push(c.p[c.role].id);
+    }
+    if (!using.length) console.log('\nAucune donnée ne s\'appuie sur elle.');
+  } else {
+    console.log(`Si ${label(person)} n'est pas la bonne personne`);
+    const children = data.persons.filter((p) => Object.keys(ROLES).some((role) => p[role]?.id === id));
+    for (const c of children) for (const role of Object.keys(ROLES)) if (c[role]?.id === id) falls.add(`${c.id} ${role}`);
+    starts.push(id);
+    list('Enfants dont la filiation est à revoir', children.map(label));
+    list('Autres fiches qui la citent', data.persons.filter((p) => p !== person && (p.events || []).some((e) => e.spouse === id || e.people?.some((x) => x.id === id))).map(label));
+  }
+
+  // Ancestors still reached by another path (cousins who married) are kept.
+  const safe = above(roots.filter((r) => r !== id));
+  const lost = new Set([...above(starts)].filter((x) => !safe.has(x)));
+  const first = (p) => p.sosa?.length ? Math.min(...p.sosa) : Infinity;
+  const ordered = (ids) => [...ids].map((x) => persons.get(x)).sort((a, b) => (first(a) === first(b) ? 0 : first(a) - first(b)));
+  list(source ? 'Ancêtres qui ne sont plus rattachés' : 'Cette personne et ses ancêtres, à revoir', ordered(lost).map(label));
+  const hanging = data.persons.filter((p) => !lost.has(p.id) && !safe.has(p.id) && Object.keys(ROLES).some((role) => lost.has(p[role]?.id) && !falls.has(`${p.id} ${role}`)));
+  list('Autres enfants de ces ancêtres', hanging.map(label));
+
+  const mine = new Set(claims.filter((c) => lost.has(c.p.id)).flatMap((c) => c.sources || []));
+  const others = new Set(claims.filter((c) => !lost.has(c.p.id)).flatMap((c) => c.sources || []));
+  const only = [...mine].filter((s) => !others.has(s));
+  const byNumber = (a, b) => a.slice(1) - b.slice(1);
+  if (mine.size) console.log(`\nSources de ces fiches : ${mine.size}, dont ${only.length} qui ne servent qu'à elles\n${only.sort(byNumber).join(', ')}`);
+  const gone = new Set(only);
+  list('Récits et destins à relire', texts.filter((t) => !t.sources.includes(id) && (t.persons.some((x) => lost.has(x)) || t.sources.some((s) => gone.has(s)))).map((t) => t.what));
+  console.log('\nNon vus : noms écrits dans les remarques, les transcriptions et les textes, documents tenus à la main.');
+}
+
 const cell = (s) => String(s || '').replace(/\|/g, '\\|').replace(/\s*\n\s*/g, ' ');
 const HEADER = '<!-- Fichier produit par « node tools/data.mjs docs » à partir de donnees.js. Ne pas modifier à la main. -->\n\n';
 
 function docs(data) {
   fs.mkdirSync(path.join(root, 'docs'), { recursive: true });
   const places = new Map(data.places.map((p) => [p.id, p]));
+  const against = (ids) => (ids?.length ? ` ; contredit par ${ids.join(', ')}` : '');
   const facts = (p, types) => (p.events || []).filter((e) => types.includes(e.type))
-    .map((e) => `${[e.type === 'occupation' && e.text?.replace(/\.$/, ''), e.date, places.get(e.place)?.name].filter(Boolean).join(', ') || e.text || '?'} (${LEVELS[e.level]}, ${e.sources.join(', ')})`)
+    .map((e) => `${[e.type === 'occupation' && e.text?.replace(/\.$/, ''), e.date, places.get(e.place)?.name].filter(Boolean).join(', ') || e.text || '?'} (${LEVELS[e.level]}, ${e.sources.join(', ')}${against(e.contradictedBy)})`)
     .join(' / ');
   const rows = data.persons.flatMap((p) => (p.sosa || []).map((n) => [n, p])).sort((a, b) => a[0] - b[0]);
   const childLink = (n) => data.persons.find((c) => c.sosa?.includes(Math.floor(n / 2)))?.[n % 2 ? 'mother' : 'father'];
@@ -295,10 +395,10 @@ function docs(data) {
   out += '| Sosa | Nom | Naissance / baptême | Mariage | Décès / inhumation | Métiers | Lien avec l\'enfant |\n|---|---|---|---|---|---|---|\n';
   for (const [n, p] of rows) {
     const link = n > 1 && childLink(n);
-    const name = `**${p.surname || '[nom de naissance inconnu]'}** ${p.given}${p.variants?.length ? ` (var. ${p.variants.join(', ')})` : ''} (${LEVELS[p.nameLevel]}, ${p.nameSources.join(', ')})`;
+    const name = `**${p.surname || '[nom de naissance inconnu]'}** ${p.given}${p.variants?.length ? ` (var. ${p.variants.join(', ')})` : ''} (${LEVELS[p.nameLevel]}, ${p.nameSources.join(', ')}${against(p.nameContradictedBy)})`;
     out += `| ${n} [${Math.floor(Math.log2(n)) + 1}] | ${[
       name, facts(p, ['birth', 'baptism']), facts(p, ['marriage']), facts(p, ['death', 'burial']), facts(p, ['occupation']),
-      link ? `${LEVELS[link.level]}, ${link.sources.join(', ')}${weak.get(n) ? ` ; lignée incertaine depuis ${weak.get(n)}` : ''}` : '',
+      link ? `${LEVELS[link.level]}, ${link.sources.join(', ')}${against(link.contradictedBy)}${weak.get(n) ? ` ; lignée incertaine depuis ${weak.get(n)}` : ''}` : '',
     ].map(cell).join(' | ')} |\n`;
   }
   const others = data.persons.filter((p) => !p.sosa?.length);
@@ -337,6 +437,7 @@ const command = process.argv[2];
 if (command === 'backup') backup();
 else if (command === 'registers') registers(load(), process.argv.slice(3).join(' '));
 else if (command === 'living') living(load());
+else if (command === 'impact') impact(load(), process.argv[3]);
 else if (command === 'check' || command === 'docs') {
   const data = load();
   const errors = check(data);
@@ -351,6 +452,6 @@ else if (command === 'check' || command === 'docs') {
     if (warnings.length) console.log(`${warnings.length} point(s) à vérifier (vraisemblance) :\n- ${warnings.join('\n- ')}`);
   }
 } else {
-  console.error('Usage : node tools/data.mjs backup | check | docs | living | registers [texte]');
+  console.error('Usage : node tools/data.mjs backup | check | docs | living | registers [texte] | impact <identifiant>');
   process.exit(1);
 }
