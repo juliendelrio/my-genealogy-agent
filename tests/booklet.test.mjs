@@ -38,7 +38,24 @@ test('formatting inside a sentence is accepted', (t) => {
   assert.match(table, /Né le 12 mars 1850\./);
 });
 
+test('accents, page numbers and image descriptions are handled', (t) => {
+  const { status, stderr, table } = check(t, (html) => append('<p class="free">D&eacute;j&#224; l&#x2019;heure</p><img src="donnees.js" alt="Une signature">')(html)
+    .replace('</style>', 'section::after { content: "– " counter(page) " –"; } img { height: 20mm; }</style>'));
+  assert.equal(status, 0, stderr);
+  assert.match(table, /- Déjà l’heure/);
+  assert.match(table, /`alt`[\s\S]*- Une signature/);
+});
+
+const style = (rule) => (html) => html.replace('</style>', `${rule}</style>`);
 const refused = {
+  'a fixed height in a style attribute': [(h) => h.replace('<section>', '<section style="height: 60mm">'), /hauteur fixe/],
+  'a fixed height through a class': [(h) => style('.page { height: 60mm; }')(h.replace('<section>', '<section class="page">')), /hauteur fixe/],
+  'hidden overflow on any block': [style('.page { overflow: hidden; }'), /overflow: hidden/],
+  'hidden overflow in a style attribute': [append('<div style="overflow:hidden"></div>'), /overflow: hidden/],
+  'text written by the style sheet': [style('p::after { content: "Il aimait la mer."; }'), /texte écrit dans le style/],
+  'an attribute printed by the style sheet': [style('p::after { content: attr(title); }'), /texte écrit dans le style/],
+  'a missing style sheet': [(h) => h.replace('</head>', '<link rel="stylesheet" href="absent.css"></head>'), /feuille de style absente/],
+  'an image name that cannot be decoded': [append('<img src="50%.jpg">'), /image absente : 50%\.jpg/],
   'a paragraph without a source': [append('<p>Il aimait la mer.</p>'), /<p> texte sans source/],
   'a heading without a source': [append('<h2>Né en 1850</h2>'), /<h2> texte sans source/],
   'a block without a source': [append('<div>Il aimait la mer.</div>'), /<div> texte sans source/],
@@ -52,7 +69,7 @@ const refused = {
   'an online image': [append('<img src="https://example.org/a.jpg">'), /ressource en ligne/],
   'a script': [append('<script>1</script>'), /<script> interdit/],
   'a fixed page height': [(h) => h.replace('min-height: 209mm', 'height: 209mm'), /hauteur fixe/],
-  'hidden overflow': [(h) => h.replace('min-height: 209mm', 'min-height: 209mm; overflow: hidden'), /hauteur fixe/],
+  'hidden overflow': [(h) => h.replace('min-height: 209mm', 'min-height: 209mm; overflow: hidden'), /overflow: hidden/],
 };
 for (const [name, [change, message]] of Object.entries(refused)) {
   test(`refused: ${name}`, (t) => {

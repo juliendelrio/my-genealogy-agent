@@ -69,14 +69,15 @@ Identifiants : `I12` pour une personne, `S34` pour une source, `P5` pour un lieu
 
 Un texte sans fait familial (titre, question, légende de mise en page) porte la classe `free`.
 
-- **Il refuse** tout autre texte, titres compris, une source inconnue, un niveau inconnu, un fait « prouvé » sans acte, une image absente, un script, une image ou une feuille de style en ligne, et une page de hauteur fixe.
-- **Il produit** `controle.md` : les hypothèses d'abord, puis les textes déclarés `free`, puis toutes les phrases avec leur source.
+- **Il refuse** tout autre texte, titres compris, une source inconnue, un niveau inconnu, un fait « prouvé » sans acte, une image absente, un script, une image ou une feuille de style en ligne, un texte écrit dans le style (`content`), une page de hauteur fixe et `overflow: hidden`.
+- **Il produit** `controle.md` : les hypothèses d'abord, puis les textes déclarés `free`, les descriptions d'images, puis toutes les phrases avec leur source.
 - **Il imprime** le PDF avec Edge ou Chrome, sans ouvrir de fenêtre, et signale une page qui déborde ou un nombre de pages qui n'est pas un multiple de 4. Si `pdfimages` est installé, il signale aussi les images de moins de 300 points par pouce.
 
 Ses limites :
 
 - Il vérifie qu'une source est citée, pas qu'elle dit la même chose. C'est à vous de le relire dans `controle.md`.
-- Un fait déclaré `free` par erreur passe : relisez aussi cette liste.
+- « Prouvé » seulement si la transcription dit le fait. Dans le premier livret, une phrase « prouvée » citait bien un acte, mais le fait était déduit d'un numéro de dossier : l'outil ne pouvait pas le voir. Une déduction est une hypothèse.
+- Un fait déclaré `free` par erreur passe : relisez aussi cette liste. Les années d'une chronologie, par exemple, sont des faits.
 - Il ne signale ni les personnes vivantes, ni une lignée incertaine.
 - Le PDF a été produit sous Windows seulement. Ailleurs, indiquez au besoin le chemin du navigateur dans `BOOKLET_BROWSER`.
 

@@ -27,8 +27,15 @@ const sources = new Map(context.window.FAMILY.sources.map((s) => [s.id, s]));
 
 const LEVELS = { proven: 'Prouvé', testimony: 'Témoignage', hypothesis: 'Hypothèse' };
 const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
-const ENTITIES = { nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
-const clean = (s) => s.replace(/&(nbsp|amp|lt|gt|quot|apos);/g, (_, e) => ENTITIES[e]).replace(/\s+/g, ' ').trim();
+const ENTITIES = {
+  nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", laquo: '«', raquo: '»', lsquo: '‘', rsquo: '’', ndash: '–', mdash: '—', hellip: '…',
+  agrave: 'à', acirc: 'â', ccedil: 'ç', eacute: 'é', egrave: 'è', ecirc: 'ê', euml: 'ë', icirc: 'î', iuml: 'ï', ocirc: 'ô', ugrave: 'ù', ucirc: 'û', oelig: 'œ',
+  Agrave: 'À', Ccedil: 'Ç', Eacute: 'É', Egrave: 'È', Ecirc: 'Ê',
+};
+const character = (code, raw) => (code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : raw);
+const clean = (s) => s
+  .replace(/&(?:#x([\da-f]+)|#(\d+)|(\w+));/gi, (raw, hex, dec, name) => (name ? ENTITIES[name] ?? raw : character(hex ? parseInt(hex, 16) : Number(dec), raw)))
+  .replace(/\s+/g, ' ').trim();
 const attribute = (tag, name) => {
   const m = tag.match(new RegExp(`(?:^|\\s)${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`));
   return m ? m[1] ?? m[2] : '';
@@ -86,16 +93,52 @@ for (const row of facts) {
 }
 if (!facts.length) errors.push('aucune phrase contrôlée : le fichier utilise-t-il <span class="f"> ?');
 
-for (const [, tag] of html.matchAll(/<img\b((?:"[^"]*"|'[^']*'|[^'">])*)>/gi)) {
+const online = /^\s*(?:https?:)?\/\//i;
+const local = (reference) => {
+  try { return path.join(folder, decodeURI(reference)); } catch { return path.join(folder, reference); }
+};
+const tags = (name) => [...html.matchAll(new RegExp(`<${name}\\b((?:"[^"]*"|'[^']*'|[^'">])*)>`, 'gi'))].map((m) => m[1]);
+const alts = [];
+for (const tag of tags('img')) {
   const src = attribute(tag, 'src');
-  if (!/^(https?:)?\/\//i.test(src) && !fs.existsSync(path.join(folder, decodeURI(src)))) errors.push(`image absente : ${src}`);
+  if (!src) errors.push('image sans src entre guillemets');
+  else if (!online.test(src) && !fs.existsSync(local(src))) errors.push(`image absente : ${src}`);
+  if (clean(attribute(tag, 'alt'))) alts.push(clean(attribute(tag, 'alt')));
 }
+
+// Style sheets next to the booklet are read too: layout rules can hide text, or write some.
+const sheets = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1]);
+for (const tag of tags('link').filter((l) => /stylesheet/i.test(attribute(l, 'rel')))) {
+  const href = attribute(tag, 'href');
+  if (online.test(href)) continue;
+  if (href && fs.existsSync(local(href))) sheets.push(fs.readFileSync(local(href), 'utf8'));
+  else errors.push(`feuille de style absente : ${href}`);
+}
+const css = sheets.join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
+const inline = [...html.matchAll(/\sstyle\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)].map((m) => m[1] ?? m[2]);
+
 // The booklet must stay on this computer, and a script could write text that nothing checks.
 if (/<script\b/i.test(html)) errors.push('<script> interdit dans un livret');
-if (/<(?:img|link|iframe|source)\b[^>]*(?:src|href)\s*=\s*["']?(?:https?:)?\/\//i.test(html) || /(?:url\(|@import)\s*["']?(?:https?:)?\/\//i.test(html)) errors.push('ressource en ligne : copier le fichier à côté du livret');
-// A fixed height would cut or overlap long pages silently.
-for (const [, rule] of html.matchAll(/(?:^|[\s,}>])section[^{},]*\{([^}]*)\}/g)) {
-  if (/overflow\s*:\s*hidden/.test(rule) || /(?:^|[;\s])(?:max-)?height\s*:/.test(rule)) errors.push('section à hauteur fixe ou « overflow: hidden » : le texte trop long serait coupé, utiliser min-height');
+if (/<(?:img|link|iframe|source)\b[^>]*(?:src|href)\s*=\s*["']?\s*(?:https?:)?\/\//i.test(html)
+  || [css, ...inline].some((c) => /url\(\s*["']?\s*(?:https?:)?\/\//i.test(c))) errors.push('ressource en ligne : copier le fichier à côté du livret');
+if (/@import/i.test(css)) errors.push('@import interdit : son contenu ne serait pas contrôlé');
+
+// Text that is too long must spill onto another page, where it is seen, never be cut or overlap silently.
+if ([css, ...inline].some((c) => /overflow(?:-[xy])?\s*:\s*(?:hidden|clip)/i.test(c))) errors.push('« overflow: hidden » interdit : il couperait le texte sans alerte (pour recadrer une image : object-fit: cover)');
+const fixedHeight = /(?:^|[;{\s])(?:max-)?height\s*:/i;
+const sections = tags('section');
+const names = sections.flatMap((s) => [...attribute(s, 'class').split(/\s+/).filter(Boolean).map((c) => `.${c}`), ...(attribute(s, 'id') ? [`#${attribute(s, 'id')}`] : [])]);
+const isSection = (selector) => {
+  const target = selector.trim().split(/[\s>+~]+/).at(-1).replace(/:.*$/, '');
+  return /^section(?![\w-])/i.test(target) || (target.match(/[.#][\w-]+/g) || []).some((n) => names.includes(n));
+};
+const fixedRule = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].some(([, selectors, rule]) => fixedHeight.test(rule) && selectors.split(',').some(isSection));
+if (fixedRule || sections.some((s) => fixedHeight.test(attribute(s, 'style')))) errors.push('section à hauteur fixe : le texte trop long serait coupé ou superposé, utiliser min-height');
+
+// Only signs and counters may be written by the style sheet.
+for (const [, value] of css.matchAll(/(?:^|[;{\s])content\s*:((?:"[^"]*"|'[^']*'|[^;}"'])*)/gi)) {
+  const strings = value.match(/"[^"]*"|'[^']*'/g) || [];
+  if (strings.some((s) => /[\p{L}\p{N}]/u.test(s)) || /attr\(/i.test(value)) errors.push(`texte écrit dans le style : ${value.trim().slice(0, 70)}`);
 }
 if (errors.length) {
   console.error(errors.join('\n'));
@@ -115,6 +158,9 @@ fs.writeFileSync(path.join(folder, 'controle.md'), [
   '## Textes déclarés sans fait familial', '',
   'Vérifier qu\'aucun ne contient un fait : ils n\'ont pas de source.', '',
   ...(declared.length ? declared.map((t) => `- ${t}`) : ['Aucun.']), '',
+  '## Descriptions d\'images (`alt`)', '',
+  'Invisibles à l\'impression, mais présentes dans le fichier HTML.', '',
+  ...(alts.length ? alts.map((t) => `- ${t}`) : ['Aucune.']), '',
   '## Toutes les phrases', '', head, ...facts.map(line), '',
 ].join('\n'));
 console.log(`${facts.length} phrases contrôlées, ${doubtful.length} hypothèse(s), ${declared.length} texte(s) sans source déclaré(s)`);
