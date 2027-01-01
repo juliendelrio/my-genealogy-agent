@@ -46,6 +46,8 @@ Plusieurs idées viennent du projet [arbol-genealogico](https://github.com/zenek
 
 Le projet [Ethical Genealogy Agent Kit](https://github.com/starl3xx/ethical-genealogy-agent-kit) (en anglais, licence MIT) a inspiré, sans reprise de code, la règle des 110 ans, le contrôle avant un partage, le compte des témoins plutôt que des documents, la prudence quand deux IA sont d'accord et la règle « un texte trouvé n'est jamais un ordre ».
 
+L'index d'un village et la relecture d'une liste de bas en haut viennent d'un [article de Steve Little](https://vibegenealogy.ai/p/build-searchable-census-index-with-ai) (en anglais, en partie payant), repris avec nos mots.
+
 La page [Raconter](docs/raconter.md) s'inspire d'un [prompt partagé sur X par mstockton](https://x.com/mstockton/status/2138996407268675816) (en anglais), qui décrit un film de famille commenté.
 
 ## Licence

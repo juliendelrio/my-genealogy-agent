@@ -6,7 +6,7 @@ description: Lire, transcrire, citer et enregistrer un acte d'état civil ou par
 # Enregistrer un acte
 
 1. **Repérer** l'acte dans la page : début, fin, marge, suite éventuelle sur la vue suivante.
-2. **Transcrire** depuis l'image, en marquant les doutes, avant de comparer avec le nom attendu. Écrire la date en lettres avant de la convertir.
+2. **Transcrire** depuis l'image, en marquant les doutes, avant de comparer avec le nom attendu. Écrire la date en lettres avant de la convertir. Dans une liste, remplacer un « d° » ou un guillemet par le mot répété et la ligne où il est écrit en toutes lettres : `[tisserand, l. 12]` ; relire cette ligne d'abord.
 3. **Contrôler** les noms avec les signatures, la marge et un autre acte.
 4. **Vérifier l'identité.** Si l'acte ne nomme pas les parents ou ne donne pas l'âge exact, chercher un homonyme né à moins de cinq ans d'écart, dans la commune puis les voisines. Regarder aussi les actes postérieurs et les sépultures d'enfants. Dans une liste en PDF, lire la ligne sur l'image de la page, pas dans le texte extrait. Second candidat possible ou tables non lues : hypothèse. Noter dans les remarques de la source ce contrôle, ce qui ne colle pas et, pour une hypothèse, l'acte qui permettrait de trancher.
 5. **Copier ou non l'image**, selon « Copie des documents » dans `CLAUDE.md`. Choix non défini, document sensible ou récent, conditions du site peu claires : demander à l'humain. Copie interdite : référence seule, et le signaler.
