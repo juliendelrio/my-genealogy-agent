@@ -78,6 +78,13 @@ Lire `docs/etat.md`, `docs/pistes.md`, `A-FAIRE.md` et `docs/erreurs.md`, puis r
 - Sujet délicat : le dire à l'humain et attendre son accord avant de l'écrire.
 - Ne pas garder : dossiers médicaux, vivants hors de la famille, anecdotes sans source.
 
+## Récits
+
+- Avant de mettre en forme un récit, un livret ou un film : un tableau avec chaque phrase, sa source et son niveau de preuve, à faire vérifier par l'humain.
+- Garder les mots du doute. N'inventer ni pensée, ni émotion, ni météo, ni dialogue.
+- Demander qui peut être nommé ou montré. Interroger la famille avant de lui montrer le récit.
+- Ne pas générer, restaurer, coloriser ni animer un visage ou un document.
+
 ## Sous-agents
 
 - Une question indépendante chacun. Ils n'écrivent rien dans le projet.

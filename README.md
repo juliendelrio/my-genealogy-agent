@@ -23,6 +23,7 @@ Un agent lit vite, cherche longtemps et tient bien ses notes. Il produit aussi, 
 | [Démarrer](docs/demarrer.md) | Installer le modèle et mener une première session |
 | [Version courte](docs/version-courte.md) | Un texte à coller dans un assistant IA, sans rien installer |
 | [Méthode](docs/methode.md) | De la question à la conclusion : preuves, lecture, homonymes, relecture |
+| [Raconter](docs/raconter.md) | Partager l'histoire avec la famille sans dépasser les preuves |
 | [Enseignements](docs/enseignements.md) | Les erreurs rencontrées, ce qui marche, ce qui marche moins bien |
 | [Outils](docs/outils.md) | Les scripts de contrôle, le format des données |
 | [Sources](docs/sources.md) | Les services en ligne utiles et leurs limites |
