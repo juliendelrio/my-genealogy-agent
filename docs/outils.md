@@ -76,7 +76,7 @@ Un texte sans fait familial (titre, question, légende de mise en page) porte la
 Ses limites :
 
 - Il vérifie qu'une source est citée, pas qu'elle dit la même chose. C'est à vous de le relire dans `controle.md`.
-- « Prouvé » seulement si la transcription dit le fait. Dans le premier livret, une phrase « prouvée » citait bien un acte, mais le fait était déduit d'un numéro de dossier : l'outil ne pouvait pas le voir. Une déduction est une hypothèse.
+- « Prouvé » seulement si la transcription dit le fait. Dans le premier livret, une phrase « prouvée » citait bien un acte, mais le fait était déduit d'un numéro de dossier : l'outil ne pouvait pas le voir. Une déduction est une hypothèse, sauf si une seconde source fiable explique comment lire l'information ; citer alors les deux.
 - Un fait déclaré `free` par erreur passe : relisez aussi cette liste. Les années d'une chronologie, par exemple, sont des faits.
 - Il ne signale ni les personnes vivantes, ni une lignée incertaine.
 - Le PDF a été produit sous Windows seulement. Ailleurs, indiquez au besoin le chemin du navigateur dans `BOOKLET_BROWSER`.

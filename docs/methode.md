@@ -10,7 +10,7 @@ Tous les exemples sont fictifs.
 | **Témoignage** | Une personne identifiée, une date | « Ma grand-mère m'a dit que… » |
 | **Hypothèse** | Un indice, et ce qui manque pour conclure | Même nom, même village, aucun lien explicite |
 
-Un fait est prouvé si la transcription **le dit**. Ce qu'on en déduit, par exemple d'un numéro de dossier, reste une hypothèse.
+Un fait est prouvé si la transcription **le dit**. Ce qu'on en déduit, par exemple d'un numéro de dossier, reste une hypothèse, sauf si une seconde source fiable, comme un guide du service d'archives, explique comment lire cette information. Citer alors les deux.
 
 Le niveau s'attache à **chaque affirmation**, pas à la personne. On peut avoir un décès prouvé, une naissance probable et un métier connu par témoignage pour le même individu.
 
