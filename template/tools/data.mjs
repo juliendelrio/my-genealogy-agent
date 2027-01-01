@@ -1,4 +1,4 @@
-// Family data helper: node tools/data.mjs backup | check | docs | registers [text]
+// Family data helper: node tools/data.mjs backup | check | docs | living | registers [text]
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -177,6 +177,10 @@ function plausibility(data) {
     }
   }
 
+  for (const p of presumedLiving(data)) if (p.living !== true) {
+    warnings.push(`${p.id} ${p.surname} ${p.given} : peut-être encore en vie (ni décès établi, ni naissance il y a plus de ${LIVING_SPAN} ans). Mettre living: true, ou noter le décès`);
+  }
+
   // Same name and compatible birth dates: maybe one person entered twice. Undated births are skipped, to avoid noise.
   // A baptism may follow the birth by up to 3 months: longer would start to catch the next child of the same name.
   const BAPTISM_DELAY = 0.25;
@@ -195,6 +199,74 @@ function plausibility(data) {
     namesakes.set(key, [...others, { id: p.id, birth, baptism }]);
   }
   return warnings;
+}
+
+// A person counts as living unless a death is established, or the birth is more than 110 years old in every version.
+// A hypothetical date cannot make someone dead: it only counts when it is later than an established birth.
+// An unknown birth is bounded by the person's own events, the children (12 years older) and the parents (100 years at most).
+const LIVING_SPAN = 110;
+function presumedLiving(data, year = new Date().getFullYear()) {
+  const isBirth = (e) => ['birth', 'baptism'].includes(e.type);
+  const established = (e) => e.date && e.level !== 'hypothesis';
+  const latest = new Map(data.persons.map((p) => {
+    const events = p.events || [];
+    const births = events.some((e) => isBirth(e) && established(e)) ? events.filter((e) => isBirth(e) && e.date).map((e) => span(e.date)[1]) : [];
+    const others = events.filter((e) => !isBirth(e) && established(e)).map((e) => span(e.date)[1]);
+    return [p.id, Math.min(births.length ? Math.max(...births) : Infinity, ...others)];
+  }));
+  // ">1740" says nothing about the latest year, so only closed dates count as a known birth.
+  const ownBirth = new Set(data.persons.filter((p) => (p.events || []).some((e) => isBirth(e) && established(e) && !e.date.startsWith('>'))).map((p) => p.id));
+  for (let changed = true; changed;) {
+    changed = false;
+    const lower = (id, value) => {
+      if (ownBirth.has(id) || !latest.has(id) || !(value < latest.get(id))) return;
+      latest.set(id, value);
+      changed = true;
+    };
+    for (const p of data.persons) for (const role of ['father', 'mother']) {
+      const id = p[role]?.id;
+      if (!latest.has(id)) continue;
+      lower(id, latest.get(p.id) - 12);
+      lower(p.id, latest.get(id) + 100);
+    }
+  }
+  const dead = (p) => (p.events || []).some((e) => ['death', 'burial'].includes(e.type) && e.level !== 'hypothesis');
+  return data.persons.filter((p) => p.living === true || (!dead(p) && !(year - latest.get(p.id) > LIVING_SPAN)));
+}
+
+// Lists what to look at before sharing anything: who counts as living, and which other records name them.
+// It finds the first given name next to the surname or a variant, and links by id. Nicknames, pictures and names alone are not seen.
+function living(data) {
+  const people = presumedLiving(data);
+  const ids = new Set(people.map((p) => p.id));
+  const label = (p) => `${p.id} ${p.surname} ${p.given}`;
+  const unmarked = people.filter((p) => p.living !== true);
+  console.log(`${people.length} personne(s) à traiter comme vivante(s), dont ${unmarked.length} non marquée(s)`);
+  for (const p of unmarked) console.log(`- ${label(p)}`);
+  // "|" stops a name at the end of a sentence or field, and at "et": "Jean et Paul" is not Jean PAUL.
+  const words = (value) => plain(value).replace(/[".;:()[\]]|\bet\b/g, ' | ').replace(/[^\p{L}\p{N}|]+/gu, ' ').trim();
+  // "MODÈLE (dit EXEMPLE)" gives two names to look for.
+  const parts = (value) => words(value).split(/\||\b(?:dite?|alias)\b/).map((s) => s.trim()).filter(Boolean);
+  const patterns = new Map(people.map((p) => {
+    const [given] = parts(String(p.given || '').split(/[\s,]+/).find(Boolean));
+    const names = given ? [p.surname, ...(p.variants || [])].flatMap(parts) : [];
+    return [p.id, names.map((n) => new RegExp(`(^| )(${given} ([^| ]+ ){0,3}${n}|${n} ([^| ]+ ){0,3}${given})( |$)`))];
+  }));
+  const named = (item) => {
+    const raw = JSON.stringify(item), text = words(raw.replace(/\\[nrt]/g, ' '));
+    return people.filter((p) => raw.includes(`"${p.id}"`) || patterns.get(p.id).some((re) => re.test(text))).map((p) => p.id);
+  };
+  const report = (title, list, name) => {
+    const hits = list.map((x) => [name(x), named(x)]).filter(([, found]) => found.length);
+    console.log(`\n${title} : ${hits.length}`);
+    for (const [what, found] of hits) console.log(`- ${what} : ${found.join(', ')}`);
+  };
+  report('Fiches de personnes décédées qui en nomment une', data.persons.filter((p) => !ids.has(p.id)), label);
+  report('Sources qui en nomment une', data.sources, (s) => s.id);
+  report('Récits et destins qui en nomment une', [...(data.story || []), ...(data.highlights || [])], (x) => x.title);
+  const incomplete = people.filter((p) => !patterns.get(p.id).length);
+  if (incomplete.length) console.log(`\nSans nom complet, cherchée(s) par identifiant seulement : ${incomplete.map((p) => p.id).join(', ')}`);
+  console.log('\nNon vus : surnoms, prénoms seuls, images. Une liste vide ne remplace pas une relecture.');
 }
 
 const cell = (s) => String(s || '').replace(/\|/g, '\\|').replace(/\s*\n\s*/g, ' ');
@@ -264,6 +336,7 @@ function registers(data, text = '') {
 const command = process.argv[2];
 if (command === 'backup') backup();
 else if (command === 'registers') registers(load(), process.argv.slice(3).join(' '));
+else if (command === 'living') living(load());
 else if (command === 'check' || command === 'docs') {
   const data = load();
   const errors = check(data);
@@ -278,6 +351,6 @@ else if (command === 'check' || command === 'docs') {
     if (warnings.length) console.log(`${warnings.length} point(s) à vérifier (vraisemblance) :\n- ${warnings.join('\n- ')}`);
   }
 } else {
-  console.error('Usage : node tools/data.mjs backup | check | docs | registers [texte]');
+  console.error('Usage : node tools/data.mjs backup | check | docs | living | registers [texte]');
   process.exit(1);
 }

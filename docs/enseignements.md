@@ -59,6 +59,7 @@ Constats tirés d'un projet réel, généralisés pour ne rien révéler de la f
 - **Laisser l'humain choisir, site par site**, quand les conditions limitent les outils automatiques (voir [Sources](sources.md#quand-les-conditions-limitent-les-outils-automatiques)). Règle nouvelle aussi.
 - **Contrôler un récit phrase par phrase**, avec la source et le niveau de preuve de chacune, avant de le mettre en forme (voir [Raconter](raconter.md)). Pour un livret, un [outil](outils.md#le-livret) fait ce contrôle. La même page note une idée à expérimenter plus tard : un film commenté.
 - **Deux modes de session** : courte, l'agent s'arrête dès qu'il a besoin de l'humain ; longue, il met les blocages de côté et continue (voir [Démarrer](demarrer.md#session-courte-ou-session-longue)).
+- **Traiter une personne comme vivante par défaut**, et contrôler avant tout partage (voir [Vie privée](vie-privee.md#avant-de-partager-une-partie-de-larbre)). Sur les données réelles, le nouveau contrôle a signalé des fiches sans décès établi que rien ne marquait comme vivantes : des personnes peut-être en vie, et d'autres dont le décès restait à noter.
 - **Distinguer le carnet du récit.** Un premier carnet imprimable, avec une note sourcée par page, a plu à son premier lecteur, mais il ne racontait pas une histoire. L'annoncer comme un carnet dès la couverture (voir [Raconter](raconter.md#un-carnet-de-notes-généalogiques)).
 
 ## Les limites des agents

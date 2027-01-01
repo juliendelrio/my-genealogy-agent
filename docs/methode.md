@@ -16,6 +16,8 @@ Le niveau s'attache à **chaque affirmation**, pas à la personne. On peut avoir
 
 Un arbre en ligne est une piste, jamais une preuve : les arbres se recopient entre eux. Il faut remonter à l'acte.
 
+Il peut tout de même aider à chercher une parenté avec une personne connue. Cherchez sur le web un nom de famille rare avec sa région. Si un arbre donne la chaîne, relisez chaque acte, puis cherchez dans vos propres actes un lien écrit, comme un témoin dit « oncle » ou « cousin ». Essayé une seule fois : le rattachement obtenu reste une hypothèse.
+
 ### Une lignée vaut son lien le plus faible
 
 Si la filiation d'un ancêtre est une hypothèse, tous ceux qui sont au-dessus de lui sont incertains **en tant qu'ancêtres**, même si chacun de leurs actes est sûr. Dans le projet d'origine, des centaines de liens « prouvés » se trouvaient au-dessus d'une hypothèse, sans aucun avertissement. Le document généré `docs/ancetres.md` l'indique maintenant : « lignée incertaine depuis N ».
@@ -46,6 +48,8 @@ Une piste bloquée se note, et on passe à la suivante. Le numérique d'abord, l
 ### Si l'acte est introuvable
 
 Cherchez ceux des frères et sœurs : ils nomment en principe les mêmes parents, et peuvent donner un âge ou un village qui manque. Vérifiez qu'il s'agit bien de la même fratrie, et non d'homonymes ou de demi-frères et demi-sœurs.
+
+Si cela ne suffit pas, cherchez un contrat de mariage ou un partage chez le notaire (voir [Archives notariales](notaires.md)).
 
 ### Si la recherche est vide
 
@@ -100,6 +104,10 @@ Noter le contrôle. S'il reste un second candidat, ou si les tables n'ont pas é
 
 Garder les deux versions, chacune avec sa source, et prévenir l'humain. L'acte le plus proche de l'événement est en général le plus fiable, mais les actes se trompent aussi, notamment sur les âges et les liens de parenté. L'agent ne choisit jamais en silence.
 
+### Compter les témoins, pas les documents
+
+Trois documents qui disent la même chose ne font pas toujours trois preuves. Pour chaque détail, demandez-vous qui l'a donné, et s'il l'a vu. Un index, une copie, un arbre en ligne ou deux actes déclarés par la même personne font une seule voix. Règle nouvelle, pas encore éprouvée.
+
 ## Garder ou non une information
 
 | Situation | Décision |
@@ -118,7 +126,7 @@ Garder les deux versions, chacune avec sa source, et prévenir l'humain. L'acte 
 4. La session principale compare et rouvre l'image à chaque écart.
 5. Si l'image ne permet pas de trancher, écrire `[incertain]`.
 
-Ce n'est pas un contrôle indépendant complet : le relecteur est aussi une IA et peut partager les biais du premier lecteur.
+Ce n'est pas un contrôle indépendant complet : le relecteur est aussi une IA et peut partager les biais du premier lecteur. Deux IA d'accord ne prouvent donc pas une lecture : un mot douteux se règle avec une personne ou un autre acte.
 
 Dans le modèle, l'agent `relecteur` peut seulement lire des fichiers. Celui du projet d'origine pouvait aussi recadrer et agrandir les images, ce qui aide sur une écriture difficile. La version restreinte protège mieux l'aveugle, mais n'a pas été éprouvée.
 

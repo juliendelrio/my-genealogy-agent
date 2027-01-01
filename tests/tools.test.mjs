@@ -124,6 +124,59 @@ test('a possible duplicate is a warning, a namesake born later is not', (t) => {
   assert.match(add('~1851').stdout, /I1 et I5 Modele Jean : même nom et naissance compatible/);
 });
 
+test('nobody counts as living in the fictional family', (t) => {
+  const { run } = project(t);
+  const result = run('data.mjs', 'living');
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /^0 personne/);
+  assert.doesNotMatch(run('data.mjs', 'check').stdout, /encore en vie/);
+});
+
+test('a person counts as living unless the death or an old birth is established', (t) => {
+  const year = new Date().getFullYear();
+  const birth = (date, level = 'proven') => `event(id, { type: 'birth', date: '${date}', level: '${level}', sources: ['S1'] });`;
+  const death = (level) => `event(id, { type: 'death', date: '${year - 5}', level: '${level}', sources: ['S1'] });`;
+  for (const [name, body, expected] of [
+    ['no date', '', true],
+    ['recent birth', birth(year - 60), true],
+    ['109 years', birth(year - 109), true],
+    ['old birth', birth(year - 112), false],
+    ['old birth, only a hypothesis', birth(year - 150, 'hypothesis'), true],
+    ['two versions of the birth', birth(year - 150) + birth(year - 60, 'hypothesis'), true],
+    ['established death', birth(year - 60) + death('proven'), false],
+    ['hypothetical death', birth(year - 60) + death('hypothesis'), true],
+    ['undated parent of someone born in 1850', "P('I1').father.id = id; P(id).sosa = [2]; P('I2').sosa = [];", false],
+    ['undated child of someone born by 1848', "P(id).father = { id: 'I2', level: 'proven', sources: ['S1'] };", true],
+    ['undated child of someone born in 1750', `P(id).father = { id: addPerson({ surname: 'ANCIEN', given: 'Luc', sex: 'M', nameSources: ['S1'] }), level: 'proven', sources: ['S1'] }; event(P(id).father.id, { type: 'birth', date: '1750', sources: ['S1'] });`, false],
+  ]) {
+    const { run, edit } = project(t);
+    const result = edit(`const id = addPerson({ surname: 'FICTIF', given: 'Yves', sex: 'M', nameSources: ['S1'] }); ${body}`);
+    assert.equal(result.status, 0, `${name}: ${result.stderr}`);
+    assert.equal(/FICTIF Yves : peut-être encore en vie/.test(result.stdout), expected, name);
+    assert.equal(/FICTIF Yves/.test(run('data.mjs', 'living').stdout), expected, name);
+  }
+});
+
+test('records that name a living person are listed', (t) => {
+  for (const [text, expected] of [
+    ['Vu avec Zoé FICTIVE.', true], ['FICTIVE, Zoé', true], ['Zoe Anne Fictive', true],
+    ['Déclaré par Zoé VARIANTE', true], ['Déclaré par Zoé AUTRENOM', true], ['Témoin :\nZoé FICTIVE\nvoisine', true], ['Témoin Zoé\nFICTIVE', true],
+    ['Zoé et Paul FICTIVE', false], ['Zoé EXEMPLE. FICTIVE', false], ['Paul FICTIVE', false],
+  ]) {
+    const { run, edit } = project(t);
+    const result = edit(`addPerson({ surname: 'FICTIVE (dite AUTRENOM)', given: 'Zoé Marie', sex: 'F', living: true, variants: ['VARIANTE'], nameSources: ['S1'] });
+      S('S1').transcription = ${JSON.stringify(text)};`);
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(/^- S1 : I\d+$/m.test(run('data.mjs', 'living').stdout), expected, text);
+  }
+});
+
+test('a living person without a full name is reported as such', (t) => {
+  const { run, edit } = project(t);
+  assert.equal(edit("addPerson({ surname: 'FICTIVE', given: '', sex: 'F', living: true, nameSources: ['S1'] });").status, 0);
+  assert.match(run('data.mjs', 'living').stdout, /Sans nom complet.*: I\d+/);
+});
+
 test('the blind review list hides names', (t) => {
   const { root, run, edit } = project(t);
   const file = 'Sources/1850-03-12 Acte de naissance - MODÈLE Jean - Villefictive.jpg';
