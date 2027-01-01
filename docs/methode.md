@@ -18,6 +18,10 @@ Un arbre en ligne est une piste, jamais une preuve : les arbres se recopient ent
 
 Il peut tout de même aider à chercher une parenté avec une personne connue. Cherchez sur le web un nom de famille rare avec sa région. Si un arbre donne la chaîne, relisez chaque acte, puis cherchez dans vos propres actes un lien écrit, comme un témoin dit « oncle » ou « cousin ». Essayé une seule fois : le rattachement obtenu reste une hypothèse.
 
+### Lecture ou identité
+
+« L'acte dit Jean MODÈLE » et « c'est notre Jean MODÈLE » sont deux affirmations. La première peut être sûre et la seconde douteuse. Pour une hypothèse, écrivez dans les remarques `Doute : lecture` ou `Doute : identité`, puis pourquoi : on ne lève pas ces deux doutes de la même façon. Règle proposée, pas encore essayée.
+
 ### Une lignée vaut son lien le plus faible
 
 Si la filiation d'un ancêtre est une hypothèse, tous ceux qui sont au-dessus de lui sont incertains **en tant qu'ancêtres**, même si chacun de leurs actes est sûr. Dans le projet d'origine, des centaines de liens « prouvés » se trouvaient au-dessus d'une hypothèse, sans aucun avertissement. Le document généré `docs/ancetres.md` l'indique maintenant : « lignée incertaine depuis N ».
@@ -124,7 +128,7 @@ Noter le contrôle. S'il reste un second candidat, ou si les tables n'ont pas é
 
 ## Quand deux sources se contredisent
 
-Garder les deux versions, chacune avec sa source, et prévenir l'humain. L'acte le plus proche de l'événement est en général le plus fiable, mais les actes se trompent aussi, notamment sur les âges et les liens de parenté. L'agent ne choisit jamais en silence.
+Garder les deux versions, chacune avec sa source, et prévenir l'humain. Si une seule est retenue, noter la source contraire dans [`contradictedBy`](outils.md#les-sources-qui-contredisent). L'acte le plus proche de l'événement est en général le plus fiable, mais les actes se trompent aussi, notamment sur les âges et les liens de parenté. L'agent ne choisit jamais en silence.
 
 ### Compter les témoins, pas les documents
 

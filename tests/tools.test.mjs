@@ -177,6 +177,89 @@ test('a living person without a full name is reported as such', (t) => {
   assert.match(run('data.mjs', 'living').stdout, /Sans nom complet.*: I\d+/);
 });
 
+// Adds the parents of I2: I5 (Sosa 4) and I6 (Sosa 5), linked by the sources given.
+const grandparents = (father, mother = ['S1']) => `
+  const g = (sosa, given, sex) => addPerson({ sosa: [sosa], surname: 'FICTIF', given, sex, nameSources: ['S1'] });
+  P('I2').father = { id: g(4, 'Yves', 'M'), level: 'proven', sources: ${JSON.stringify(father)} };
+  P('I2').mother = { id: g(5, 'Zoé', 'F'), level: 'proven', sources: ${JSON.stringify(mother)} };
+  F.sources.push({ ...S('S1'), id: 'S3', title: 'Autre acte fictif' });`;
+// Returns the lines listed under a title of the impact report.
+const section = (out, title) => (out.split(/\n\n/).find((b) => b.startsWith(title)) || '').split('\n').slice(1).join('\n');
+
+test('impact of a source: what falls, what holds, and who is no longer linked', (t) => {
+  const { data, run, edit } = project(t);
+  const done = edit(`${grandparents(['S3'], ['S1', 'S3'])}
+    F.story.push({ title: 'Conte', paragraphs: [{ text: 'Un fait [S3].', level: 'proven' }] });`);
+  assert.equal(done.status, 0, done.stderr);
+  const before = fs.readFileSync(data, 'utf8');
+  const { status, stdout, stderr } = run('data.mjs', 'impact', 'S3');
+  assert.equal(status, 0, stderr);
+  assert.match(section(stdout, 'Ne tient plus'), /I2 .*père : I\d+ FICTIF Yves/);
+  assert.match(section(stdout, 'Ne tient plus'), /Conte/);
+  assert.match(section(stdout, 'Tient encore'), /mère : I\d+ FICTIF Zoé.* : S1/);
+  const lost = section(stdout, 'Ancêtres qui ne sont plus rattachés');
+  assert.match(lost, /Yves/);
+  assert.doesNotMatch(lost, /Zoé|Paul/);
+  assert.equal(fs.readFileSync(data, 'utf8'), before);
+});
+
+test('impact of a person: the ancestors above are listed, the other branch is not', (t) => {
+  const { run, edit } = project(t);
+  const done = edit(`${grandparents(['S1'])}
+    addPerson({ surname: 'MODÈLE', given: 'Luc', sex: 'M', nameSources: ['S1'], father: { id: 'I2', level: 'proven', sources: ['S1'] } });
+    addPerson({ surname: 'FICTIF', given: 'Oncle', sex: 'M', nameSources: ['S1'], father: { id: P('I2').father.id, level: 'proven', sources: ['S1'] } });`);
+  assert.equal(done.status, 0, done.stderr);
+  const { stdout } = run('data.mjs', 'impact', 'I2');
+  assert.match(section(stdout, 'Enfants dont'), /Jean[^]*Luc/);
+  assert.match(section(stdout, 'Autres fiches'), /^- I3 /);
+  const lost = section(stdout, 'Cette personne et ses ancêtres');
+  for (const name of ['Paul', 'Yves', 'Zoé']) assert.match(lost, new RegExp(name));
+  assert.doesNotMatch(lost, /Anne|Jean/);
+  assert.match(section(stdout, 'Autres enfants de ces ancêtres'), /^- I\d+ FICTIF Oncle$/);
+});
+
+test('impact keeps an ancestor who is still reached by another path', (t) => {
+  const { run, edit } = project(t);
+  const done = edit(`${grandparents(['S1'])}
+    const shared = P('I2').father.id;
+    P(shared).sosa = [4, 6];
+    P('I3').father = { id: shared, level: 'proven', sources: ['S1'] };`);
+  assert.equal(done.status, 0, done.stderr);
+  const lost = section(run('data.mjs', 'impact', 'I2').stdout, 'Cette personne et ses ancêtres');
+  assert.match(lost, /Paul[^]*Zoé/);
+  assert.doesNotMatch(lost, /Yves/);
+});
+
+test('impact refuses an unknown id', (t) => {
+  const { run } = project(t);
+  for (const args of [['I99'], []]) {
+    const result = run('data.mjs', 'impact', ...args);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /inconnu/);
+  }
+});
+
+test('a contradicting source is shown in the documents', (t) => {
+  const { root, run, edit } = project(t);
+  const done = edit("P('I1').events[0].contradictedBy = ['S2']; P('I1').father.contradictedBy = ['S2']; P('I1').nameContradictedBy = ['S2'];");
+  assert.equal(done.status, 0, done.stderr);
+  assert.equal(run('data.mjs', 'docs').status, 0);
+  const text = fs.readFileSync(path.join(root, 'docs', 'ancetres.md'), 'utf8');
+  assert.equal(text.match(/contredit par S2/g)?.length, 3);
+  assert.match(section(run('data.mjs', 'impact', 'S2').stdout, 'Contredit par elle'), /nom[^]*père[^]*1850-03-12|nom[^]*1850-03-12[^]*père/);
+});
+
+test('a wrong contradiction is refused', (t) => {
+  for (const [value, message] of [["['S99']", /S99 inconnue/], ["['S1']", /à la fois pour et contre/], ["'S2'", /doit être une liste/]]) {
+    for (const target of ["P('I1').events[0].contradictedBy", "P('I1').father.contradictedBy", "P('I1').nameContradictedBy"]) {
+      const { edit } = project(t);
+      const result = edit(`${target} = ${value};`);
+      assert.equal(result.status, 1, target);
+      assert.match(result.stderr, message);
+    }
+  }
+});
+
 test('the blind review list hides names', (t) => {
   const { root, run, edit } = project(t);
   const file = 'Sources/1850-03-12 Acte de naissance - MODÈLE Jean - Villefictive.jpg';

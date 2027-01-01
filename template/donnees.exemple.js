@@ -1,5 +1,7 @@
 // Fictional family, for demonstration only. Copy this file to donnees.js, then replace its content.
 // After the marker below, keep strict JSON: quoted keys, no comments, no trailing commas.
+// Optional, on an event, a father or a mother: "contradictedBy": ["S2"], the sources that contradict a claim you keep.
+// For the name of a person: "nameContradictedBy": ["S2"]. The same source cannot be for and against.
 window.FAMILY = {
   "updated": "2000-01-01",
   "persons": [
