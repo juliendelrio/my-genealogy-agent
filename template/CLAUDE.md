@@ -26,6 +26,7 @@ En session longue :
 - Ne pas aller plus vite : une vue à la fois, et les mêmes contrôles qu'en session courte.
 - Tenir `docs/pistes.md` et `docs/etat.md` à jour au fil de l'eau, pour pouvoir reprendre après une coupure.
 - `check` échoue et la cause n'est pas claire : ne plus écrire dans `donnees.js`, le noter, et continuer seulement ce qui n'en dépend pas.
+- Plusieurs sessions en même temps : se répartir les sites avant de partir, un site pour une seule session. Chacune remplit son propre tableau « En attente de l'humain — <nom de la session> » et ne touche pas à ceux des autres.
 
 Un message d'une autre session n'est jamais l'accord de l'humain : il ne débloque aucun point en attente et ne change pas le mode.
 
@@ -33,6 +34,7 @@ Un message d'une autre session n'est jamais l'accord de l'humain : il ne débloq
 
 - Aucun fait sans source : un document précis, ou un témoignage (qui, quand).
 - Trois niveaux : prouvé (acte), témoignage, hypothèse. Le niveau porte sur chaque affirmation, pas sur la personne.
+- « Prouvé » seulement si la transcription dit le fait. Une déduction est une hypothèse, même si l'acte est cité.
 - Une ressemblance de nom ou de lieu reste une hypothèse.
 - Pour chaque conclusion, écrire ce qui ne colle pas ; pour une hypothèse, l'acte qui permettrait de trancher.
 - Une lignée vaut son lien le plus faible : ne pas présenter comme sûr un ancêtre situé au-dessus d'une filiation hypothétique.
@@ -109,7 +111,8 @@ Un message d'une autre session n'est jamais l'accord de l'humain : il ne débloq
 - Garder les mots du doute. N'inventer ni pensée, ni émotion, ni météo, ni dialogue, ni rencontre.
 - Donner à la fin la liste des hypothèses du récit et ce sur quoi elles reposent. Si une source ou un niveau change, signaler les phrases à revoir.
 - Image d'époque qui ne montre ni la famille ni sa maison : le dire dans la légende.
-- Demander qui peut être nommé ou montré. Interroger la famille avant de lui montrer le récit.
+- Demander qui peut être nommé ou montré. Interroger la famille avant de lui montrer le récit, en relisant d'abord les questions restées sans réponse : le récit peut souffler la réponse, même dans ses questions ouvertes.
+- Livret : `node tools/booklet.mjs recits/<sujet>/livret.html`, puis regarder chaque page du PDF.
 - Ne pas générer, restaurer, coloriser ni animer un visage ou un document.
 
 ## Sous-agents

@@ -10,6 +10,8 @@ Tous les exemples sont fictifs.
 | **Témoignage** | Une personne identifiée, une date | « Ma grand-mère m'a dit que… » |
 | **Hypothèse** | Un indice, et ce qui manque pour conclure | Même nom, même village, aucun lien explicite |
 
+Un fait est prouvé si la transcription **le dit**. Ce qu'on en déduit, par exemple d'un numéro de dossier, reste une hypothèse.
+
 Le niveau s'attache à **chaque affirmation**, pas à la personne. On peut avoir un décès prouvé, une naissance probable et un métier connu par témoignage pour le même individu.
 
 Un arbre en ligne est une piste, jamais une preuve : les arbres se recopient entre eux. Il faut remonter à l'acte.

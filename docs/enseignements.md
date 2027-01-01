@@ -29,6 +29,7 @@ Constats tirés d'un projet réel, généralisés pour ne rien révéler de la f
 
 - Images non enregistrées sur le moment : il a fallu tout rouvrir. Si vous préférez ne pas garder de copie, soignez la référence et la transcription.
 - Captures mal raccordées, qui font disparaître des lignes de l'acte.
+- Livret avec des pages de hauteur fixe : le texte trop long était coupé sans alerte. Regarder chaque page du PDF.
 - Trop de requêtes vers un service : accès coupé pendant 24 heures.
 - Documentation en retard sur les données.
 - Décisions prises par l'agent alors qu'elles revenaient à l'humain.
@@ -55,7 +56,7 @@ Constats tirés d'un projet réel, généralisés pour ne rien révéler de la f
 - **Noter au fil de l'eau ce qui mérite d'être partagé.** Le projet privé tient un fichier d'améliorations de méthode et d'outils, écrites sans donnée familiale dès le départ, au lieu de tout nettoyer à la fin. C'est une pratique nouvelle, pas encore éprouvée. Le fichier reste privé, et chaque ajout est relu avant publication.
 - **Interroger sans souffler la réponse**, transcrire avant de comparer au nom attendu, préciser la sorte de recherche vide, et écrire toujours ce qui ne colle pas (voir [Méthode](methode.md)). Ces règles viennent d'être ajoutées.
 - **Laisser l'humain choisir, site par site**, quand les conditions limitent les outils automatiques (voir [Sources](sources.md#quand-les-conditions-limitent-les-outils-automatiques)). Règle nouvelle aussi.
-- **Contrôler un récit phrase par phrase**, avec la source et le niveau de preuve de chacune, avant de le mettre en forme (voir [Raconter](raconter.md)). La même page note deux idées à expérimenter plus tard : un petit livre imprimé et un film commenté.
+- **Contrôler un récit phrase par phrase**, avec la source et le niveau de preuve de chacune, avant de le mettre en forme (voir [Raconter](raconter.md)). Pour un livret, un [outil](outils.md#le-livret) fait ce contrôle. La même page note une idée à expérimenter plus tard : un film commenté.
 - **Deux modes de session** : courte, l'agent s'arrête dès qu'il a besoin de l'humain ; longue, il met les blocages de côté et continue (voir [Démarrer](demarrer.md#session-courte-ou-session-longue)).
 
 ## Les limites des agents
