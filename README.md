@@ -42,6 +42,8 @@ Un agent lit vite, cherche longtemps et tient bien ses notes. Il produit aussi, 
 
 Plusieurs idées viennent du projet [arbol-genealogico](https://github.com/zenekax/arbol-genealogico) (en espagnol, licence MIT), reprises avec nos mots : la lignée qui vaut son lien le plus faible, la question posée à la famille sans souffler de nom, la transcription avant la comparaison, ce qui ne colle pas et l'acte qui permettrait de trancher, les différentes sortes de recherche vide, les actes des frères et sœurs et la version à copier-coller.
 
+La page [Raconter](docs/raconter.md) s'inspire d'un [prompt partagé sur X par mstockton](https://x.com/mstockton/status/2138996407268675816) (en anglais), qui décrit un film de famille commenté.
+
 ## Licence
 
 [Apache 2.0](LICENSE)

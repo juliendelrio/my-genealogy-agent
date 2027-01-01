@@ -2,7 +2,7 @@
 
 Un récit, un livret, un exposé ou un film rend les recherches vivantes. Il rend aussi une erreur plus convaincante. Ces règles servent à raconter **sans dépasser les preuves**.
 
-Plusieurs idées viennent d'un prompt partagé sur Twitter, reprises avec nos mots. **Rien ici n'a encore été éprouvé.**
+Plusieurs idées viennent d'un [prompt partagé sur X par mstockton](https://x.com/mstockton/status/2138996407268675816) (en anglais), reprises avec nos mots. **Rien ici n'a encore été éprouvé.**
 
 ## Avant d'écrire
 
