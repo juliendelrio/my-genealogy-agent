@@ -9,7 +9,10 @@ Les conseils communs à toutes les visionneuses sont dans [Sources](sources.md#a
 | Département | Site | À l'ouverture, pour l'humain |
 |---|---|---|
 | [Aude](#aude) | mdr.aude.fr | Rien d'affiché. **Refuse les requêtes automatiques hors navigateur** |
+| [Calvados](#calvados) | archives.calvados.fr | Conditions à accepter. **Refuse les requêtes automatiques hors navigateur** |
 | [Cher](#cher) | archives18.fr | Contrôle anti-robot, cookies |
+| [Creuse](#creuse) | archives.creuse.fr | Intervention humaine nécessaire. **Refuse les requêtes automatiques hors navigateur** |
+| [Hauts-de-Seine](#hauts-de-seine) | archives.hauts-de-seine.fr | Non noté. **Refuse les requêtes automatiques hors navigateur** |
 | [Lot-et-Garonne](#lot-et-garonne) | lotetgaronne.archives.prismia.fr | Avis de protection des données |
 | [Nièvre](#nièvre) | archives.nievre.fr | Conditions de réutilisation. **Refuse les requêtes automatiques hors navigateur** |
 | [Oise](#oise) | ressources.archives.oise.fr | Conditions, qui reviennent parfois |
@@ -18,6 +21,8 @@ Les conseils communs à toutes les visionneuses sont dans [Sources](sources.md#a
 | [Seine-et-Marne](#seine-et-marne) | archives-en-ligne.seine-et-marne.fr | Rien d'affiché |
 | [Seine-Maritime](#seine-maritime) | archivesdepartementales76.net | Rien d'affiché |
 | [Val-de-Marne](#val-de-marne) | archives.valdemarne.fr | Licence, page anti-robot possible |
+| [Val-d'Oise](#val-doise) | archives.valdoise.fr | Licence à accepter |
+| [Yvelines](#yvelines) | archives.yvelines.fr | Page anti-robot |
 
 ## Aude
 
@@ -27,12 +32,28 @@ Les conseils communs à toutes les visionneuses sont dans [Sources](sources.md#a
 - **Ouvrir** : le titre d'un résultat mène à une notice, l'icône ouvre l'image. Vérifier la cote affichée en haut.
 - **Piège** : si « Le serveur n'a pas pu fournir la partie d'image » s'affiche, valider avec Entrée, puis réessayer.
 
+## Calvados
+
+- **Accès** : les conditions s'affichent avant l'ouverture d'un registre. C'est à l'humain de les accepter.
+- **Citer** : lien stable `ark` et numéro de « média », l'équivalent de la vue.
+
 ## Cher
 
 - **Accès** : le contrôle anti-robot revient à l'humain. Les cookies de statistiques peuvent être refusés.
 - **Chercher** : pas de lien direct vers un registre. Partir de la liste, avec les filtres Commune et Année.
 - **Piège** : les années s'ajoutent. Retirer l'ancienne avant d'en saisir une autre.
 - **Lire** : attendre une dizaine de secondes après un changement de vue.
+
+## Creuse
+
+- **Chercher** : il existe un index des noms, collaboratif et incomplet. Une absence n'y prouve rien.
+- **Piège** : chaque orthographe y est séparée, particule comprise (« DUMODÈLE » et « DU MODÈLE »). Les essayer une par une : le joker `*` n'a rien donné lors de notre essai.
+- **Lacunes** : les dates annoncées pour un registre peuvent cacher des trous de plusieurs années. Certains registres ne suivent pas l'ordre des années : quelques vues au hasard ne suffisent pas pour conclure.
+- **Notaires** : certains répertoires sont en ligne. Celui que nous avons lu donne une ligne par acte, sans parents ni village. Il sert à trouver la date, puis à demander la minute.
+
+## Hauts-de-Seine
+
+- **Chercher** : pour la commune essayée, il y a une cote par année et par type d'acte. Elle augmente de 1 par an, ce qui aide à trouver l'année voulue. À vérifier pour les autres communes.
 
 ## Lot-et-Garonne
 
@@ -52,6 +73,8 @@ Les conseils communs à toutes les visionneuses sont dans [Sources](sources.md#a
 - **Lacunes** : importantes dans certains arrondissements, à cause notamment de registres brûlés en 1940. Les collections communales comblent parfois une lacune, et des tables décennales existent parfois sans les actes.
 - **Accès** : fermer le bandeau des conditions vaut acceptation. C'est à l'humain de le faire.
 - **Chercher** : par commune seule. Commune et année ensemble ne donnent rien.
+- **Collections** : une commune peut avoir des registres dans plusieurs séries (`3E`, `5MI`, `1MI`, `EDT`). Les regarder toutes avant de conclure à une lacune.
+- **Citer** : le lien `registre.html?id=…` ouvre le registre, pas la vue. Noter la cote et la vue à côté.
 - **Lire** : attendre 6 à 8 secondes à l'ouverture. La liste déroulante donne les repères d'années, et la vue 1 la cote et les lacunes.
 - **Piège** : trop de vues à la fois sature le serveur. Si une vue est vide, réessayer plus tard.
 - **Recensements** : celui de 1936 donne le nom de naissance des épouses, ce que ceux de 1921 à 1931 ne font pas toujours. En ville, les rues sont parfois par ordre alphabétique, avec les hôpitaux et prisons à la fin.
@@ -65,7 +88,7 @@ Les conseils communs à toutes les visionneuses sont dans [Sources](sources.md#a
 
 ## Pas-de-Calais
 
-Le site était en maintenance à chaque essai. Il n'a pas été évalué.
+Le site était en maintenance à chaque essai, y compris ceux d'un second projet le 31 décembre 2026. Il n'a pas été évalué. Des liens stables `ark` existent.
 
 ## Seine-et-Marne
 
@@ -82,3 +105,13 @@ Le site était en maintenance à chaque essai. Il n'a pas été évalué.
 
 - **Accès** : la licence et la page anti-robot reviennent à l'humain, avant toute action de l'agent.
 - **Chercher** : filtres Commune et Types de documents.
+
+## Val-d'Oise
+
+- **Accès** : la licence revient à l'humain, avant l'ouverture d'un registre.
+- **Lire** : dans les registres révolutionnaires, naissances, mariages, divorces et décès peuvent se suivre par sections. Chercher les pages de titre avant de lire acte par acte.
+- **Lire** : sur une écriture serrée, zoomer par demi-page. La page entière ne suffit pas pour repérer un nom.
+
+## Yvelines
+
+- **Accès** : la page anti-robot revient à l'humain.

@@ -19,6 +19,8 @@ Il ne couvre jamais :
 
 **Exemple : FamilySearch.** Ses [conditions](https://www.familysearch.org/en/legal/terms) (version du 1er septembre 2023, lue le 1er janvier 2027) autorisent à consulter, télécharger et imprimer pour un usage personnel et non commercial. Sans accord écrit, elles interdisent d'utiliser un logiciel pour télécharger en masse ou extraire le contenu, et de le republier. Le site peut suspendre ou retirer l'accès. L'IA n'y est pas mentionnée : ce silence ne vaut pas autorisation.
 
+**Images FamilySearch avec un cadenas.** Le compte ne suffit pas toujours. Noter le numéro de film et le numéro de groupe d'images (DGS), puis essayer depuis un centre FamilySearch ou une bibliothèque affiliée. Se renseigner avant de se déplacer.
+
 ## Services nationaux français
 
 | Service | Utile pour | À savoir |
@@ -28,9 +30,9 @@ Il ne couvre jamais :
 | Mémoire des hommes | Morts pour la France, journaux d'unités | Un soldat revenu vivant n'a pas de fiche de mort pour la France |
 | RetroNews | Presse ancienne | Recherche simple gratuite, filtres payants. Requêtes courtes : deux mots en général, ou un nom complet entre guillemets, avec ses variantes. Certains quotidiens ont une rubrique d'état civil qui donne les décès du jour avec l'âge. Lire l'image, pas le texte automatique |
 | Gallica | Livres, annuaires, presse | Peu pratiqué. **Refuse les requêtes automatiques hors navigateur** (constaté fin décembre 2026) |
-| Archives nationales | Instruments de recherche | Certaines copies sont payantes |
+| Archives nationales | Instruments de recherche, notaires de Paris | Certaines copies sont payantes. Les minutes de notaires cherchées n'avaient qu'une notice en ligne. Une notice peut se tromper : l'une donnait un mauvais prénom au père de la mariée. Lire l'acte |
 | Légifrance / Journal officiel | Textes officiels | Contrôle anti-robot sur les PDF : l'humain les télécharge |
-| Geneanet, Filae | Pistes | Remonter toujours à l'acte |
+| Geneanet, Filae | Pistes | Remonter toujours à l'acte. Geneanet a aussi des registres en images : une minute de notaire parisien, absente en ligne aux Archives nationales, y était lisible |
 | geo.api.gouv.fr | Coordonnées des communes | À préférer à la mémoire de l'agent |
 | [FranceArchives](https://francearchives.gouv.fr/article/37865/) | Débuter, trouver le bon service | Voir aussi la [liste de l'état civil numérisé](https://francearchives.gouv.fr/38170/) |
 
@@ -49,6 +51,7 @@ Chargez une vue à la fois et n'aspirez pas un registre entier. Attendez-vous à
 - Si une recherche ne donne rien, essayer moins de filtres : commune seule, puis années. Vérifier aussi que les anciens filtres sont bien effacés et qu'il n'y a pas de page suivante.
 - Noter la cote, la vue et le lien stable quand il existe. Sinon, noter de quoi retrouver l'acte à la main.
 - Une vue vide ou une erreur du serveur : attendre et réessayer plus tard, sans insister.
+- Le titre d'un registre peut être faux ou incomplet. Regarder le début, le milieu et la fin, et noter les années réellement présentes.
 - Une lacune annoncée n'est pas toujours exacte, et une collection communale peut la combler.
 - Mariage introuvable : lire les publications dans la commune de l'autre époux.
 

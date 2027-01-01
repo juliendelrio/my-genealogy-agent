@@ -26,13 +26,13 @@ Un agent lit vite, cherche longtemps et tient bien ses notes. Il produit aussi, 
 | [Enseignements](docs/enseignements.md) | Les erreurs rencontrées, ce qui marche, ce qui marche moins bien |
 | [Outils](docs/outils.md) | Les scripts de contrôle, le format des données |
 | [Sources](docs/sources.md) | Les services en ligne utiles et leurs limites |
-| [Archives départementales](docs/archives-departementales.md) | Mode d'emploi de neuf sites déjà essayés, et un non évalué |
+| [Archives départementales](docs/archives-departementales.md) | Mode d'emploi de quatorze sites déjà essayés, et un non évalué |
 | [Vie privée](docs/vie-privee.md) | Ce qu'il ne faut pas publier, et comment vérifier |
 | [`template/`](template/) | Le projet à copier : consignes, skills, sous-agent, scripts, fiches de suivi |
 
 ## Limites
 
-- La méthode vient d'un seul projet, surtout sur des sources françaises. Ce n'est pas une norme généalogique.
+- La méthode vient d'un seul projet, surtout sur des sources françaises. Un second projet a complété les fiches de sites. Ce n'est pas une norme généalogique.
 - Aucun paléographe n'a contrôlé les lectures faites avec elle.
 - Il n'y a ni import ni export GEDCOM, ni affichage graphique de l'arbre.
 - Les noms et les actes donnés en exemple sont fictifs.
