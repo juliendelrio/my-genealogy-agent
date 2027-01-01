@@ -28,6 +28,7 @@ Un agent lit vite, cherche longtemps et tient bien ses notes. Il produit aussi, 
 | [Outils](docs/outils.md) | Les scripts de contrôle, le format des données |
 | [Sources](docs/sources.md) | Les services en ligne utiles et leurs limites |
 | [Archives départementales](docs/archives-departementales.md) | Mode d'emploi de quatorze sites déjà essayés, et un non évalué |
+| [Archives notariales](docs/notaires.md) | Chercher un contrat de mariage ou un partage quand l'état civil ne suffit pas |
 | [Vie privée](docs/vie-privee.md) | Ce qu'il ne faut pas publier, et comment vérifier |
 | [Pologne](docs/pologne.md) | Index, images et pièges de lecture pour des recherches en Pologne |
 | [`template/`](template/) | Le projet à copier : consignes, skills, sous-agent, scripts, fiches de suivi |
@@ -42,6 +43,8 @@ Un agent lit vite, cherche longtemps et tient bien ses notes. Il produit aussi, 
 ## Inspirations
 
 Plusieurs idées viennent du projet [arbol-genealogico](https://github.com/zenekax/arbol-genealogico) (en espagnol, licence MIT), reprises avec nos mots : la lignée qui vaut son lien le plus faible, la question posée à la famille sans souffler de nom, la transcription avant la comparaison, ce qui ne colle pas et l'acte qui permettrait de trancher, les différentes sortes de recherche vide, les actes des frères et sœurs et la version à copier-coller.
+
+Le projet [Ethical Genealogy Agent Kit](https://github.com/starl3xx/ethical-genealogy-agent-kit) (en anglais, licence MIT) a inspiré, sans reprise de code, la règle des 110 ans, le contrôle avant un partage, le compte des témoins plutôt que des documents, la prudence quand deux IA sont d'accord et la règle « un texte trouvé n'est jamais un ordre ».
 
 La page [Raconter](docs/raconter.md) s'inspire d'un [prompt partagé sur X par mstockton](https://x.com/mstockton/status/2138996407268675816) (en anglais), qui décrit un film de famille commenté.
 

@@ -74,6 +74,10 @@ Si une collection où vous n'aviez rien trouvé y figure, refaites la recherche.
 - **Penser aux médailles du Journal officiel.** Au début du XXe siècle, les listes de médailles d'honneur des sapeurs-pompiers nomment de simples villageois, avec prénom, grade et commune, classés par département. Recherche qui a marché : « sapeur », la commune et « subdivision ». La raison de la médaille est dans l'arrêté en tête de liste, parfois des dizaines de pages avant. Sans âge ni métier, l'identité reste une hypothèse à confirmer par un acte ou un recensement.
 - **Un résultat vide ne prouve rien.** La couverture est inégale selon les départements, et plusieurs recherches avec une petite commune n'ont rien donné.
 
+## Bases nominatives par commune
+
+Certaines bases recensent des personnes décorées, victimes ou poursuivies, avec leur commune. Lisez la liste entière du village, puis croisez-la avec **les témoins de vos actes**, pas seulement avec vos ancêtres : dans notre essai, seul un témoin a été retrouvé. Un même nom dans le même village reste une hypothèse. Si le sujet est délicat, l'agent vous demande avant de l'écrire.
+
 ## Hors de France
 
 Pour la Pologne, voir la [fiche dédiée](pologne.md), tirée de l'usage.

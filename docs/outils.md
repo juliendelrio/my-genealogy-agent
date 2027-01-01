@@ -7,6 +7,7 @@ Les scripts sont dans `template/tools/`. Ils n'ont besoin que de Node.js et ont 
 | `node tools/data.mjs check` | Refuse les données incohérentes et signale les invraisemblances |
 | `node tools/data.mjs docs` | Génère `docs/ancetres.md` et `docs/sources.md` |
 | `node tools/data.mjs registers <texte>` | Liste les registres déjà utilisés |
+| `node tools/data.mjs living` | Liste les personnes à traiter comme vivantes, et ce qui les nomme |
 | `node tools/data.mjs backup` | Copie `donnees.js` dans `sauvegardes/` |
 | `node tools/apply.mjs <modification.mjs>` | Sauvegarde, modifie, contrôle, et restaure si le contrôle échoue |
 | `node tools/blind.mjs S1 S2` ou `<nombre>` | Prépare une relecture à l'aveugle |
@@ -19,6 +20,15 @@ Une affirmation sans niveau ou sans source, un fait « prouvé » sans acte, un 
 Il **signale sans bloquer** les invraisemblances, comme une mort avant la naissance ou un parent trop jeune, un mariage enregistré chez un seul des deux époux, et les doublons possibles (même nom, naissances compatibles, ou baptême dans les trois mois qui suivent la naissance) : un acte peut surprendre et être vrai. Sans date de décès, il se sert de l'inhumation.
 
 Il vérifie qu'un acte est cité, pas que l'acte dit bien ce qu'on lui fait dire. Un mariage dont le conjoint n'est pas renseigné (`spouse`) n'est pas contrôlé chez l'autre époux. Les doublons ne sont cherchés qu'entre des fiches qui ont une naissance ou un baptême daté : sans date, l'absence d'avertissement ne prouve rien.
+
+## Les personnes peut-être vivantes
+
+Une personne compte comme vivante, sauf si son décès est établi ou si sa naissance, établie, remonte à plus de 110 ans. Une hypothèse ne suffit ni pour l'un ni pour l'autre. Sans date de naissance, l'outil l'estime d'après les autres événements de la personne, ses enfants (au moins 12 ans de plus qu'eux) et ses parents (au plus 100 ans d'écart).
+
+- `check` signale, sans bloquer, celles qui ne portent pas `living: true`.
+- `living` les liste toutes, puis les fiches, sources et récits qui les nomment.
+
+Il ne voit ni les surnoms, ni les prénoms seuls, ni les images. Il cherche les variantes du nom de famille avec le prénom principal : une variante qui change aussi le prénom est manquée. Une personne sans nom complet n'est cherchée que par son identifiant. Il donne aussi quelques fausses alertes, par exemple quand un nom de famille est aussi un prénom. Une liste vide ne remplace pas une relecture.
 
 ## La lignée incertaine
 
@@ -78,7 +88,7 @@ Ses limites :
 - Il vérifie qu'une source est citée, pas qu'elle dit la même chose. C'est à vous de le relire dans `controle.md`.
 - « Prouvé » seulement si la transcription dit le fait. Dans le premier livret, une phrase « prouvée » citait bien un acte, mais le fait était déduit d'un numéro de dossier : l'outil ne pouvait pas le voir. Une déduction est une hypothèse, sauf si une seconde source fiable explique comment lire l'information ; citer alors les deux.
 - Un fait déclaré `free` par erreur passe : relisez aussi cette liste. Les années d'une chronologie, par exemple, sont des faits.
-- Il ne signale ni les personnes vivantes, ni une lignée incertaine.
+- Il ne signale ni les personnes vivantes, ni une lignée incertaine. Pour les premières, lancez `node tools/data.mjs living` et comparez avec le livret.
 - Le PDF a été produit sous Windows seulement. Ailleurs, indiquez au besoin le chemin du navigateur dans `BOOKLET_BROWSER`.
 
 ## Tests

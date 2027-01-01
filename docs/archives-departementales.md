@@ -49,7 +49,7 @@ Les conseils communs à toutes les visionneuses sont dans [Sources](sources.md#a
 - **Chercher** : il existe un index des noms, collaboratif et incomplet. Une absence n'y prouve rien.
 - **Piège** : chaque orthographe y est séparée, particule comprise (« DUMODÈLE » et « DU MODÈLE »). Les essayer une par une : le joker `*` n'a rien donné lors de notre essai.
 - **Lacunes** : les dates annoncées pour un registre peuvent cacher des trous de plusieurs années. Certains registres ne suivent pas l'ordre des années : quelques vues au hasard ne suffisent pas pour conclure.
-- **Notaires** : certains répertoires sont en ligne. Celui que nous avons lu donne une ligne par acte, sans parents ni village. Il sert à trouver la date, puis à demander la minute.
+- **Notaires** : certains répertoires sont en ligne. Celui que nous avons lu donne une ligne par acte, sans parents ni village. Il sert à trouver la date, puis à demander la minute. Voir [Archives notariales](notaires.md).
 
 ## Hauts-de-Seine
 
@@ -94,6 +94,7 @@ Le site était en maintenance à chaque essai, y compris ceux d'un second projet
 
 - **Chercher et lire** : même logiciel et mêmes gestes que pour l'[Aude](#aude).
 - **Lacunes** : certaines périodes manquent selon la commune.
+- **Notaires** : dictionnaires et une partie des répertoires en ligne, voir [Archives notariales](notaires.md#seine-et-marne).
 
 ## Seine-Maritime
 
