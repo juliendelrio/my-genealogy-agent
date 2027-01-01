@@ -16,6 +16,7 @@ Constats tirés d'un projet réel, généralisés pour ne rien révéler de la f
 - **Les noms propres mal lus sont l'erreur la plus fréquente.** Un nom rare se confirme sur deux actes.
 - Dates converties trop vite, ou prises dans la table au lieu de l'acte.
 - Acte voisin transcrit à la place du bon.
+- Liste en PDF lue dans le texte extrait : une colonne était décalée d'une ligne, et la bonne personne a failli être écartée. Lire la ligne sur l'image de la page.
 - Lecture présentée comme sûre alors qu'elle ne l'était pas.
 - Guillemets de répétition d'un recensement recopiés sans les expliquer : le métier et l'employeur d'une personne sont passés inaperçus. La règle qui en découle (voir [Méthode](methode.md#lire-et-transcrire)) est nouvelle, pas encore éprouvée.
 
