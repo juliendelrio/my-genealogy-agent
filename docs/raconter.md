@@ -35,6 +35,47 @@ Une phrase sans source est retirée. Une phrase sur un ancêtre situé au-dessus
 
 Un récit contient des noms, des lieux et parfois des personnes vivantes : relire [Vie privée](vie-privee.md). Vérifier aussi les conditions de réutilisation de chaque image, et noter son origine.
 
+## Piste : un petit livre imprimé
+
+**Idée à expérimenter plus tard.** Un livret d'une vingtaine de pages sur **une seule personne** de l'arbre, avec une idée par double page. Choisir quelqu'un qui a plusieurs actes et au moins un souvenir de famille, pas forcément l'ancêtre le plus ancien.
+
+### Ce qu'on peut y mettre
+
+- **Qui est-ce pour nous ?** Un petit arbre qui va de cette personne jusqu'au lecteur.
+- **Sa vie en une page** : dates, lieux, âges.
+- **Ses grandes étapes** : pour chacune, un acte, sa transcription et ce qu'il apprend.
+- **Ses lieux et son entourage** : carte des déplacements, parents, frères et sœurs, témoins.
+- **Un détail agrandi** : une signature, une rature, une note en marge.
+- **Son métier et son époque**, en séparant ce qui est général de ce qui la concerne vraiment.
+- **La parole des proches**, avec leur nom, s'ils sont d'accord, et la date.
+- **L'enquête** : comment on l'a retrouvée, les fausses pistes, ce qu'on ne sait pas.
+- **Les sources**, puis quelques pages blanches pour les souvenirs du lecteur.
+
+### Un format facile à envoyer à un imprimeur
+
+L'agent produit un PDF à partir du texte et d'un modèle de mise en page : une phrase corrigée, et le livre est régénéré. Ces valeurs courantes sont un point de départ, à confirmer avec la fiche technique de l'imprimeur :
+
+| Élément | Point de départ |
+|---|---|
+| Taille | A5 vertical (14,8 × 21 cm) |
+| Pages | 24 ou 32 ; toujours un multiple de 4 pour un livret agrafé |
+| Images | 300 points par pouce à la taille imprimée |
+| Bords | 3 mm de fond perdu, textes à 10 mm du bord au moins |
+| Polices | Libres et intégrées au PDF |
+| Fichiers | Intérieur et couverture, souvent séparés, et un PDF léger pour la famille |
+
+Un acte entier est peu lisible en A5 : le montrer en petit, avec la ligne importante agrandie à côté.
+
+### Les étapes
+
+1. Valider le texte avec le [tableau de contrôle](#le-tableau-de-contrôle) : une erreur imprimée ne se corrige plus.
+2. Choisir l'imprimeur **avant** la mise en page finale, et suivre sa fiche technique. Certains services n'acceptent pas de PDF.
+3. Essayer une double page, puis faire le livre complet.
+4. Contrôler le PDF : taille, nombre de pages, polices, netteté des images.
+5. Imprimer **un seul exemplaire** et le relire sur papier avant d'en commander d'autres.
+
+L'imprimeur ou le service en ligne reçoit tout le contenu. L'agent prépare les fichiers ; c'est l'humain qui vérifie la confidentialité, obtient l'accord des personnes vivantes citées, envoie et commande.
+
 ## Piste : un film commenté
 
 **Idée à expérimenter plus tard.** À partir des recherches, l'agent écrirait un documentaire d'une dizaine de minutes : les vrais actes à l'écran, la ligne utile éclairée, et une voix qui raconte.
