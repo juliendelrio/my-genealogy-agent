@@ -57,6 +57,15 @@ Chargez une vue à la fois et n'aspirez pas un registre entier. Attendez-vous à
 
 Notez ce que vous constatez dans un skill par site, à partir du [modèle fourni](../template/.claude/skills/site-modele/SKILL.md).
 
+## Repérer les nouveautés de FamilySearch
+
+FamilySearch ajoute et complète régulièrement ses collections : un nom absent un mois peut apparaître le suivant.
+
+- La [liste complète des collections](https://familysearch.org/search/collection/list) se trouve sur le site.
+- Le blog [The Ancestor Hunt](https://theancestorhunt.com/blog/familysearch-new-and-updated-collections-december-1-31-2026/) (en anglais) a publié la liste des collections ajoutées ou mises à jour en décembre 2026. Elle ne distingue pas les ajouts des mises à jour et ne donne pas le nombre d'actes.
+
+Si une collection où vous n'aviez rien trouvé y figure, refaites la recherche. Les années du titre ne garantissent pas que tout est indexé, ni que les images sont accessibles.
+
 ## Chercher dans RetroNews
 
 - **Partir de la plus petite commune connue.** Chercher le nom avec elle : les résultats sont moins nombreux et plus utiles qu'avec une ville, où les homonymes dominent.

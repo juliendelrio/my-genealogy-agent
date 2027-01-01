@@ -57,6 +57,8 @@ Cherchez ceux des frères et sœurs : ils nomment en principe les mêmes parents
 
 Seul le premier cas permet d'écarter un registre, et encore, sous réserve d'une mauvaise lecture. Avant d'écrire « rien » pour un moteur de recherche, refaites une recherche dont vous connaissez le résultat : si elle échoue aussi, le problème vient de l'outil.
 
+Une recherche vide dans un index n'est jamais définitive, car les index grandissent. Notez la **date** et le **nom exact de la collection**, puis refaites la recherche quand cette collection est mise à jour (voir [Repérer les nouveautés](sources.md#repérer-les-nouveautés-de-familysearch)). Cette règle est nouvelle, pas encore éprouvée.
+
 ## Interroger la famille
 
 Posez la question **avant** de montrer un nom, une légende ou une réponse possible : « Qui est sur cette photo ? », et non « Est-ce que c'est Paul ? ». Un nom reconnu après avoir été montré est un souvenir suggéré. Notez-le comme tel : il vaut moins qu'un nom donné spontanément.
