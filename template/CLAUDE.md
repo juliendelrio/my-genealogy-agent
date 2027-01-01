@@ -81,7 +81,9 @@ Lire `docs/etat.md`, `docs/pistes.md`, `A-FAIRE.md` et `docs/erreurs.md`, puis r
 ## Récits
 
 - Avant de mettre en forme un récit, un livret ou un film : un tableau avec chaque phrase, sa source et son niveau de preuve, à faire vérifier par l'humain.
-- Garder les mots du doute. N'inventer ni pensée, ni émotion, ni météo, ni dialogue.
+- Garder les mots du doute. N'inventer ni pensée, ni émotion, ni météo, ni dialogue, ni rencontre.
+- Donner à la fin la liste des hypothèses du récit et ce sur quoi elles reposent. Si une source ou un niveau change, signaler les phrases à revoir.
+- Image d'époque qui ne montre ni la famille ni sa maison : le dire dans la légende.
 - Demander qui peut être nommé ou montré. Interroger la famille avant de lui montrer le récit.
 - Ne pas générer, restaurer, coloriser ni animer un visage ou un document.
 
