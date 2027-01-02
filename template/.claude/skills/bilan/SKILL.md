@@ -19,7 +19,9 @@ Puis :
 
 1. Mettre à jour `docs/etat.md`, `docs/pistes.md` et `A-FAIRE.md`.
 2. Vérifier que les recherches vides sont notées, avec leur sorte (lu en entier, lu en partie, pas en ligne, accès restreint, erreur du site).
-3. Dire à l'humain ce qui est prouvé, ce qui reste une hypothèse et ce qu'il doit décider.
+3. En fin de session, ou après une correction de l'humain sur la façon de travailler : lancer l'agent `auto-amelioration` en mode `après`. Lui donner « Mission en cours » de `docs/etat.md`, les demandes de l'humain et vos propositions, **mot pour mot** : une session qui se résume se donne raison. Présenter ses corrections à l'humain, sans les appliquer d'office.
+4. Si une leçon servirait à d'autres familles : préparer un texte sans aucune donnée de l'arbre, avec des exemples inventés, et le montrer à l'humain. Il l'envoie lui-même s'il le souhaite : [comment proposer une amélioration](https://github.com/juliendelrio/my-genealogy-agent/blob/main/CONTRIBUTING.md).
+5. Dire à l'humain ce qui est prouvé, ce qui reste une hypothèse et ce qu'il doit décider.
 
 ## Relecture à l'aveugle
 

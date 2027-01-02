@@ -1,0 +1,53 @@
+name: Proposer une amélioration / Suggest an improvement
+description: Erreur, étape qui manque, essai réussi ou raté, idée. English is welcome.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Cette page est publique.** Aucun nom, lieu, date d'acte, cote ou image de votre arbre : des exemples inventés seulement.
+        **This page is public.** No name, place, record or image from your own tree: invented examples only.
+  - type: dropdown
+    id: part
+    attributes:
+      label: Partie concernée / Which part
+      options:
+        - Méthode / Method
+        - Site ou source / Website or source
+        - Outil / Tool
+        - Modèle de projet, skill ou agent / Template, skill or agent
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Ce que vous avez constaté / What you observed
+      description: Ce qui s'est passé, et ce que vous attendiez. Pour un outil, la commande et le message d'erreur, sans vos données.
+    validations:
+      required: true
+  - type: dropdown
+    id: tried
+    attributes:
+      label: Essayé combien de fois ? / How often did you try it?
+      options:
+        - Pas encore essayé, c'est une idée / Not yet, it is an idea
+        - Une fois / Once
+        - Plusieurs fois / Several times
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Ce que vous proposez / What you suggest
+  - type: input
+    id: context
+    attributes:
+      label: Contexte / Context
+      placeholder: Pays, type de source, système, agent, version de Node.js
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Vie privée / Privacy
+      options:
+        - label: J'ai relu mon texte. Il ne contient rien de mon arbre ni d'une personne vivante. / I checked that nothing comes from my own tree or concerns a living person.
+          required: true

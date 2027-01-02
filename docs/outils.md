@@ -106,6 +106,16 @@ Quand vous gardez un fait malgré une source contraire, notez-la dans `contradic
 
 Dans `docs/ancetres.md`, la dernière colonne ajoute « lignée incertaine depuis N » quand la filiation de l'ancêtre N, plus bas dans la lignée, est une hypothèse. Une phrase en tête donne le nombre de lignes concernées. Le niveau de chaque lien ne change pas, et un lien fondé sur un témoignage ne déclenche pas la marque.
 
+**Ne pas confondre avec `proof.mjs`**, qui est plus strict :
+
+| Filiation la plus faible de la lignée | `docs/ancetres.md` | `proof.mjs` |
+|---|---|---|
+| Prouvée | Pas de marque | Ancêtre prouvé |
+| Témoignage | Pas de marque | Pas encore prouvé |
+| Hypothèse | « Lignée incertaine » | Pas encore prouvé |
+
+Le premier signale un doute ; le second cherche ce qui manque encore comme actes.
+
 ## Modifier les données
 
 Écrivez un petit fichier dans `edits/` (ignoré par Git), relisez-le, puis passez-le à `apply.mjs`. Avec la famille fictive du modèle :
@@ -121,6 +131,25 @@ export default ({ P, addPerson, event }) => {
 - Ce fichier est du code exécuté avec vos droits : ne lancez que ce que vous avez relu.
 - `living` vaut `false` par défaut. Écrivez `living: true` pour une personne vivante.
 - Le niveau vaut `proven` par défaut ; le contrôle le refuse si aucun acte n'est cité.
+
+### Ajouter un premier acte
+
+Une personne doit citer une source qui existe déjà : ajoutez donc la source d'abord, avec le numéro suivant.
+
+```js
+export default ({ F, P, addPerson, event }) => {
+  F.sources.push({
+    id: 'S3', kind: 'record', title: 'Acte de naissance de Paul MODÈLE', date: '1820-05-02',
+    repository: 'Archives fictives', callNumber: 'FICTIF 2', view: 'vue 8', url: '',
+    transcription: 'Paul, fils de Luc MODÈLE [suite illisible].', notes: '',
+  });
+  event('I2', { type: 'birth', date: '1820-05-02', place: 'P1', sources: ['S3'] });
+  const id = addPerson({ sosa: [4], surname: 'MODÈLE', given: 'Luc', sex: 'M', nameSources: ['S3'] });
+  P('I2').father = { id, level: 'proven', sources: ['S3'] };
+};
+```
+
+Un nouveau lieu s'ajoute de la même façon : `F.places.push({ id: 'P2', name: '…', area: '…', lat: 46.5, lon: 2.5 })`.
 
 ## Format de `donnees.js`
 

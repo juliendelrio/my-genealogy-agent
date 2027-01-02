@@ -13,7 +13,7 @@ Mode : `courte` ou `longue`, selon « Modes de session » dans `CLAUDE.md`. Sans
 ## Préparer
 
 1. Lire les fichiers de début de session.
-2. Choisir la piste : celle que l'humain a donnée, sinon la plus prioritaire de `docs/pistes.md` qui peut avancer sans lui.
+2. Choisir la piste : celle que l'humain a donnée, sinon la plus prioritaire de `docs/pistes.md` qui peut avancer sans lui. Pour choisir entre plusieurs filiations à prouver : `node tools/proof.mjs`, qui classe les actes selon le nombre d'ancêtres qu'ils rendraient prouvés.
 3. En mode long, poser **en une seule fois**, avant de partir, les questions déjà prévisibles : connexions, choix de copie, conditions des sites. Sans réponse, commencer par ce qui n'en dépend pas.
 4. Si d'autres sessions travaillent sur l'arbre, convenir de qui prend quel site avant de commencer.
 

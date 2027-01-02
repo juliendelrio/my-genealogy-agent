@@ -4,7 +4,7 @@ Pour essayer sans rien installer, voir la [version courte](version-courte.md).
 
 ## Ce qu'il faut
 
-- Un agent capable de lire des fichiers et des images. Le modèle est écrit pour Claude Code (`CLAUDE.md`, skills, sous-agent).
+- Un agent capable de lire des fichiers et des images. Le modèle est écrit pour Claude Code (`CLAUDE.md`, skills, sous-agents).
 - Git, et Node.js pour les scripts.
 - Un dépôt **privé**, ou un simple dossier local.
 
@@ -61,6 +61,17 @@ Après une session longue, ouvrez `A-FAIRE.md` : la partie « En attente de l'hu
 - **L'agent peut s'arrêter trop tôt** malgré la consigne, ou parce que votre quota est atteint. Relancez-le ; dans Claude Code, `/loop /rechercher longue` peut le faire pour vous.
 
 Ces deux modes sont nouveaux et n'ont pas encore été éprouvés. Commencez par des sessions courtes.
+
+## Reprendre une nouvelle version du modèle
+
+Proposé, pas encore essayé en entier. Un projet commencé ne se met pas à jour tout seul. Demandez à l'agent de comparer, puis de vous montrer les différences avant de copier :
+
+1. Faites un commit de votre projet, et une copie de `donnees.js` ailleurs.
+2. **`tools/`** : copiez tous les scripts ensemble, car ils dépendent les uns des autres. Si vous en avez modifié un, comparez-le d'abord.
+3. **`.claude/`** : copiez les skills et agents du modèle que vous n'avez pas modifiés. Gardez les skills de sites que vous avez créés.
+4. **`CLAUDE.md` et `.gitignore`** : reprenez les nouvelles lignes à la main. Ils contiennent vos choix.
+5. **`donnees.js`, `A-FAIRE.md`, `docs/` et `Sources/`** : ne les remplacez jamais. Ce sont vos données.
+6. Lancez `node tools/data.mjs check`. De nouveaux avertissements peuvent apparaître : ils viennent de contrôles ajoutés, pas forcément d'une erreur récente.
 
 ## Qui fait quoi
 
