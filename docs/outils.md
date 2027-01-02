@@ -9,6 +9,7 @@ Les scripts sont dans `template/tools/`. Ils n'ont besoin que de Node.js et ont 
 | `node tools/data.mjs registers <texte>` | Liste les registres déjà utilisés |
 | `node tools/data.mjs impact <I… ou S…>` | Liste ce qui est à revoir si une personne ou une source est fausse |
 | `node tools/data.mjs living` | Liste les personnes à traiter comme vivantes, et ce qui les nomme |
+| `node tools/gedcom.mjs [fichier.ged]` | Exporte l'arbre en GEDCOM, sans les personnes vivantes |
 | `node tools/data.mjs backup` | Copie `donnees.js` dans `sauvegardes/` |
 | `node tools/apply.mjs <modification.mjs>` | Sauvegarde, modifie, contrôle, et restaure si le contrôle échoue |
 | `node tools/blind.mjs S1 S2` ou `<nombre>` | Prépare une relecture à l'aveugle |
@@ -30,6 +31,22 @@ Une personne compte comme vivante, sauf si son décès est établi ou si sa nais
 - `living` les liste toutes, puis les fiches, sources et récits qui les nomment.
 
 Il ne voit ni les surnoms, ni les prénoms seuls, ni les images. Il cherche les variantes du nom de famille avec le prénom principal : une variante qui change aussi le prénom est manquée. Une personne sans nom complet n'est cherchée que par son identifiant. Il donne aussi quelques fausses alertes, par exemple quand un nom de famille est aussi un prénom. Une liste vide ne remplace pas une relecture.
+
+## Exporter en GEDCOM
+
+GEDCOM est le format d'échange des logiciels de généalogie. `node tools/gedcom.mjs` crée `exports/arbre.ged` (GEDCOM 5.5.1), ignoré par Git. Vous pouvez donner un autre nom ; l'outil ne remplace pas un fichier qu'il n'a pas créé.
+
+- **Il écrit** les personnes, dates, lieux, familles et métiers, les sources avec leur cote et leur vue, et le numéro Sosa.
+- **Il remplace** un ancêtre direct peut-être vivant par « Vivant », sans nom ni date, pour garder la lignée reliée. Il laisse de côté les autres personnes peut-être vivantes, et les mariages avec elles.
+- **Il n'écrit jamais** les remarques, transcriptions, témoins, récits, liens et images. Un titre de source qui pourrait nommer un vivant devient « Acte ou document ».
+- **Il s'annule** si le nom complet d'une personne vivante reste dans une ligne. Les noms des morts sont exclus de ce dernier contrôle, à cause des homonymes.
+
+Ses limites :
+
+- **Les hypothèses sont exportées.** Leur niveau est en note : un autre programme les montrera comme des liens sûrs.
+- Les décès récents y sont.
+- Un surnom, ou un prénom seul dans un texte ancien, peut échapper au contrôle. Relisez le fichier avant de le donner.
+- Le fichier n'a pas encore été ouvert dans un autre programme. Essayez-le d'abord dans un arbre vide.
 
 ## Et si je me suis trompé ?
 
@@ -114,4 +131,4 @@ Ses limites :
 
 ## Tests
 
-Depuis la racine de ce dépôt : `node --test tests/tools.test.mjs tests/booklet.test.mjs`. Ils utilisent la famille fictive, dans un dossier temporaire.
+Depuis la racine de ce dépôt : `node --test tests/tools.test.mjs tests/booklet.test.mjs tests/gedcom.test.mjs`. Ils utilisent la famille fictive, dans un dossier temporaire.

@@ -9,6 +9,8 @@
 /edits/
 /recits/
 /index/
+/exports/
+*.ged
 /Sources/*
 !/Sources/_A-trier/
 /Sources/_A-trier/*
