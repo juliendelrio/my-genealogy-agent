@@ -48,6 +48,7 @@ Chargez une vue à la fois et n'aspirez pas un registre entier. Attendez-vous à
 
 - À la première ouverture, ne rien faire d'autre que regarder : des conditions ou une vérification peuvent s'afficher. Fermer un bandeau peut valoir acceptation.
 - Passer par la table annuelle, sinon la table décennale, puis l'acte.
+- Dans une table de mariages, chercher **les deux noms de famille ensemble**, quels que soient les prénoms : le couple a pu se marier sous d'autres prénoms que ceux de tous les jours. Ce n'est qu'une piste, car deux frères ont pu épouser deux sœurs. Il faut un autre document pour relier les prénoms, par exemple un recensement où vivent ensemble des enfants nés sous les deux séries de prénoms.
 - Le numéro de vue diffère souvent du numéro d'image. Vérifier le décalage sur un acte connu.
 - Attendre le chargement complet avant de capturer, puis vérifier que l'acte est entier. Un acte peut commencer sur une page et finir sur la suivante.
 - Si une recherche ne donne rien, essayer moins de filtres : commune seule, puis années. Vérifier aussi que les anciens filtres sont bien effacés et qu'il n'y a pas de page suivante.

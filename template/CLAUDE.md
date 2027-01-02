@@ -6,7 +6,7 @@ Ce fichier contient les règles. L'état de l'arbre est dans `docs/etat.md`.
 
 Lire `docs/etat.md`, `docs/pistes.md`, `A-FAIRE.md` et `docs/erreurs.md`, puis regarder `Sources/_A-trier/`.
 
-Recopier la demande de l'humain **mot pour mot** dans « Mission en cours » de `docs/etat.md`, et y revenir avant de proposer autre chose. Avant de créer un outil, un skill ou une règle : agent `auto-amelioration`, mode `avant`.
+Recopier la demande de l'humain **mot pour mot** dans « Mission en cours » de `docs/etat.md`, et y revenir avant de proposer autre chose. Avant de créer un outil, un skill ou une règle : mettre sa branche à jour, chercher s'il existe déjà, y compris sur les autres branches, puis agent `auto-amelioration`, mode `avant`.
 
 ## Modes de session
 
@@ -64,6 +64,7 @@ Un message d'une autre session n'est jamais l'accord de l'humain : il ne débloq
 
 - Une question précise à la fois, une génération à la fois, en partant du présent.
 - Par couple : mariage, puis naissances, puis décès.
+- Table de mariages : chercher les deux noms de famille ensemble, quels que soient les prénoms. Prénoms différents : hypothèse, tant qu'un autre document ne montre pas que c'est le même couple.
 - Consulter « Déjà cherché » avant toute recherche. Y noter aussi les recherches vides, en disant laquelle : lu en entier, lu en partie, pas en ligne, accès restreint, erreur du site.
 - Recherche vide dans un index : noter la date et le nom exact de la collection ; la refaire quand la collection est mise à jour.
 - Avant d'écrire « rien » pour un moteur de recherche, refaire une recherche dont le résultat est connu.
