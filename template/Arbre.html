@@ -60,9 +60,10 @@ header nav small { font-weight: 400; font-variant-numeric: tabular-nums; opacity
 main { flex: 1; width: 100%; max-width: 1500px; margin: 0 auto; padding: 20px 24px 40px; }
 main > section[hidden] { display: none; }
 .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-bottom: 12px; }
+.bar[hidden] { display: none; }
 .bar label { display: flex; align-items: center; gap: 8px; color: var(--ink-2); }
 .bar .push { margin-left: auto; display: flex; gap: 4px; }
-.btn, select, input[type=search], input[type=date] { padding: 6px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.btn, select, input[type=search], input[type=date], input[type=number] { padding: 6px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
 .btn:hover { border-color: var(--accent); }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--ink-2); }
 .legend li { display: flex; align-items: center; gap: 7px; }
@@ -137,6 +138,17 @@ dt { color: var(--ink-2); } dd { margin: 0; }
 .pin:hover .part.hypothesis, .pin:focus .part.hypothesis { fill-opacity: .4; }
 .pin:focus { outline: none; }
 .pin.off { opacity: .15; }
+#map-period input { width: 6.5em; }
+.leg { fill: none; stroke: var(--accent); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.leg.hypothesis { stroke-dasharray: 6 5; }
+.arrow { fill: var(--accent); }
+.stop rect { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+.stop .num { fill: var(--surface); stroke: none; font-weight: 600; text-anchor: middle; }
+.stop.hypothesis rect { fill: var(--surface); stroke: var(--accent); stroke-dasharray: 4 3; }
+.stop.hypothesis .num { fill: var(--ink); }
+.stop:focus rect, .stop:hover rect { stroke: var(--ink); }
+#map-steps { max-width: 900px; }
+#map-steps li { margin-bottom: 8px; }
 .pin text { fill: var(--ink); paint-order: stroke; stroke: var(--land); stroke-linejoin: round; pointer-events: none; }
 .story { max-width: 68ch; }
 .story article { margin-bottom: 44px; }
@@ -272,11 +284,15 @@ dialog .legend li { padding: 0; border: 0; }
     <p><button class="btn" id="days-more"></button></p>
   </section>
   <section id="map" hidden>
-    <div class="bar"><span class="muted" id="map-count"></span>
+    <div class="bar"><span class="muted" id="map-count" role="status"></span>
       <span class="push"><button class="btn" data-zoom="in" aria-label="Agrandir">+</button><button class="btn" data-zoom="out" aria-label="Réduire">−</button><button class="btn" data-zoom="home">Tous les lieux</button><button class="btn" id="france">France</button></span></div>
+    <div class="bar" id="map-period"><label>De <input type="number" id="map-from" min="1000" max="2999" aria-label="De l'année"></label><label>à <input type="number" id="map-to" min="1000" max="2999" aria-label="À l'année"></label><button class="btn" id="map-dates" hidden>Toutes les dates</button></div>
+    <div class="bar" id="map-trip" hidden><strong></strong><button class="btn" data-view="map">Fermer le trajet</button></div>
     <svg class="canvas" id="map-svg" role="group" aria-label="Carte des lieux de la famille"></svg>
     <ul class="legend" id="map-legend"></ul>
-    <p class="muted">Un point divisé en parts égales est un lieu partagé par plusieurs branches. Une part en pointillés ne repose que sur des hypothèses. Contours actuels des pays et des départements.</p>
+    <p id="map-left" hidden></p>
+    <div id="map-steps" hidden></div>
+    <p class="muted" id="map-note">Un point divisé en parts égales est un lieu partagé par plusieurs branches. Une part en pointillés ne repose que sur des hypothèses. Contours actuels des pays et des départements.</p>
   </section>
   <section id="story" hidden><div class="story" id="story-body"></div></section>
   <section id="fates" hidden>
@@ -313,7 +329,7 @@ if (!F) {
 }
 $('#demo').hidden = !window.DEMO;
 // Version of this page, described in app/VERSIONS.md. Its first number is the one of the data format.
-const VERSION = '1.2';
+const VERSION = '1.3';
 // Version of the data format this page reads. Raise it, here and in tools/data.mjs, when older data would be shown wrongly.
 // Data without a number predates it and is read as format 1.
 const FORMAT = 1, dataFormat = F.format ?? 1;
@@ -711,6 +727,7 @@ function showPerson(id) {
     <p class="muted">${p.sosa?.length ? p.sosa.map((n) => `Sosa ${n}, ${kinship(n)}`).join(' ; ') : 'Parent hors de la lignée directe'}</p>
     <p>Nom : ${levelTag(p.nameLevel)} ${srcTags(p.nameSources)}${againstTags(p.nameContradictedBy)}</p>
     ${p.sosa?.length && p.sosa[0] !== center && (p.father || p.mother) ? `<p><button class="btn" data-view="fan/${p.sosa[0]}">Voir l'arbre ${esc(ofName(p.sosa[0]))}</button></p>` : ''}
+    ${tripButtons(p)}
     ${p.living ? '<p class="note">Personne vivante : ne rien publier sans son accord.</p>' : ''}
     ${p.variants?.length ? `<p>Autres orthographes : ${p.variants.map(esc).join(', ')}</p>` : ''}
     ${clash.length ? `<p class="note">Les sources se contredisent : ${clash.map((t) => TYPE[t].toLowerCase()).join(', ')}. Toutes les versions sont gardées ci-dessous.</p>` : ''}
@@ -962,7 +979,87 @@ function drawDays() {
 // ---------- map ----------
 const mercator = (lon, lat) => [lon, -Math.log(Math.tan(Math.PI / 4 + Math.max(-84, Math.min(84, lat)) * Math.PI / 360)) * 180 / Math.PI];
 const FRANCE = [-6, mercator(0, 51.6)[1], 16.5, mercator(0, 41)[1] - mercator(0, 51.6)[1]];
-let mapZoom, mapCenter, mapOnly = null; // mapOnly: the branch singled out from the legend
+let mapZoom, mapView, mapTrip = null, mapOnly = null; // mapOnly: the branch singled out from the legend
+const mapPeriod = { from: null, to: null };
+const placed = (e) => { const pl = places.get(e.place); return Boolean(pl && Number.isFinite(pl.lat) && Number.isFinite(pl.lon)); };
+// Is a date within the years from..to? "Before 1850" only when the period is sure to hold it: otherwise it is "vague", never guessed.
+function inPeriod(date, from, to) {
+  if (from === null && to === null) return 'yes';
+  if (!date) return 'undated';
+  const y = yearOf(date);
+  if (date[0] === '<') return from === null && to >= y ? 'yes' : from !== null && from > y ? 'no' : 'vague';
+  if (date[0] === '>') return to === null && from <= y ? 'yes' : to !== null && to < y ? 'no' : 'vague';
+  return (from === null || y >= from) && (to === null || y <= to) ? 'yes' : 'no';
+}
+// Consecutive stays in one place are one step.
+function toSteps(items) {
+  const steps = [];
+  for (const x of items) { if (steps.at(-1)?.place === x.e.place) steps.at(-1).items.push(x); else steps.push({ place: x.e.place, items: [x] }); }
+  return steps;
+}
+const isGuess = ({ e }) => e.level === 'hypothesis';
+// The places of one life, by date. What cannot be put in order, or contradicts a more reliable version, is listed in "missing" with the reason.
+// "legs[i]" says whether the way from step i to step i + 1 is uncertain.
+function personSteps(id) {
+  const ORDER = { birth: 0, baptism: 1, death: 3, burial: 4 }, versions = new Map(), items = [], missing = [];
+  for (const e of allEvents) {
+    if (e.person.id !== id && !(e.type === 'marriage' && e.spouse === id)) continue;
+    const key = e.type in ORDER ? e.type : e.type === 'marriage' && e.spouse ? `marriage ${[e.person.id, e.spouse].sort()}` : Symbol();
+    versions.set(key, [...(versions.get(key) || []), e]);
+  }
+  const why = (e) => (!placed(e) ? 'sans lieu' : !e.date ? 'sans date' : /^[<>]/.test(e.date) ? 'date trop vague' : '');
+  for (const list of versions.values()) {
+    const [best, ...others] = [...list].sort((a, b) => !!why(a) - !!why(b) || RANK.indexOf(a.level) - RANK.indexOf(b.level));
+    if (why(best)) missing.push({ e: best, why: why(best) }); else items.push({ e: best });
+    for (const e of others) missing.push({ e, why: why(e) || 'autre version' });
+  }
+  const order = ({ e }) => ORDER[e.type] ?? 2, day = ({ e }) => e.date.replace('~', '');
+  const steps = toSteps(items.sort((a, b) => yearOf(a.e.date) - yearOf(b.e.date) || order(a) - order(b) || day(a).localeCompare(day(b))));
+  return { steps, missing, legs: steps.slice(1).map((s, i) => s.items.every(isGuess) || steps[i].items.every(isGuess)) };
+}
+// The birthplaces from an ancestor down to the centre. A generation without a known place is listed, and the way across it is uncertain.
+function lineSteps(from) {
+  const items = [], missing = [];
+  for (let n = from, unsure = false; n >= center; n >>= 1) {
+    const p = bySosa.get(n), e = birthOf(p, 'place'), link = linkOf(n)?.level;
+    if (e && placed(e)) { items.push({ e: { ...e, person: p }, unsure, link: n > center ? link : null }); unsure = false; } else { missing.push({ person: p, why: 'lieu de naissance inconnu' }); unsure = true; }
+    if (link === 'hypothesis') unsure = true;
+  }
+  const steps = toSteps(items);
+  return { steps, missing, legs: steps.slice(1).map((s, i) => s.items[0].unsure || isGuess(s.items[0]) || isGuess(steps[i].items.at(-1))) };
+}
+function tripButtons(p) {
+  const n = sosaHere(p), line = n && n !== center && lineSteps(n).steps.length > 1, life = personSteps(p.id).steps.length > 1;
+  return `<p>${life ? `<button class="btn" data-view="map/${center}/person/${esc(p.id)}">Voir son trajet sur la carte</button>` : '<span class="muted">Pas de trajet à montrer : moins de deux lieux datés.</span>'}${line ? ` <button class="btn" data-view="map/${center}/line/${n}">Voir sa lignée sur la carte</button>` : ''}</p>`;
+}
+// The trip asked for in the address: "#/map/1/person/I12" or "#/map/1/line/13".
+function readTrip(kind, id) {
+  if (kind === 'person' && persons.has(id)) return { key: `person ${id}`, title: `Trajet : ${nameOf(persons.get(id))}`, ...personSteps(id) };
+  if (kind === 'line' && placeOf(+id) > 1 && bySosa.has(+id)) return { key: `line ${id}`, line: true, title: `Lieux de naissance, de ${nameOf(bySosa.get(+id))} à ${nameOf(bySosa.get(center))}`, ...lineSteps(+id) };
+  return null;
+}
+const plural = (n, word) => `${n} ${word}${n > 1 ? 's' : ''}`;
+const placeText = (pl) => `${pl.name}${pl.area ? ` (${pl.area})` : ''}`;
+function tripSvg({ steps, legs }) {
+  const at = steps.map((x) => { const pl = places.get(x.place); return mercator(pl.lon, pl.lat); });
+  // Each way bends to its right, so that going and coming back stay apart.
+  const ways = legs.map((unsure, i) => {
+    const [x, y] = at[i], [u, v] = at[i + 1], dx = u - x, dy = v - y, mx = (x + u) / 2, my = (y + v) / 2;
+    return `<path class="leg${unsure ? ' hypothesis' : ''}" d="M${x} ${y}Q${mx - dy * .2} ${my + dx * .2} ${u} ${v}"/><g transform="translate(${mx - dy * .1} ${my + dx * .1})"><g class="fixed"><path class="arrow" d="M-5 -7L8 0L-5 7Z" transform="rotate(${Math.atan2(dy, dx) * 180 / Math.PI})"/></g></g>`;
+  });
+  const stops = [...new Set(steps.map((x) => x.place))].map((id) => {
+    const numbers = steps.flatMap((x, i) => (x.place === id ? [i + 1] : [])), label = numbers.join(', '), w = Math.max(26, 8 * label.length + 12), guess = steps.every((x) => x.place !== id || x.items.every(isGuess));
+    return `<g class="pin stop${guess ? ' hypothesis' : ''}" data-place="${esc(id)}" tabindex="0" role="button" aria-label="${esc(`${numbers.length > 1 ? 'Étapes' : 'Étape'} ${label} : ${placeText(places.get(id))}${guess ? ', hypothèse' : ''}`)}" transform="translate(${at[numbers[0] - 1].join(' ')})"><g class="fixed"><rect x="${-w / 2}" y="-13" width="${w}" height="26" rx="13"/><text class="num" y="5" font-size="14">${label}</text><text x="${w / 2 + 5}" y="5" font-size="14" stroke-width="3">${esc(places.get(id).name)}</text></g></g>`;
+  });
+  return ways.join('') + stops.join('');
+}
+const stepHtml = (x, line) => (line ? `${personLink(x.e.person.id)}, ${esc(dateText(x.e.date))} ${levelTag(x.e.level)}${x.link ? ` <span class="muted">filiation vers la génération suivante :</span> ${levelTag(x.link)}` : ''}` : `${esc(dateText(x.e.date))}, ${esc((TYPE[x.e.type] || x.e.type).toLowerCase())} ${levelTag(x.e.level)}`);
+function tripHtml({ steps, missing, line, legs }) {
+  const left = missing.map((x) => `<li>${x.person ? personLink(x.person.id) : `${TYPE[x.e.type] || esc(x.e.type)}, ${esc(dateText(x.e.date))}${places.has(x.e.place) ? `, ${esc(placeText(places.get(x.e.place)))}` : ''} ${levelTag(x.e.level)}`} : ${x.why}</li>`).join('');
+  return `${steps.length > 1 ? '' : '<p class="note">Il faut au moins deux lieux connus, et datés pour une personne, pour tracer un trajet.</p>'}
+    ${steps.length ? `<h3>Étapes</h3><ol>${steps.map((s, i) => `<li><strong>${esc(placeText(places.get(s.place)))}</strong>${legs[i - 1] ? ' <span class="muted">(passage incertain depuis l\'étape précédente)</span>' : ''}<br>${s.items.map((x) => stepHtml(x, line)).join('<br>')}</li>`).join('')}</ol>` : ''}
+    ${left ? `<h3>Non placés sur le trajet</h3><ul>${left}</ul>` : ''}`;
+}
 // The branches an event belongs to: a marriage between two branches counts for both.
 const branchesOfEvent = (e) => [...new Set([scope.get(e.person.id), scope.get(e.spouse)].filter((b) => b !== undefined))].sort();
 // The branches of a place, with their number of events. A branch known there only by hypotheses says so.
@@ -984,17 +1081,22 @@ function placeHtml({ pl, events, parts }) {
 function drawMap() {
   const svg = $('#map-svg');
   const outline = (rings) => rings.map((r) => { let d = ''; for (let i = 0; i < r.length; i += 2) d += `${i ? 'L' : 'M'}${mercator(r[i], r[i + 1]).map((v) => v.toFixed(3)).join(' ')}`; return `${d}Z`; }).join('');
-  mapCenter = center;
   if (!mapZoom) {
     const base = window.BASEMAP || { countries: [], departments: [] };
     svg.innerHTML = base.countries.map((c) => `<path class="country" d="${outline(c[1])}"/>`).join('') + base.departments.map((c) => `<path class="dept" d="${outline(c[1])}"/>`).join('') + '<g id="pins"></g>';
     // Pins keep the same size on screen whatever the zoom.
     mapZoom = zoomable(svg, () => { const m = svg.getScreenCTM(); if (m) svg.querySelectorAll('.fixed').forEach((g) => g.setAttribute('transform', `scale(${1 / m.a})`)); });
   }
-  const spots = F.places.map((pl) => ({ pl, events: allEvents.filter((e) => e.place === pl.id && inScope(e)) })).filter((s) => s.events.length && Number.isFinite(s.pl.lat) && Number.isFinite(s.pl.lon)).map((s) => ({ ...s, parts: branchesAt(s.events) }));
-  $('#pins').innerHTML = spots.map(pinHtml).join('');
+  const { from, to } = mapPeriod, events = allEvents.filter(inScope), left = { undated: [], vague: [], nowhere: [] }, shown = [];
+  for (const e of events) {
+    const when = inPeriod(e.date, from, to);
+    if (when === 'yes') (placed(e) ? shown : left.nowhere).push(e); else if (when !== 'no') left[when].push(e);
+  }
+  const spots = mapTrip ? [] : F.places.map((pl) => ({ pl, events: shown.filter((e) => e.place === pl.id) })).filter((s) => s.events.length).map((s) => ({ ...s, parts: branchesAt(s.events) }));
+  for (const [id, on] of [['#map-period', !mapTrip], ['#map-legend', !mapTrip], ['#map-note', !mapTrip], ['#map-trip', mapTrip], ['#map-steps', mapTrip]]) $(id).hidden = !on;
+  $('#pins').innerHTML = mapTrip ? tripSvg(mapTrip) : spots.map(pinHtml).join('');
   svg.querySelectorAll('.pin').forEach((el, i) => {
-    svgKey(el, () => openPanel(placeHtml(spots[i])));
+    svgKey(el, () => openPanel(mapTrip ? `<h2>${esc(placeText(places.get(el.dataset.place)))}</h2><ul>${mapTrip.steps.filter((s) => s.place === el.dataset.place).flatMap((s) => s.items).map(({ e }) => `<li>${esc(dateText(e.date))}<br>${eventHtml(e, false)}</li>`).join('')}</ul>` : placeHtml(spots[i])));
     el.onpointerenter = (e) => tip(e, el.getAttribute('aria-label')); el.onpointerleave = () => tip();
   });
   // A click on a branch singles out its places; a second click shows everything again.
@@ -1003,18 +1105,50 @@ function drawMap() {
   const entries = [...$('#map-legend').querySelectorAll('button')];
   const only = (b) => {
     mapOnly = b;
-    svg.querySelectorAll('.pin').forEach((el, i) => el.classList.toggle('off', b !== null && !spots[i].parts.some((x) => x.b === b)));
+    if (!mapTrip) svg.querySelectorAll('.pin').forEach((el, i) => el.classList.toggle('off', b !== null && !spots[i].parts.some((x) => x.b === b)));
     entries.forEach((el) => el.setAttribute('aria-pressed', +el.dataset.branch === b));
   };
   entries.forEach((el) => { el.onclick = () => only(mapOnly === +el.dataset.branch ? null : +el.dataset.branch); });
-  only(present.includes(mapOnly) ? mapOnly : null);
-  if (spots.length) {
-    const pts = spots.map((s) => mercator(s.pl.lon, s.pl.lat)), xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+  if (!mapTrip) only(present.includes(mapOnly) ? mapOnly : null);
+  // The view only moves for another centre or another trip, not for another period.
+  const view = `${center} ${mapTrip?.key || ''}`;
+  if (view === mapView) mapZoom.refresh();
+  else {
+    const pts = [...new Set(mapTrip ? mapTrip.steps.map((x) => x.place) : events.filter(placed).map((e) => e.place))].map((id) => mercator(places.get(id).lon, places.get(id).lat)), xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
     const w = Math.max(2, Math.max(...xs) - Math.min(...xs)) * 1.4, h = Math.max(2, Math.max(...ys) - Math.min(...ys)) * 1.4;
-    mapZoom.setHome([(Math.max(...xs) + Math.min(...xs) - w) / 2, (Math.max(...ys) + Math.min(...ys) - h) / 2, w, h]);
-  } else mapZoom.setHome(FRANCE);
+    mapZoom.setHome(pts.length ? [(Math.max(...xs) + Math.min(...xs) - w) / 2, (Math.max(...ys) + Math.min(...ys) - h) / 2, w, h] : FRANCE);
+    mapView = view;
+  }
   $('#france').onclick = () => mapZoom.show(FRANCE);
-  $('#map-count').textContent = spots.length ? `${spots.length} lieu${spots.length > 1 ? 'x' : ''}` : 'Aucun lieu pour l\'instant. Les lieux apparaîtront avec les premiers actes.';
+  if (mapTrip) {
+    $('#map-trip strong').textContent = mapTrip.title;
+    $('#map-steps').innerHTML = tripHtml(mapTrip);
+    $('#map-count').textContent = plural(mapTrip.steps.length, 'étape');
+    $('#map-left').hidden = true;
+    return;
+  }
+  $('#map-count').textContent = spots.length ? `${plural(spots.length, 'lieu').replace('lieus', 'lieux')}, ${plural(shown.length, 'événement')}` : events.some(placed) ? 'Aucun lieu pour ces années.' : 'Aucun lieu pour l\'instant. Les lieux apparaîtront avec les premiers actes.';
+  const groups = [['sans date', left.undated], ['à date trop vague pour ces années', left.vague], ['sans lieu', left.nowhere]].filter(([, list]) => list.length);
+  $('#map-left').hidden = !groups.length;
+  $('#map-left').innerHTML = `<button class="link">Non montrés : ${groups.map(([why, list]) => `${list.length} ${why}`).join(', ')}.</button>`;
+  $('#map-left button').onclick = () => openPanel(`<h2>Événements non montrés</h2>${groups.map(([why, list]) => `<h3>${list.length} ${why}</h3><ul>${[...list].sort((a, b) => (yearOf(a.date) || 9999) - (yearOf(b.date) || 9999)).map((e) => `<li>${esc(dateText(e.date))}<br>${eventHtml(e, false)}</li>`).join('')}</ul>`).join('')}`);
+  $('#map-dates').hidden = from === null && to === null;
+}
+// A year counts once it is complete. Years given in the wrong order are put right.
+const yearInputs = [$('#map-from'), $('#map-to')];
+function readPeriod() {
+  const [a, b] = yearInputs.map((el) => (/^\d{4}$/.test(el.value) ? +el.value : null));
+  [mapPeriod.from, mapPeriod.to] = a !== null && b !== null && a > b ? [b, a] : [a, b];
+  drawMap();
+}
+yearInputs.forEach((el) => {
+  el.oninput = () => { if (/^(\d{4})?$/.test(el.value)) readPeriod(); };
+  el.onchange = () => { if (!/^\d{4}$/.test(el.value)) el.value = ''; readPeriod(); [mapPeriod.from, mapPeriod.to].forEach((y, i) => { if (yearInputs.every((x) => x.value)) yearInputs[i].value = y; }); };
+});
+$('#map-dates').onclick = () => { yearInputs.forEach((el) => { el.value = ''; }); readPeriod(); yearInputs[0].focus(); };
+{
+  const years = allEvents.map((e) => yearOf(e.date)).filter(Boolean);
+  if (years.length) yearInputs.forEach((el, i) => { el.placeholder = Math[i ? 'max' : 'min'](...years); });
 }
 
 // ---------- story ----------
@@ -1293,7 +1427,7 @@ function tip(e, text) {
 // Views that follow the centre: "#/fan/11", "#/map/11"... start from Sosa 11, so the back button and bookmarks work.
 const CENTRED = ['fan', 'time', 'days', 'map', 'fates', 'stats'];
 function go(view) {
-  const [name, id] = view.split('/'), known = ['fan', 'people', 'docs', 'time', 'days', 'map', 'story', 'fates', 'stats', ...(TODO ? ['todo'] : [])].includes(name) ? name : 'fan';
+  const [name, id, kind, of] = view.split('/'), known = ['fan', 'people', 'docs', 'time', 'days', 'map', 'story', 'fates', 'stats', ...(TODO ? ['todo'] : [])].includes(name) ? name : 'fan';
   if (CENTRED.includes(known)) { const n = bySosa.has(+id) ? +id : 1; if (n !== center) setCenter(n); }
   if (known === 'docs') { if (sources.has(id)) currentDoc = id; drawDocs(); }
   if ($('#days').hidden) pickedDay = null; // coming back to the almanac starts from today again
@@ -1306,7 +1440,7 @@ function go(view) {
   $('#scope').hidden = center === 1 || known === 'fan' || !CENTRED.includes(known);
   $('#scope').innerHTML = $('#scope').hidden ? '' : `<span>En partant ${esc(ofName(center))} : ${known === 'stats' ? `${esc(firstName(center))} et ses ancêtres` : 'ses ancêtres et leurs proches'}.</span><button class="btn" data-view="${known}/1">Revenir à l'arbre ${esc(ofName(1))}</button>`;
   if (known === 'days') { daysAhead = DAYS_STEP; drawDays(); }
-  if (known === 'map') mapCenter === center ? mapZoom.refresh() : drawMap();
+  if (known === 'map') { const before = mapTrip?.key; mapTrip = readTrip(kind, of); drawMap(); if (mapTrip && mapTrip.key !== before && shown === shownView) scrollTo(0, 0); }
   if (shown !== shownView) scrollTo(0, clicked ? 0 : scrolls.get(location.hash) || 0);
   shownView = shown; clicked = false;
 }
