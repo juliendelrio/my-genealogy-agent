@@ -24,6 +24,8 @@ Ce tableau dit ce qui a vraiment servi. Il vient d'**un seul projet, sur quelque
 | [Faire l'index d'un village](methode.md#faire-lindex-dun-village) | Des erreurs trouvées en comparant deux lectures |
 | [Carnet contrôlé phrase par phrase](raconter.md#un-carnet-de-notes-généalogiques) | L'outil n'a pas vu qu'un fait « prouvé » était une déduction |
 | Agent `auto-amelioration`, mode « après » | A retrouvé une dérive et un travail oublié |
+| Agent `auto-amelioration`, mode « avant » | A évité de refaire un script qu'une autre session venait de publier |
+| [Chercher un mariage par les deux noms de famille](sources.md) | A retrouvé un acte noté « absent des tables » |
 
 ## Pas encore essayé
 
@@ -34,7 +36,6 @@ Ce tableau dit ce qui a vraiment servi. Il vient d'**un seul projet, sur quelque
 - Le skill `partager` avant un véritable envoi.
 - Ouvrir l'[export GEDCOM](outils.md#exporter-en-gedcom) dans un autre programme.
 - La [version courte](version-courte.md) à coller dans un assistant.
-- L'agent `auto-amelioration` en mode « avant ».
 - Tenir l'état de l'arbre dans `docs/etat.md`, à part de `CLAUDE.md`.
 - Le [livre qui raconte](raconter.md#piste--un-livre-qui-raconte) et le [film commenté](raconter.md#piste--un-film-commenté).
 

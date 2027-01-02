@@ -27,6 +27,7 @@ Constats tirés d'un projet réel, généralisés pour ne rien révéler de la f
 ### Affirmations
 
 - Annoncer plus que ce qui a été réellement ouvert, ou présenter comme nouveau un fait déjà enregistré.
+- Écrire qu'un mariage est « absent des tables » alors qu'il y était, sous d'autres prénoms. Chercher le couple de noms de famille (voir [Sources](sources.md)). Constaté une fois.
 - Conclure « absent de la base » sans essayer les variantes, ou sur un fonds à peine indexé. Testez d'abord la base avec un nom très courant.
 - Donner de mémoire les coordonnées d'un lieu : elles étaient fausses de un à deux kilomètres. Interrogez une API géographique.
 
@@ -73,7 +74,7 @@ Le tableau [Règles à l'essai](essais.md) dit combien de fois chacune a servi, 
 - **Deux modes de session** : courte, l'agent s'arrête dès qu'il a besoin de l'humain ; longue, il met les blocages de côté et continue (voir [Démarrer](demarrer.md#session-courte-ou-session-longue)).
 - **Traiter une personne comme vivante par défaut**, et contrôler avant tout partage (voir [Vie privée](vie-privee.md#avant-de-partager-une-partie-de-larbre)). Sur les données réelles, le nouveau contrôle a signalé des fiches sans décès établi que rien ne marquait comme vivantes : des personnes peut-être en vie, et d'autres dont le décès restait à noter.
 - **Distinguer le carnet du récit.** Un premier carnet imprimable, avec une note sourcée par page, a plu à son premier lecteur, mais il ne racontait pas une histoire. L'annoncer comme un carnet dès la couverture (voir [Raconter](raconter.md#un-carnet-de-notes-généalogiques)).
-- **Un regard extérieur sur la session.** L'agent [`auto-amelioration`](../template/.claude/agents/auto-amelioration.md) compare le travail à la mission écrite, puis propose trois corrections au plus. Essayé une seule fois, après une session : il a retrouvé seul la dérive que l'humain avait vue, et un travail oublié. Le mode « avant » n'a pas été essayé. Lui donner les demandes mot pour mot, car une session qui se résume se donne raison. Il ne doit rien modifier, mais cela repose sur sa consigne : il peut lancer des commandes pour lire Git. Claude Code ne le reconnaît qu'après un redémarrage de la session.
+- **Un regard extérieur sur la session.** L'agent [`auto-amelioration`](../template/.claude/agents/auto-amelioration.md) compare le travail à la mission écrite, puis propose trois corrections au plus. Essayé une fois après une session : il a retrouvé seul la dérive que l'humain avait vue, et un travail oublié. Essayé une fois avant un travail : il a vu qu'une autre session venait de publier le script demandé, et a réduit le travail à la partie manquante. Lui donner les demandes mot pour mot, car une session qui se résume se donne raison. Il ne doit rien modifier, mais cela repose sur sa consigne : il peut lancer des commandes pour lire Git. Claude Code ne le reconnaît qu'après un redémarrage de la session.
 
 ## Les limites des agents
 
