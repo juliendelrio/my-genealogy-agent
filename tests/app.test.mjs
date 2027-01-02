@@ -42,6 +42,14 @@ test('the page, the tools and both fictional families share one data format', ()
   for (const file of ['donnees.exemple.js', 'app/demo/donnees.demo.js']) assert.equal(number(file, /"format": (\d+)/), format, file);
 });
 
+test('the version of the page is the latest in the journal, and follows the data format', () => {
+  const version = page.match(/const VERSION = '(\d+\.\d+)'/)?.[1];
+  const journal = fs.readFileSync(path.join(template, 'app', 'VERSIONS.md'), 'utf8');
+  assert.ok(version);
+  assert.equal(journal.match(/^## (\S+) \(\d{4}-\d{2}-\d{2}\)$/m)?.[1], version);
+  assert.equal(version.split('.')[0], page.match(/const FORMAT = (\d+)/)[1]);
+});
+
 test('the page loads nothing from the network', () => {
   assert.doesNotMatch(page, /(?:src|href)\s*=\s*["'`]?(?:https?:)?\/\/|@import|url\(\s*["']?http|\bfetch\(|XMLHttpRequest/i);
   for (const file of ['app/fond-de-carte.js', 'app/demo/donnees.demo.js', 'app/demo/actions.demo.js']) assert.ok(page.includes(file) && fs.existsSync(path.join(template, file)), file);

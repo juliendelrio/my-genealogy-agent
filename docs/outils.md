@@ -32,6 +32,7 @@ Ouvrez `template/Arbre.html` d'un double-clic. Il n'y a rien à installer, et la
 - **Sans `donnees.js`**, la page montre une famille fictive (`app/demo/`) et le signale en haut. Si `donnees.js` existe mais contient une erreur, elle affiche l'erreur.
 - **La partie « Construction »** apparaît après `node tools/actions.mjs`, lancé aussi par `node tools/data.mjs docs`. Il rassemble les lignes ouvertes de `A-FAIRE.md` et de `docs/pistes.md` dans `app/actions.js`. Une ligne dont « Fait le » ou « Réponse de l'humain » est rempli n'y figure plus. Ce fichier contient de vrais noms : Git l'ignore.
 - **Personnes vivantes** : la page les affiche, avec leurs dates. Ne la partagez pas telle quelle. L'export JPG « Sans les personnes vivantes » retire leurs prénoms, leurs dates et les couleurs qui diraient où et quand elles sont nées ; leur nom de famille peut rester dans la légende.
+- **Version** : le numéro est en bas du menu. Le [journal des versions](../template/app/VERSIONS.md) dit ce qui change et quels fichiers copier.
 
 ### Fonds de carte
 
