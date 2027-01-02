@@ -55,6 +55,17 @@ Cherchez ceux des frères et sœurs : ils nomment en principe les mêmes parents
 
 Si cela ne suffit pas, cherchez un contrat de mariage ou un partage chez le notaire (voir [Archives notariales](notaires.md)).
 
+### Les dispenses de parenté
+
+Un mariage ancien peut mentionner une dispense, parce que les époux étaient parents. Comparez-la aux [couples parents entre eux](outils.md#les-couples-parents-entre-eux) que l'outil trouve dans l'arbre :
+
+- **Une dispense, mais aucun ancêtre commun connu** : il manque un lien dans l'arbre. Le degré dit à quelle hauteur le chercher : 2e, les grands-parents ; 3e, les arrière-grands-parents.
+- **Un lien proche dans l'arbre, mais pas de dispense** : relisez la filiation la plus faible du chemin. Cela ne prouve pas une erreur, car le curé a pu l'omettre ou l'ignorer.
+
+Vérifiez d'abord le mot employé : la **consanguinité** est une parenté de sang, l'**affinité** vient d'un mariage précédent. Une dispense d'affinité n'indique donc pas un ancêtre commun aux deux époux.
+
+Essayé sur un seul arbre, sans résultat pour l'instant : une dizaine de dispenses sans lien connu, et aucune n'a encore mené à un ancêtre commun. Dans l'autre sens, un seul cas a pu être regardé, et il n'a rien tranché.
+
 ### Si la recherche est vide
 
 « Rien trouvé » ne suffit pas. Notez ce qui s'est passé :

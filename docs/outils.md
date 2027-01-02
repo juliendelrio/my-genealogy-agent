@@ -143,6 +143,12 @@ Dans `docs/ancetres.md`, la dernière colonne ajoute « lignée incertaine depui
 
 Le premier signale un doute ; le second cherche ce qui manque encore comme actes.
 
+## Les couples parents entre eux
+
+`docs/ancetres.md` liste les couples dont les deux membres ont un ancêtre commun **connu dans l'arbre** : les ancêtres communs les plus proches, le degré, le chemin de chaque côté et son maillon le plus faible. L'outil compare les ancêtres, pas les noms de famille. La partie n'apparaît que s'il y a au moins un couple.
+
+Le degré se compte comme dans les dispenses de l'Église : 2e pour des cousins germains, « 3e au 4e » quand un côté a une génération de plus. Un couple absent de la liste peut être parent sans que l'arbre le sache encore. Pour s'en servir : [Les dispenses de parenté](methode.md#les-dispenses-de-parenté).
+
 ## Modifier les données
 
 Écrivez un petit fichier dans `edits/` (ignoré par Git), relisez-le, puis passez-le à `apply.mjs`. Avec la famille fictive du modèle :

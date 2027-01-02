@@ -69,6 +69,7 @@ Un message d'une autre session n'est jamais l'accord de l'humain : il ne débloq
 - Recherche vide dans un index : noter la date et le nom exact de la collection ; la refaire quand la collection est mise à jour.
 - Avant d'écrire « rien » pour un moteur de recherche, refaire une recherche dont le résultat est connu.
 - Acte introuvable : chercher ceux des frères et sœurs. S'ils ne suffisent pas : contrat de mariage ou partage chez le notaire. Trouver d'abord le notaire du village ; une ligne de répertoire est un indice, seule la minute prouve.
+- Dispense de consanguinité dans un mariage, sans ancêtre commun dans « Couples parents entre eux » (`docs/ancetres.md`) : noter une piste, le degré dit à quelle hauteur chercher. L'affinité vient d'un mariage précédent, pas d'un ancêtre commun.
 - Question à la famille : la poser avant de montrer un nom, une légende ou une réponse possible. Un nom reconnu ensuite est un souvenir suggéré : le noter comme tel.
 - Enregistrer un acte avant d'ouvrir le suivant, avec son image si le choix de copie le prévoit (skill `enregistrer-acte`).
 - Numérique d'abord, courriers ensuite.

@@ -13,6 +13,7 @@ Ce tableau dit ce qui a vraiment servi. Il vient d'**un seul projet, sur quelque
 | [Noter au fil de l'eau ce qui peut se partager](enseignements.md#à-lessai) | Des dizaines | Marche pour les outils. Les erreurs répétées n'y arrivaient pas sans une étape prévue |
 | Séparer les repères de registres du skill de site | Chaque jour | Pas comparé à l'ancienne façon |
 | [Compter les témoins, pas les documents](methode.md#compter-les-témoins-pas-les-documents) | Quelques-uns | Surtout pour des articles recopiés d'un journal à l'autre |
+| [Comparer les dispenses de parenté à l'arbre](methode.md#les-dispenses-de-parenté) | Une dizaine | Montre où il manque un lien, mais aucun ancêtre commun trouvé pour l'instant |
 | [Noter le doute : lecture ou identité](methode.md#lecture-ou-identité) | Quelques-uns | Trop tôt pour dire si cela aide à trancher |
 
 ## Essayé une seule fois
