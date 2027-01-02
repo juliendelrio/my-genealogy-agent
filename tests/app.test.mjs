@@ -62,6 +62,53 @@ test('a relative without a branch takes the one of a parent, a husband or a wife
   assert.deepEqual(Object.fromEntries(found), { nephew: 4, brother: 4, wife: 4, chosen: 6, unknown: 0, child: 0, ancestor: 4, start: 0 });
 });
 
+// Runs functions of the page on invented data, without a browser.
+function fromPage(names, context) {
+  const code = names.map((n) => page.match(new RegExp(`^(?:function ${n}\\(.*\\) \\{[^]*?\\n\\}|const ${n} = .*;)$`, 'm'))[0]).join('\n');
+  return vm.runInNewContext(`${code}; ({ ${names.join(', ')} })`, context);
+}
+const plain = (value) => JSON.parse(JSON.stringify(value));
+
+test('a date is never guessed to be in a period', () => {
+  const { inPeriod } = fromPage(['yearOf', 'inPeriod'], {});
+  const cases = [
+    ['1850-03-12', 1850, 1850, 'yes'], ['1850', 1851, null, 'no'], ['1850', null, 1849, 'no'], ['~1850', 1840, 1850, 'yes'],
+    ['<1850', null, 1850, 'yes'], ['<1850', null, 1849, 'vague'], ['<1850', 1840, 1860, 'vague'], ['<1850', 1851, null, 'no'],
+    ['>1850', 1850, null, 'yes'], ['>1850', 1851, null, 'vague'], ['>1850', 1840, 1860, 'vague'], ['>1850', null, 1849, 'no'],
+    [undefined, 1800, 1900, 'undated'], [undefined, null, null, 'yes'], ['<1850', null, null, 'yes'],
+  ];
+  for (const [date, from, to, expected] of cases) assert.equal(inPeriod(date, from, to), expected, `${date} ${from} ${to}`);
+});
+
+test('the journey of a person follows the dates, and lists what cannot be placed', () => {
+  const a = { id: 'A' }, b = { id: 'B' }, event = (type, date, place, level = 'proven', more = {}) => ({ type, date, place, level, person: a, ...more });
+  const allEvents = [
+    event('death', '1890', 'P3', 'hypothesis'), event('residence', '1890', 'P2'), event('occupation', '1880-05', 'P2'),
+    event('birth', '1850', 'P3', 'testimony'), event('birth', '1851-02-01', 'P1'), // two versions: the proven one is kept
+    event('marriage', '1875', 'P1', 'proven', { person: b, spouse: 'A' }), event('marriage', '1870', 'P3', 'proven', { person: b, spouse: 'C' }),
+    event('residence', undefined, 'P2'), event('military', '<1871', 'P3'), event('other', '1860', undefined), event('other', '1861', 'P9'),
+  ];
+  const places = new Map(['P1', 'P2', 'P3'].map((id) => [id, { id, lat: 1, lon: 1 }])).set('P9', { id: 'P9' });
+  const { personSteps } = fromPage(['yearOf', 'RANK', 'placed', 'toSteps', 'isGuess', 'personSteps'], { allEvents, places });
+  const { steps, missing, legs } = plain(personSteps('A'));
+  assert.deepEqual(steps.map((s) => [s.place, s.items.map((x) => x.e.type)]), [['P1', ['birth', 'marriage']], ['P2', ['occupation', 'residence']], ['P3', ['death']]]);
+  assert.deepEqual(legs, [false, true]);
+  assert.deepEqual(missing.map((x) => x.why).sort(), ['autre version', 'date trop vague', 'sans date', 'sans lieu', 'sans lieu']);
+  assert.equal(steps.flatMap((s) => s.items).length + missing.length, allEvents.length - 1); // all but the marriage of someone else
+});
+
+test('the journey of a line goes from birth to birth, and a missing generation makes the way uncertain', () => {
+  const person = (id, place, level = 'proven') => ({ id, events: place ? [{ type: 'birth', place, level }] : [] });
+  const line = { 1: person('I1', 'P1'), 2: person('I2', 'P2'), 4: person('I4'), 8: person('I8', 'P3'), 16: person('I16', 'P4'), 32: person('I32', 'P4') };
+  const levels = { 2: 'proven', 4: 'proven', 8: 'proven', 16: 'hypothesis', 32: 'proven' };
+  const context = { center: 1, bySosa: new Map(Object.entries(line).map(([n, p]) => [+n, p])), linkOf: (n) => (n > 1 ? { level: levels[n] } : null), places: new Map(['P1', 'P2', 'P3', 'P4'].map((id) => [id, { lat: 1, lon: 1 }])) };
+  const { lineSteps } = fromPage(['RANK', 'birthOf', 'placed', 'toSteps', 'isGuess', 'lineSteps'], context);
+  const { steps, missing, legs } = plain(lineSteps(32));
+  assert.deepEqual(steps.map((s) => s.items.map((x) => x.e.person.id)), [['I32', 'I16'], ['I8'], ['I2'], ['I1']]);
+  assert.deepEqual(missing.map((x) => x.person.id), ['I4']);
+  assert.deepEqual(legs, [true, true, false]); // a hypothetical filiation, a missing generation, then a proven way
+});
+
 test('the page loads nothing from the network', () => {
   assert.doesNotMatch(page, /(?:src|href)\s*=\s*["'`]?(?:https?:)?\/\/|@import|url\(\s*["']?http|\bfetch\(|XMLHttpRequest/i);
   for (const file of ['app/fond-de-carte.js', 'app/demo/donnees.demo.js', 'app/demo/actions.demo.js']) assert.ok(page.includes(file) && fs.existsSync(path.join(template, file)), file);

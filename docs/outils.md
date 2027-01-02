@@ -33,6 +33,8 @@ Ouvrez `template/Arbre.html` d'un double-clic. Il n'y a rien à installer, et la
 - **La partie « Construction »** apparaît après `node tools/actions.mjs`, lancé aussi par `node tools/data.mjs docs`. Il rassemble les lignes ouvertes de `A-FAIRE.md` et de `docs/pistes.md` dans `app/actions.js`. Une ligne dont « Fait le » ou « Réponse de l'humain » est rempli n'y figure plus. Ce fichier contient de vrais noms : Git l'ignore.
 - **Personnes vivantes** : la page les affiche, avec leurs dates. Ne la partagez pas telle quelle. L'export JPG « Sans les personnes vivantes » retire leurs prénoms, leurs dates et les couleurs qui diraient où et quand elles sont nées ; leur nom de famille peut rester dans la légende.
 - **Carte** : un point prend la couleur de sa branche, comme dans l'éventail. Un lieu partagé est divisé en parts égales, une par branche. Cliquez sur un nom de la légende pour n'en garder qu'une.
+- **Période, sur la carte** : « vers 1850 » compte pour 1850. « Avant 1850 » n'apparaît que si la période le contient à coup sûr. Les événements non montrés sont comptés sous la carte ; un clic en donne la liste.
+- **Trajets, sur la carte** : ouvrez la fiche d'une personne. « Voir son trajet » relie les lieux de sa vie dans l'ordre des dates. « Voir sa lignée » relie les lieux de naissance, de cet ancêtre au centre de l'arbre. Un trait en pointillés est incertain : une hypothèse, ou une génération dont le lieu manque. Ce qui ne peut pas être placé est listé sous la carte.
 - **Version** : le numéro est en bas du menu. Le [journal des versions](../template/app/VERSIONS.md) dit ce qui change et quels fichiers copier.
 
 ### Fonds de carte
