@@ -131,10 +131,12 @@ dt { color: var(--ink-2); } dd { margin: 0; }
 .country { fill: var(--land); stroke: var(--ink-2); stroke-width: .8; vector-effect: non-scaling-stroke; }
 .dept { fill: none; stroke: var(--line); stroke-width: .7; vector-effect: non-scaling-stroke; }
 .pin { cursor: pointer; }
-.pin circle { fill: var(--accent); fill-opacity: .75; stroke: var(--surface); stroke-width: 2; vector-effect: non-scaling-stroke; }
-.pin.hypothesis circle { fill-opacity: .15; stroke: var(--accent); stroke-dasharray: 4 3; }
-.pin:hover circle, .pin:focus circle { fill-opacity: 1; }
+.pin .part { fill: var(--c); fill-opacity: .8; stroke: var(--surface); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.pin .part.hypothesis { fill-opacity: .15; stroke: var(--c); stroke-dasharray: 4 3; }
+.pin:hover .part, .pin:focus .part { fill-opacity: 1; }
+.pin:hover .part.hypothesis, .pin:focus .part.hypothesis { fill-opacity: .4; }
 .pin:focus { outline: none; }
+.pin.off { opacity: .15; }
 .pin text { fill: var(--ink); paint-order: stroke; stroke: var(--land); stroke-linejoin: round; pointer-events: none; }
 .story { max-width: 68ch; }
 .story article { margin-bottom: 44px; }
@@ -200,6 +202,8 @@ dialog .actions dd { margin-bottom: 6px; overflow-wrap: anywhere; }
 dialog .actions .btn { text-align: left; }
 dialog ul { margin: 0; padding: 0; list-style: none; }
 dialog li { padding: 9px 0; border-bottom: 1px solid var(--line); }
+dialog .legend { margin: 10px 0; }
+dialog .legend li { padding: 0; border: 0; }
 .crumbs { display: flex; flex-wrap: wrap; gap: 2px 6px; margin: 0 0 14px; padding: 0; list-style: none; font-size: 14px; }
 .crumbs li { padding: 0; border: 0; }
 .crumbs li + li::before { content: '›'; margin-right: 6px; color: var(--ink-2); }
@@ -271,7 +275,8 @@ dialog li { padding: 9px 0; border-bottom: 1px solid var(--line); }
     <div class="bar"><span class="muted" id="map-count"></span>
       <span class="push"><button class="btn" data-zoom="in" aria-label="Agrandir">+</button><button class="btn" data-zoom="out" aria-label="Réduire">−</button><button class="btn" data-zoom="home">Tous les lieux</button><button class="btn" id="france">France</button></span></div>
     <svg class="canvas" id="map-svg" role="group" aria-label="Carte des lieux de la famille"></svg>
-    <p class="muted">Contours actuels des pays et des départements. Un cercle en pointillés ne repose que sur des hypothèses.</p>
+    <ul class="legend" id="map-legend"></ul>
+    <p class="muted">Un point divisé en parts égales est un lieu partagé par plusieurs branches. Une part en pointillés ne repose que sur des hypothèses. Contours actuels des pays et des départements.</p>
   </section>
   <section id="story" hidden><div class="story" id="story-body"></div></section>
   <section id="fates" hidden>
@@ -285,7 +290,7 @@ dialog li { padding: 9px 0; border-bottom: 1px solid var(--line); }
   <section id="todo" hidden>
     <div class="bar"><label id="todo-who">Personne <select id="todo-person"></select></label>
       <input type="search" id="todo-search" placeholder="Chercher dans les actions" aria-label="Chercher dans les actions"><span class="muted" id="todo-count" role="status"></span></div>
-    <p class="muted">Liste tirée de A-FAIRE.md et docs/pistes.md. Pour cocher ou changer une action, modifier ces fichiers, puis lancer <code>node tools/actions.mjs</code>.</p>
+    <p class="muted">Liste tirée de <span id="todo-files">A-FAIRE.md</span>. Pour cocher ou changer une action, modifier ces fichiers, puis lancer <code>node tools/actions.mjs</code>.</p>
     <div id="todo-body"></div>
   </section>
 </main>
@@ -308,7 +313,7 @@ if (!F) {
 }
 $('#demo').hidden = !window.DEMO;
 // Version of this page, described in app/VERSIONS.md. Its first number is the one of the data format.
-const VERSION = '1.1';
+const VERSION = '1.2';
 // Version of the data format this page reads. Raise it, here and in tools/data.mjs, when older data would be shown wrongly.
 // Data without a number predates it and is read as format 1.
 const FORMAT = 1, dataFormat = F.format ?? 1;
@@ -413,7 +418,20 @@ const branchName = (b) => (!b ? 'Départ et parents' : bySosa.has(sosaAt(b)) ? n
 function findScope() {
   const found = new Map(), others = F.persons.filter((p) => !p.sosa?.length);
   for (const p of F.persons) { const n = sosaHere(p); if (n) found.set(p.id, branchOf(placeOf(n))); }
-  if (center === 1) { for (const p of others) found.set(p.id, p.branch || 0); return found; }
+  // From the start of the tree, everyone is shown. A relative without a branch takes the one of a parent, or else of a husband or wife, step by step.
+  if (center === 1) {
+    for (const p of others) if (p.branch !== undefined) found.set(p.id, p.branch);
+    for (let left = others.filter((p) => !found.has(p.id)), before; left.length !== before;) {
+      before = left.length;
+      for (const p of left) {
+        const near = [p.father?.id, p.mother?.id, ...(p.events || []).map((e) => e.spouse)].find((id) => found.has(id));
+        if (near) found.set(p.id, found.get(near));
+      }
+      left = left.filter((p) => !found.has(p.id));
+    }
+    for (const p of others) if (!found.has(p.id)) found.set(p.id, 0);
+    return found;
+  }
   // Relatives outside the direct line: brothers and sisters of an ancestor or of the centre, their spouses, then those only known by their branch.
   for (const p of others) {
     const parent = [p.father?.id, p.mother?.id].find((id) => found.has(id) && sosaHere(persons.get(id)) !== center);
@@ -944,7 +962,25 @@ function drawDays() {
 // ---------- map ----------
 const mercator = (lon, lat) => [lon, -Math.log(Math.tan(Math.PI / 4 + Math.max(-84, Math.min(84, lat)) * Math.PI / 360)) * 180 / Math.PI];
 const FRANCE = [-6, mercator(0, 51.6)[1], 16.5, mercator(0, 41)[1] - mercator(0, 51.6)[1]];
-let mapZoom, mapCenter;
+let mapZoom, mapCenter, mapOnly = null; // mapOnly: the branch singled out from the legend
+// The branches an event belongs to: a marriage between two branches counts for both.
+const branchesOfEvent = (e) => [...new Set([scope.get(e.person.id), scope.get(e.spouse)].filter((b) => b !== undefined))].sort();
+// The branches of a place, with their number of events. A branch known there only by hypotheses says so.
+const branchesAt = (events) => [0, 4, 5, 6, 7].map((b) => ({ b, list: events.filter((e) => branchesOfEvent(e).includes(b)) })).filter((x) => x.list.length)
+  .map(({ b, list }) => ({ b, count: list.length, guess: list.every((e) => e.level === 'hypothesis') }));
+function pinHtml({ pl, events, parts }) {
+  const r = Math.min(22, 7 + 2 * Math.sqrt(events.length)), step = 360 / parts.length;
+  const shape = parts.map(({ b, guess }, i) => `<${parts.length === 1 ? `circle r="${r}"` : `path d="${sector(0, r, i * step, (i + 1) * step)}"`} class="part${guess ? ' hypothesis' : ''}" style="--c:var(--b${b})"/>`).join('');
+  const label = `${pl.name}, ${events.length} événement${events.length > 1 ? 's' : ''}. ${parts.length > 1 ? 'Branches' : 'Branche'} : ${parts.map(({ b, guess }) => `${branchName(b)}${guess ? ' (hypothèse)' : ''}`).join(', ')}`;
+  return `<g class="pin" tabindex="0" role="button" aria-label="${esc(label)}" transform="translate(${mercator(pl.lon, pl.lat).join(' ')})"><g class="fixed">${shape}<text x="${r + 5}" y="5" font-size="14" stroke-width="3">${esc(pl.name)}</text></g></g>`;
+}
+const swatch = (b) => `<span class="sw" style="--c:var(--b${b})"></span>`;
+function placeHtml({ pl, events, parts }) {
+  const sorted = [...events].sort((a, b) => (yearOf(a.date) || 9999) - (yearOf(b.date) || 9999));
+  return `<h2>${esc(pl.name)}</h2><p class="muted">${esc(pl.area || '')}</p>
+    <ul class="legend" aria-label="Branches">${parts.map(({ b, count, guess }) => `<li>${swatch(b)}${esc(branchName(b))} : ${count} événement${count > 1 ? 's' : ''}${guess ? ` ${levelTag('hypothesis')}` : ''}</li>`).join('')}</ul>
+    <ul>${sorted.map((e) => `<li>${esc(dateText(e.date))}${parts.length > 1 ? ` <span class="muted">${esc(branchesOfEvent(e).map(branchName).join(' et '))}</span>` : ''}<br>${eventHtml(e, false)}</li>`).join('')}</ul>`;
+}
 function drawMap() {
   const svg = $('#map-svg');
   const outline = (rings) => rings.map((r) => { let d = ''; for (let i = 0; i < r.length; i += 2) d += `${i ? 'L' : 'M'}${mercator(r[i], r[i + 1]).map((v) => v.toFixed(3)).join(' ')}`; return `${d}Z`; }).join('');
@@ -955,13 +991,23 @@ function drawMap() {
     // Pins keep the same size on screen whatever the zoom.
     mapZoom = zoomable(svg, () => { const m = svg.getScreenCTM(); if (m) svg.querySelectorAll('.fixed').forEach((g) => g.setAttribute('transform', `scale(${1 / m.a})`)); });
   }
-  const spots = F.places.map((pl) => ({ pl, events: allEvents.filter((e) => e.place === pl.id && inScope(e)) })).filter((s) => s.events.length && Number.isFinite(s.pl.lat) && Number.isFinite(s.pl.lon));
-  $('#pins').innerHTML = spots.map((s) => `<g class="pin${s.events.every((e) => e.level === 'hypothesis') ? ' hypothesis' : ''}" tabindex="0" role="button" aria-label="${esc(s.pl.name)}, ${s.events.length} événement(s)" transform="translate(${mercator(s.pl.lon, s.pl.lat).join(' ')})"><g class="fixed"><circle r="${Math.min(22, 7 + 2 * Math.sqrt(s.events.length))}"/><text x="${Math.min(22, 7 + 2 * Math.sqrt(s.events.length)) + 5}" y="5" font-size="14" stroke-width="3">${esc(s.pl.name)}</text></g></g>`).join('');
+  const spots = F.places.map((pl) => ({ pl, events: allEvents.filter((e) => e.place === pl.id && inScope(e)) })).filter((s) => s.events.length && Number.isFinite(s.pl.lat) && Number.isFinite(s.pl.lon)).map((s) => ({ ...s, parts: branchesAt(s.events) }));
+  $('#pins').innerHTML = spots.map(pinHtml).join('');
   svg.querySelectorAll('.pin').forEach((el, i) => {
-    const { pl, events } = spots[i];
-    svgKey(el, () => openPanel(`<h2>${esc(pl.name)}</h2><p class="muted">${esc(pl.area || '')}</p><ul>${[...events].sort((a, b) => (yearOf(a.date) || 9999) - (yearOf(b.date) || 9999)).map((e) => `<li>${esc(dateText(e.date))}<br>${eventHtml(e, false)}</li>`).join('')}</ul>`));
+    svgKey(el, () => openPanel(placeHtml(spots[i])));
     el.onpointerenter = (e) => tip(e, el.getAttribute('aria-label')); el.onpointerleave = () => tip();
   });
+  // A click on a branch singles out its places; a second click shows everything again.
+  const present = [4, 5, 6, 7, 0].filter((b) => spots.some((s) => s.parts.some((x) => x.b === b)));
+  $('#map-legend').innerHTML = present.map((b) => `<li><button data-branch="${b}" title="Ne montrer que cette branche">${swatch(b)}${esc(branchName(b))}</button></li>`).join('') + (spots.some((s) => s.parts.some((x) => x.guess)) ? '<li><span class="sw dash"></span>Hypothèse</li>' : '');
+  const entries = [...$('#map-legend').querySelectorAll('button')];
+  const only = (b) => {
+    mapOnly = b;
+    svg.querySelectorAll('.pin').forEach((el, i) => el.classList.toggle('off', b !== null && !spots[i].parts.some((x) => x.b === b)));
+    entries.forEach((el) => el.setAttribute('aria-pressed', +el.dataset.branch === b));
+  };
+  entries.forEach((el) => { el.onclick = () => only(mapOnly === +el.dataset.branch ? null : +el.dataset.branch); });
+  only(present.includes(mapOnly) ? mapOnly : null);
   if (spots.length) {
     const pts = spots.map((s) => mercator(s.pl.lon, s.pl.lat)), xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
     const w = Math.max(2, Math.max(...xs) - Math.min(...xs)) * 1.4, h = Math.max(2, Math.max(...ys) - Math.min(...ys)) * 1.4;
@@ -1131,6 +1177,7 @@ function drawStats() {
 // ---------- to do ----------
 // app/actions.js is gathered from the hand-written files by tools/actions.mjs. Without it, the view is not offered.
 const TODO = window.ACTIONS;
+if (TODO) $('#todo-files').textContent = [...new Set(['A-FAIRE.md', ...[...TODO.items, ...(TODO.notes || [])].map((a) => a.file).filter(Boolean)])].join(', ').replace(/, ([^,]*)$/, ' et $1');
 const TODO_TYPES = { mine: 'Actions et décisions', family: 'Questions à la famille', request: 'Demandes d\'actes et de dossiers', search: 'Recherches', notes: 'Notes de recherche' };
 // Inline Markdown, with sources and Sosa numbers turned into links. One pass, so that a link is never changed inside another.
 function inline(text) {

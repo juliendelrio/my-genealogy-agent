@@ -32,6 +32,7 @@ Ouvrez `template/Arbre.html` d'un double-clic. Il n'y a rien à installer, et la
 - **Sans `donnees.js`**, la page montre une famille fictive (`app/demo/`) et le signale en haut. Si `donnees.js` existe mais contient une erreur, elle affiche l'erreur.
 - **La partie « Construction »** apparaît après `node tools/actions.mjs`, lancé aussi par `node tools/data.mjs docs`. Il rassemble les lignes ouvertes de `A-FAIRE.md` et de `docs/pistes.md` dans `app/actions.js`. Une ligne dont « Fait le » ou « Réponse de l'humain » est rempli n'y figure plus. Ce fichier contient de vrais noms : Git l'ignore.
 - **Personnes vivantes** : la page les affiche, avec leurs dates. Ne la partagez pas telle quelle. L'export JPG « Sans les personnes vivantes » retire leurs prénoms, leurs dates et les couleurs qui diraient où et quand elles sont nées ; leur nom de famille peut rester dans la légende.
+- **Carte** : un point prend la couleur de sa branche, comme dans l'éventail. Un lieu partagé est divisé en parts égales, une par branche. Cliquez sur un nom de la légende pour n'en garder qu'une.
 - **Version** : le numéro est en bas du menu. Le [journal des versions](../template/app/VERSIONS.md) dit ce qui change et quels fichiers copier.
 
 ### Fonds de carte
@@ -204,7 +205,7 @@ Identifiants : `I12` pour une personne, `S34` pour une source, `P5` pour un lieu
 - `format` : `1` aujourd'hui. Il change seulement quand d'anciennes données s'afficheraient mal. S'il diffère de celui de la page, elle l'indique en haut, et `check` échoue. Sans numéro, les données sont lues au format 1, et `check` propose de l'ajouter.
 - Deux sources se contredisent : gardez un événement par version.
 - `contradictedBy`, sur un événement, un père ou une mère, et `nameContradictedBy` pour le nom : les sources qui contredisent une affirmation que vous gardez.
-- `branch`, facultatif, pour un parent sans numéro Sosa ni parents connus : `4` à `7`, le grand-parent dont il prend la couleur.
+- `branch`, facultatif, pour un parent sans numéro Sosa ni parents connus : `4` à `7`, le grand-parent dont il prend la couleur. Sans ce champ, un proche prend la branche de ses parents ou de son conjoint.
 - `story` et `highlights` peuvent rester vides.
 
 La [famille de démonstration](../template/app/demo/donnees.demo.js) utilise presque tous ces champs.

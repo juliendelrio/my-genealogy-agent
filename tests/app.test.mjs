@@ -50,6 +50,18 @@ test('the version of the page is the latest in the journal, and follows the data
   assert.equal(version.split('.')[0], page.match(/const FORMAT = (\d+)/)[1]);
 });
 
+test('a relative without a branch takes the one of a parent, a husband or a wife', () => {
+  const person = (id, more) => ({ id, events: [], ...more });
+  const F = { persons: [
+    person('nephew', { father: { id: 'brother' } }), person('brother', { father: { id: 'ancestor' } }), // listed before the parent on purpose
+    person('wife', { events: [{ type: 'marriage', spouse: 'brother' }] }), person('chosen', { branch: 6, father: { id: 'ancestor' } }),
+    person('unknown'), person('child', { mother: { id: 'start' } }), person('ancestor', { sosa: [8] }), person('start', { sosa: [1] }),
+  ] };
+  const context = { F, center: 1, sosaHere: (p) => p.sosa?.[0], placeOf: (n) => n, branchOf: (n) => (n === 8 ? 4 : 0) };
+  const found = vm.runInNewContext(`${page.match(/^function findScope\(\) \{[^]*?\n\}/m)[0]}; [...findScope()]`, context);
+  assert.deepEqual(Object.fromEntries(found), { nephew: 4, brother: 4, wife: 4, chosen: 6, unknown: 0, child: 0, ancestor: 4, start: 0 });
+});
+
 test('the page loads nothing from the network', () => {
   assert.doesNotMatch(page, /(?:src|href)\s*=\s*["'`]?(?:https?:)?\/\/|@import|url\(\s*["']?http|\bfetch\(|XMLHttpRequest/i);
   for (const file of ['app/fond-de-carte.js', 'app/demo/donnees.demo.js', 'app/demo/actions.demo.js']) assert.ok(page.includes(file) && fs.existsSync(path.join(template, file)), file);
