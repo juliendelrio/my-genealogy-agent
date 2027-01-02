@@ -227,6 +227,7 @@ dialog li { padding: 9px 0; border-bottom: 1px solid var(--line); }
 <main>
   <noscript><p class="note">Cette page a besoin de JavaScript pour afficher l'arbre.</p></noscript>
   <p class="note" id="demo" hidden>Famille fictive, pour essayer l'application. Pour voir la vôtre, créez <code>donnees.js</code> à côté de Arbre.html.</p>
+  <p class="note" id="format" role="alert" hidden></p>
   <div class="bar" id="scope" hidden></div>
   <section id="fan" hidden>
     <div class="bar">
@@ -305,6 +306,13 @@ if (!F) {
   throw new Error('donnees.js missing or invalid');
 }
 $('#demo').hidden = !window.DEMO;
+// Version of the data format this page reads. Raise it, here and in tools/data.mjs, when older data would be shown wrongly.
+// Data without a number predates it and is read as format 1.
+const FORMAT = 1, dataFormat = F.format ?? 1;
+if (dataFormat !== FORMAT) {
+  $('#format').textContent = `Attention : donnees.js est au format ${dataFormat}, et cette page lit le format ${FORMAT}. Des informations peuvent manquer ou être fausses. ${dataFormat > FORMAT ? 'Mettez Arbre.html à jour.' : 'Adaptez donnees.js au nouveau format.'}`;
+  $('#format').hidden = false;
+}
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const persons = new Map(F.persons.map((p) => [p.id, p]));
 const sources = new Map(F.sources.map((s) => [s.id, s]));

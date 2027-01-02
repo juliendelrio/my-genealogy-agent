@@ -34,6 +34,14 @@ test('the fictional family gives something to every view', () => {
   assert.equal(new Set(highlights.map((h) => h.theme)).size, 6);
 });
 
+test('the page, the tools and both fictional families share one data format', () => {
+  const number = (file, pattern) => Number(fs.readFileSync(path.join(template, file), 'utf8').match(pattern)?.[1]);
+  const format = number('Arbre.html', /const FORMAT = (\d+)/);
+  assert.ok(format >= 1);
+  assert.equal(number('tools/data.mjs', /const FORMAT = (\d+)/), format);
+  for (const file of ['donnees.exemple.js', 'app/demo/donnees.demo.js']) assert.equal(number(file, /"format": (\d+)/), format, file);
+});
+
 test('the page loads nothing from the network', () => {
   assert.doesNotMatch(page, /(?:src|href)\s*=\s*["'`]?(?:https?:)?\/\/|@import|url\(\s*["']?http|\bfetch\(|XMLHttpRequest/i);
   for (const file of ['app/fond-de-carte.js', 'app/demo/donnees.demo.js', 'app/demo/actions.demo.js']) assert.ok(page.includes(file) && fs.existsSync(path.join(template, file)), file);

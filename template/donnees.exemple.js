@@ -3,6 +3,7 @@
 // Optional, on an event, a father or a mother: "contradictedBy": ["S2"], the sources that contradict a claim you keep.
 // For the name of a person: "nameContradictedBy": ["S2"]. The same source cannot be for and against.
 window.FAMILY = {
+  "format": 1,
   "updated": "2000-01-01",
   "persons": [
     {

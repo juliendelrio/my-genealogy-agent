@@ -191,7 +191,7 @@ Identifiants : `I12` pour une personne, `S34` pour une source, `P5` pour un lieu
 
 | Objet | Champs |
 |---|---|
-| Racine | `updated` (date des données), `persons`, `places`, `sources`, `story`, `highlights` |
+| Racine | `format` (numéro du format, voir plus bas), `updated` (date des données), `persons`, `places`, `sources`, `story`, `highlights` |
 | Personne | `id`, `sosa` (liste de numéros), `surname`, `given`, `sex` (`M` ou `F`), `living`, `variants` (autres orthographes), `nameLevel`, `nameSources`, `father`, `mother`, `events`, `notes` |
 | `father`, `mother` | `id`, `level`, `sources` |
 | Événement | `type`, `date`, `place`, `level`, `sources`, `text`, `people` (`role`, `name`, `note`, et `id` si la personne est dans l'arbre) ; pour un mariage, `spouse`, à noter chez les deux époux |
@@ -200,6 +200,7 @@ Identifiants : `I12` pour une personne, `S34` pour une source, `P5` pour un lieu
 | `story` (récit) | `title`, `paragraphs` : `text` avec ses sources, comme `[S1]`, et `level` |
 | `highlights` (destins) | `title`, `theme` (`war`, `name`, `origin`, `family`, `life`, `press`), `badge`, `date`, `persons`, `level`, `image` (une source dont le fichier est une image), `text` avec ses sources |
 
+- `format` : `1` aujourd'hui. Il change seulement quand d'anciennes données s'afficheraient mal. S'il diffère de celui de la page, elle l'indique en haut, et `check` échoue. Sans numéro, les données sont lues au format 1, et `check` propose de l'ajouter.
 - Deux sources se contredisent : gardez un événement par version.
 - `contradictedBy`, sur un événement, un père ou une mère, et `nameContradictedBy` pour le nom : les sources qui contredisent une affirmation que vous gardez.
 - `branch`, facultatif, pour un parent sans numéro Sosa ni parents connus : `4` à `7`, le grand-parent dont il prend la couleur.

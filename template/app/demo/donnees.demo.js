@@ -1,6 +1,7 @@
 // Fictional family shown by Arbre.html when donnees.js does not exist. Every name, record and place is invented:
 // the places are put at round coordinates, chosen only to spread them on the map. Format: docs/outils.md of the public repository.
 window.FAMILY = {
+  "format": 1,
   "updated": "2027-01-02",
   "persons": [
     {"id":"I1","sosa":[1],"surname":"MODÈLE","given":"Camille","sex":"F","living":true,"variants":[],"nameLevel":"proven","nameSources":["S4"],"father":{"id":"I2","level":"proven","sources":["S4"]},"mother":{"id":"I3","level":"proven","sources":["S4"]},"events":[{"type":"birth","date":"1985-06-21","place":"P2","level":"proven","sources":["S4"]},{"type":"occupation","date":"2012","place":"P2","level":"proven","sources":["S4"],"text":"Ingénieure."}],"notes":""},

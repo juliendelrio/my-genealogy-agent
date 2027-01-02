@@ -7,6 +7,8 @@ import { upToDate, write as writeActions } from './actions.mjs';
 
 const root = process.env.GENEALOGY_ROOT || path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dataFile = path.join(root, 'donnees.js');
+// Version of the data format, the same as in Arbre.html.
+const FORMAT = 1;
 const LEVELS = { proven: 'prouvé', testimony: 'témoignage', hypothesis: 'hypothèse' };
 const KINDS = { record: 'Acte ou document', testimony: 'Témoignage', lead: 'Piste (jamais une preuve)' };
 const TYPES = {
@@ -36,6 +38,7 @@ function backup() {
 
 function check(data) {
   const errors = [];
+  if ((data.format ?? 1) !== FORMAT) errors.push(`Format des données ${JSON.stringify(data.format)}, alors que cet outil lit le format ${FORMAT}`);
   const persons = new Map(), sources = new Map(), places = new Map(), bySosa = new Map();
   const index = (list, map, label) => list.forEach((x) => {
     if (map.has(x.id)) errors.push(`${label} ${x.id} : identifiant en double`);
@@ -458,6 +461,7 @@ else if (command === 'check' || command === 'docs') {
     writeActions(root);
   } else {
     console.log(`Données cohérentes : ${data.persons.length} personne(s), ${data.sources.length} source(s)`);
+    if (data.format === undefined) console.log(`Numéro de format absent, lu comme 1 : ajouter "format": 1 au début de donnees.js`);
     const warnings = plausibility(data);
     if (warnings.length) console.log(`${warnings.length} point(s) à vérifier (vraisemblance) :\n- ${warnings.join('\n- ')}`);
     if (!upToDate(root)) console.log('Partie « Construction » de Arbre.html en retard sur les fichiers : node tools/actions.mjs');
