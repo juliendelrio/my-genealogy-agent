@@ -10,6 +10,7 @@ Les scripts sont dans `template/tools/`. Ils n'ont besoin que de Node.js et ont 
 | `node tools/data.mjs impact <I… ou S…>` | Liste ce qui est à revoir si une personne ou une source est fausse |
 | `node tools/data.mjs living` | Liste les personnes à traiter comme vivantes, et ce qui les nomme |
 | `node tools/gedcom.mjs [fichier.ged]` | Exporte l'arbre en GEDCOM, sans les personnes vivantes |
+| `node tools/namelist.mjs <liste.csv>` | Compare une liste de noms téléchargée avec l'arbre |
 | `node tools/data.mjs backup` | Copie `donnees.js` dans `sauvegardes/` |
 | `node tools/apply.mjs <modification.mjs>` | Sauvegarde, modifie, contrôle, et restaure si le contrôle échoue |
 | `node tools/blind.mjs S1 S2` ou `<nombre>` | Prépare une relecture à l'aveugle |
@@ -47,6 +48,25 @@ Ses limites :
 - Les décès récents y sont.
 - Un surnom, ou un prénom seul dans un texte ancien, peut échapper au contrôle. Relisez le fichier avant de le donner.
 - Le fichier n'a pas encore été ouvert dans un autre programme. Essayez-le d'abord dans un arbre vide.
+
+## Comparer une liste de noms
+
+Des listes nominatives se téléchargent en CSV, par exemple sur [data.gouv.fr](sources.md#listes-nominatives-à-télécharger). `node tools/namelist.mjs liste.csv --year=1801` en compare une avec l'arbre, sur votre ordinateur. L'outil n'envoie rien et ne modifie pas `donnees.js`. Il écrit des pistes dans `exports/croisements/`, ignoré par Git.
+
+- Il devine les colonnes d'après leur titre et les affiche. Pour corriger : `--name=`, `--given=`, `--place=`, `--area=`, `--from=`, `--to=`, suivis du titre de la colonne.
+- `--year=` sert quand toute la liste porte sur une même année.
+- Les personnes peut-être vivantes sont laissées de côté.
+- Le rapport donne deux tableaux : même nom et même commune ; même nom, même prénom et dates possibles.
+
+Comment lire le résultat :
+
+- **Ce sont des pistes, jamais des preuves.** Ouvrir la notice, puis l'acte ou le dossier.
+- **Regarder le nombre d'homonymes** dans la liste. Sans date ni lieu de naissance, un résultat seul ne vaut presque rien ; plusieurs membres d'un même foyer ensemble méritent un regard.
+- **Même nom et même commune** : c'est peut-être un parent absent de l'arbre.
+- « Marie » seul ne compte pas comme un prénom commun à deux personnes.
+- Une naissance inconnue est estimée d'après les enfants, les parents et le conjoint. Sans cela, des ancêtres du XVIIe siècle sortaient pour 1801.
+
+Ses limites : un prénom déformé n'est pas trouvé, donc lire aussi à la main les lignes d'un nom rare. Les dates de la liste doivent être celles où la personne est adulte : une liste de naissances ne convient pas.
 
 ## Et si je me suis trompé ?
 
@@ -131,4 +151,4 @@ Ses limites :
 
 ## Tests
 
-Depuis la racine de ce dépôt : `node --test tests/tools.test.mjs tests/booklet.test.mjs tests/gedcom.test.mjs`. Ils utilisent la famille fictive, dans un dossier temporaire.
+Depuis la racine de ce dépôt : `node --test tests/tools.test.mjs tests/booklet.test.mjs tests/gedcom.test.mjs tests/namelist.test.mjs`. Ils utilisent la famille fictive, dans un dossier temporaire.

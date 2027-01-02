@@ -28,6 +28,8 @@ Il ne couvre jamais :
 | Fichier des décès INSEE, via matchID | Décès depuis 1970 | API publique, accès anonyme limité. Une piste, pas une preuve |
 | FamilySearch | Registres numérisés et index | Compte gratuit. Conditions qui limitent les logiciels : voir l'exemple ci-dessus. Index parfois faux : ouvrir l'image. Certains boutons écrivent dans l'arbre public : ne pas y toucher |
 | Mémoire des hommes | Morts pour la France, journaux d'unités | Un soldat revenu vivant n'a pas de fiche de mort pour la France |
+| [Grand Mémorial](https://donnees.culture.gouv.fr/) | Matricules militaires de plusieurs départements à la fois, classes 1887 à 1921 environ | Sans connexion. Premier essai : deux soldats connus sur deux trouvés, dont un revenu vivant, avec la bonne cote. Un mort pour la France peut avoir deux fiches, Armée et département. Certaines bases départementales sont très petites : une absence ne prouve rien |
+| Socface, sur FranceArchives | Recensements de 1836 à 1936, par nom | Utile quand la commune est inconnue. Lecture automatique, avec des pièges : voir [Chercher dans Socface](#chercher-dans-socface) |
 | RetroNews | Presse ancienne | Recherche simple gratuite, filtres payants. Requêtes courtes : deux mots en général, ou un nom complet entre guillemets, avec ses variantes. Certains quotidiens ont une rubrique d'état civil qui donne les décès du jour avec l'âge. Lire l'image, pas le texte automatique |
 | Gallica | Livres, annuaires, presse | Peu pratiqué. **Refuse les requêtes automatiques hors navigateur** (constaté fin décembre 2026) |
 | Archives nationales | Instruments de recherche, notaires de Paris | Certaines copies sont payantes. Les minutes de notaires cherchées n'avaient qu'une notice en ligne. Une notice peut se tromper : l'une donnait un mauvais prénom au père de la mariée. Lire l'acte |
@@ -76,6 +78,41 @@ Si une collection où vous n'aviez rien trouvé y figure, refaites la recherche.
 - **Chercher le patron.** Quand un recensement donne l'employeur, chercher son nom avec la commune, décennie par décennie, puis avec « grève » ou « incendie ».
 - **Un résultat vide ne prouve rien.** La couverture est inégale selon les départements, et plusieurs recherches avec une petite commune n'ont rien donné.
 
+## Chercher dans Socface
+
+Socface est un index des recensements de 1836 à 1936, lu par une machine et ouvert dans la [base de noms de FranceArchives](https://francearchives.gouv.fr/basedenoms). **Premier essai le 2 janvier 2027** : 14 foyers déjà lus sur l'image, dans 3 départements. C'est trop peu pour donner un taux d'erreur.
+
+**Ce qui a été constaté**
+
+- 11 foyers sur 14 sortent avec la bonne orthographe du nom, souvent en partie seulement. Un autre a été retrouvé par le prénom, et deux sont restés introuvables, dont un bien lisible sur l'image.
+- La page indiquée était juste dans les 8 cas vérifiés. Le suffixe `-1` ou `-2` désigne la page de gauche ou de droite.
+- Le ménage est complet dans la plupart des notices ouvertes, parfois avec un voisin en trop.
+
+**Chercher**
+
+- Le lieu accepte une commune, un département entier, ou rien.
+- Saisir le début du nom suivi de `*` : dans un essai, 7 personnes retrouvées sur 7, contre 2 avec le nom exact. Le joker `?` au milieu n'a rien donné.
+- Nom introuvable : essayer le prénom, la commune et l'année.
+- Ouvrir un membre du foyer montre les autres, même si leur nom est mal lu.
+- Regarder le nombre total de résultats : il y en a 100 par page.
+- Le lien mène au site des archives, pas à l'image. Y refaire la recherche avec la commune, l'année, la cote et la page.
+
+**Pièges**
+
+- Le nom de famille peut changer d'une ligne à l'autre dans un même foyer. En haut de page, le nom de la commune a remplacé celui de deux enfants.
+- La nationalité « française » était fausse dans les deux notices de foyers étrangers vérifiées. Ne pas s'y fier.
+- Les prénoms et les lieux de naissance sont souvent déformés. Les années de naissance comparées étaient justes.
+- À Paris, l'« âge » d'une notice semblait être l'année de naissance à deux chiffres. Pas vérifié sur l'image.
+
+**Ce qu'on peut en conclure**
+
+- Une notice est une piste : ouvrir l'image du recensement avant d'enregistrer quoi que ce soit.
+- Une absence ne prouve rien : le nom a pu être mal lu, ou le département manquer. D'après le site, il n'y avait rien pour la Corse, le Maine-et-Loire, la Manche et les Pyrénées-Atlantiques. L'Indre-et-Loire, le Jura, la Loire-Atlantique et le Nord étaient attendus début 2027, et Paris n'avait que 1926, 1931 et 1936.
+- Un lien avec le chef de ménage n'est pas une filiation prouvée : un « fils » peut être celui d'un seul des deux époux.
+- Les recensements les plus récents nomment des personnes peut-être vivantes : voir [Vie privée](vie-privee.md).
+
+**Accès** : sans connexion. Les mentions légales et l'aide, lues le 2 janvier 2027, ne parlent pas de limite pour les outils automatiques : ce silence ne vaut pas autorisation. Le site est lent et renvoie parfois des erreurs : une requête à la fois, avec une pause.
+
 ## Éclairer la vie d'un ancêtre
 
 Ces pistes ont servi dans le projet d'origine, certaines une seule fois. Elles éclairent surtout un lieu et une époque : **ce qui est vrai du village ne l'est pas forcément de l'ancêtre.**
@@ -97,6 +134,15 @@ Lire les conditions de chaque base avant d'y faire travailler l'agent : ces phot
 
 Certaines bases recensent des personnes décorées, victimes ou poursuivies, avec leur commune. Lisez la liste entière du village, puis croisez-la avec **les témoins de vos actes**, pas seulement avec vos ancêtres : dans notre essai, seul un témoin a été retrouvé. Un même nom dans le même village reste une hypothèse. Si le sujet est délicat, l'agent vous demande avant de l'écrire.
 
+## Listes nominatives à télécharger
+
+Certaines listes se téléchargent en entier. L'agent les compare à l'arbre sur votre ordinateur, avec [`namelist.mjs`](outils.md#comparer-une-liste-de-noms), sans rien envoyer. Deux ont été essayées, sous Licence Ouverte 2.0 :
+
+- [Moulins et meuniers en 1801](https://www.data.gouv.fr/datasets/moulins-et-meuniers-en-1801) : environ 5 000 lignes, avec la commune, pour des départements autour de Paris.
+- [Dossiers nominatifs du fichier central de la Sûreté nationale (1870-1940)](https://www.data.gouv.fr/datasets/dossiers-nominatifs-du-fichier-central-de-la-surete-nationale-1870-1940) : plus de 600 000 dossiers, sans naissance ni lieu, donc beaucoup d'homonymes. Un dossier de police est un sujet délicat : l'agent vous demande avant de l'écrire.
+
+L'agent vous demande avant de télécharger, et garde les fichiers hors du dépôt.
+
 ## Pistes pas encore essayées
 
 **Repérées en ligne le 2 janvier 2027, jamais utilisées dans un projet.** Ce qui suit vient de pages qui les présentent, pas de l'usage. Les conditions d'utilisation n'ont pas été lues : l'agent commence par là. Après un vrai essai, déplacer la source dans la section qui convient, avec ce qui a été constaté.
@@ -105,16 +151,7 @@ Certaines bases recensent des personnes décorées, victimes ou poursuivies, ave
 
 | Source | Utile pour | À savoir |
 |---|---|---|
-| [Socface](https://www.rfgenealogie.com/infos/socface-291-millions-d-ancetres-a-portee-de-clic), sur FranceArchives | Chercher un nom dans les recensements de 1836 à 1936, sans connaître la commune | 291 millions de notices en mars 2026, mais pas tous les départements. Lecture automatique : [15 à 20 % d'erreurs](https://www.genefede.eu/socface-recensements-ia-fiabilite-utilisation/) d'après la Fédération française de généalogie, et des ménages parfois mal groupés |
-| [Grand Mémorial](https://www.culture.gouv.fr/rechercher-une-publication-du-ministere-de-la-culture/bases-de-donnees/grand-memorial) | Chercher un matricule militaire dans plusieurs départements à la fois, classes 1887 à 1921 environ | Un soldat revenu vivant peut y figurer, contrairement aux fiches des morts pour la France |
 | [Tables des successions et absences](https://www.filae.com/recherche-genealogique/tables-successions-absences-271.html), série Q des archives départementales | Un décès introuvable : date, lieu, âge, conjoint, domicile. Elles peuvent mener à la déclaration de succession, donc aux héritiers | Classées par bureau d'enregistrement, pas par commune. Mise en ligne variable selon le département. Voir aussi [Archives notariales](notaires.md#si-le-notaire-ou-la-date-sont-inconnus) |
-
-**Tester Socface avant de s'y fier.** Chercher d'abord une famille dont le recensement est déjà connu, et comparer avec l'image. Ensuite :
-
-- une notice est une piste : ouvrir l'image du recensement avant d'enregistrer quoi que ce soit ;
-- une absence ne prouve rien : le nom a pu être mal lu, ou le département manquer ;
-- un lien avec le chef de ménage n'est pas une filiation prouvée : un « fils » peut être celui d'un seul des deux époux ;
-- les recensements les plus récents nomment des personnes peut-être vivantes : voir [Vie privée](vie-privee.md).
 
 ### Selon la famille
 
