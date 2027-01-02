@@ -97,6 +97,39 @@ Lire les conditions de chaque base avant d'y faire travailler l'agent : ces phot
 
 Certaines bases recensent des personnes décorées, victimes ou poursuivies, avec leur commune. Lisez la liste entière du village, puis croisez-la avec **les témoins de vos actes**, pas seulement avec vos ancêtres : dans notre essai, seul un témoin a été retrouvé. Un même nom dans le même village reste une hypothèse. Si le sujet est délicat, l'agent vous demande avant de l'écrire.
 
+## Pistes pas encore essayées
+
+**Repérées en ligne le 2 janvier 2027, jamais utilisées dans un projet.** Ce qui suit vient de pages qui les présentent, pas de l'usage. Les conditions d'utilisation n'ont pas été lues : l'agent commence par là. Après un vrai essai, déplacer la source dans la section qui convient, avec ce qui a été constaté.
+
+### À essayer en premier
+
+| Source | Utile pour | À savoir |
+|---|---|---|
+| [Socface](https://www.rfgenealogie.com/infos/socface-291-millions-d-ancetres-a-portee-de-clic), sur FranceArchives | Chercher un nom dans les recensements de 1836 à 1936, sans connaître la commune | 291 millions de notices en mars 2026, mais pas tous les départements. Lecture automatique : [15 à 20 % d'erreurs](https://www.genefede.eu/socface-recensements-ia-fiabilite-utilisation/) d'après la Fédération française de généalogie, et des ménages parfois mal groupés |
+| [Grand Mémorial](https://www.culture.gouv.fr/rechercher-une-publication-du-ministere-de-la-culture/bases-de-donnees/grand-memorial) | Chercher un matricule militaire dans plusieurs départements à la fois, classes 1887 à 1921 environ | Un soldat revenu vivant peut y figurer, contrairement aux fiches des morts pour la France |
+| [Tables des successions et absences](https://www.filae.com/recherche-genealogique/tables-successions-absences-271.html), série Q des archives départementales | Un décès introuvable : date, lieu, âge, conjoint, domicile. Elles peuvent mener à la déclaration de succession, donc aux héritiers | Classées par bureau d'enregistrement, pas par commune. Mise en ligne variable selon le département. Voir aussi [Archives notariales](notaires.md#si-le-notaire-ou-la-date-sont-inconnus) |
+
+**Tester Socface avant de s'y fier.** Chercher d'abord une famille dont le recensement est déjà connu, et comparer avec l'image. Ensuite :
+
+- une notice est une piste : ouvrir l'image du recensement avant d'enregistrer quoi que ce soit ;
+- une absence ne prouve rien : le nom a pu être mal lu, ou le département manquer ;
+- un lien avec le chef de ménage n'est pas une filiation prouvée : un « fils » peut être celui d'un seul des deux époux ;
+- les recensements les plus récents nomment des personnes peut-être vivantes : voir [Vie privée](vie-privee.md).
+
+### Selon la famille
+
+| Source | Quand y penser | À savoir |
+|---|---|---|
+| [Dossiers de naturalisation](https://www.rfgenealogie.com/dossiers/naturalisation-la-recherche-du-dossier-de-a-a-z), Archives nationales | Ancêtre immigré | Trouver le décret, puis le numéro du dossier, puis la cote. Dossiers communicables après 50 ans |
+| [Léonore](https://www.culture.gouv.fr/rechercher-une-publication-du-ministere-de-la-culture/bases-de-donnees/leonore-l-index-des-titulaires-de-l-ordre-de-la-legion-d-honneur) | Ancêtre décoré de la Légion d'honneur, mort avant 1977 | Des dossiers ont été perdus : une absence ne prouve rien |
+| [Prisonniers de 1914-1918](https://grandeguerre.icrc.org), Croix-Rouge | Soldat capturé ou porté disparu | Une fiche d'index peut renvoyer à d'autres documents |
+| [Arolsen Archives](https://arolsen-archives.org/en/search-explore) | Déporté ou travailleur forcé | Une partie seulement du fonds est en ligne ; une demande écrite va plus loin. Sujet délicat : l'agent demande avant d'écrire |
+| [Archives nationales d'outre-mer](https://www.culture.gouv.fr/rechercher-une-publication-du-ministere-de-la-culture/repertoire-des-informations-publiques/Archives/archives-nationales-d-outre-mer-anom) | Algérie, autres colonies, bagne | Pour l'Algérie, recherche par nom de 1830 à 1904 seulement. Pannes signalées en novembre 2026 |
+| [GeneaBank](https://fr.geneawiki.com/wiki/GeneaBank) et cercles locaux | Registre difficile à lire ou sans index | Relevés de bénévoles, à vérifier sur l'acte. L'accès complet passe par une association, avec un système de points |
+| [Open Archives](https://www.openarchieven.nl/?lang=en) | Ancêtres néerlandais ou belges | Index fourni par des services d'archives et des associations. **A refusé une requête automatique hors navigateur** |
+
+Les arbres en ligne (WikiTree, Geni, WeRelate, Rodovid) sont des pistes, comme ceux de Geneanet : remonter toujours à l'acte.
+
 ## Hors de France
 
 Pour la Pologne, voir la [fiche dédiée](pologne.md), tirée de l'usage.

@@ -41,7 +41,7 @@ Notez le notaire, la cote, les vues et les dates lues, et le résultat du contr�
 **Pas encore essayé.** Les actes étaient aussi enregistrés par l'administration, bureau par bureau :
 
 - avant la Révolution, le contrôle des actes, à partir de 1693 (série C des archives départementales), d'après les [archives de Seine-et-Marne](https://archives.seine-et-marne.fr/fr/faire-une-recherche-dans-les-archives-notariales) ;
-- ensuite, l'enregistrement (série Q), avec des tables, dont celles des contrats de mariage et des successions quand elles existent.
+- ensuite, l'enregistrement (série Q), avec des tables, dont celles des contrats de mariage et des successions quand elles existent. Ces dernières peuvent aussi aider à [retrouver un décès](sources.md#pistes-pas-encore-essayées).
 
 Voir aussi, sur FranceArchives, [Faire une recherche dans les archives fiscales](https://francearchives.gouv.fr/article/224765875). Ce qui est conservé et en ligne varie selon le département.
 
