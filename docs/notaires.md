@@ -2,7 +2,7 @@
 
 Un contrat de mariage, un partage ou un inventaire peut nommer des parents ou des enfants que l'état civil ne donne pas.
 
-**À savoir avant de commencer** : cette méthode n'a été essayée que dans un département, la Seine-et-Marne, sur quatre répertoires. Aucun acte n'a encore été lu et aucune filiation n'a été débloquée grâce à elle.
+**À savoir avant de commencer** : cette méthode a été peu essayée. En Seine-et-Marne, sur quatre répertoires, aucun acte n'a encore été lu. Dans un autre département, par un autre projet, le [contrôle des actes](#le-contrôle-des-actes) a aidé à retrouver un mariage introuvable. Aucune filiation nouvelle n'a encore été débloquée, et aucune minute n'a été lue.
 
 ## Quand y penser
 
@@ -38,12 +38,24 @@ Notez le notaire, la cote, les vues et les dates lues, et le résultat du contr�
 
 ## Si le notaire ou la date sont inconnus
 
-**Pas encore essayé.** Les actes étaient aussi enregistrés par l'administration, bureau par bureau :
+Les actes étaient aussi enregistrés par l'administration, bureau par bureau :
 
-- avant la Révolution, le contrôle des actes, à partir de 1693 (série C des archives départementales), d'après les [archives de Seine-et-Marne](https://archives.seine-et-marne.fr/fr/faire-une-recherche-dans-les-archives-notariales) ;
-- ensuite, l'enregistrement (série Q), avec des tables, dont celles des contrats de mariage et des successions quand elles existent. Ces dernières peuvent aussi aider à [retrouver un décès](sources.md#pistes-pas-encore-essayées).
+- avant la Révolution, le [contrôle des actes](#le-contrôle-des-actes), à partir de 1693 (série C des archives départementales), d'après les [archives de Seine-et-Marne](https://archives.seine-et-marne.fr/fr/faire-une-recherche-dans-les-archives-notariales) ;
+- ensuite, l'enregistrement (série Q, pas encore essayé), avec des tables, dont celles des contrats de mariage et des successions quand elles existent. Ces dernières peuvent aussi aider à [retrouver un décès](sources.md#pistes-pas-encore-essayées).
 
 Voir aussi, sur FranceArchives, [Faire une recherche dans les archives fiscales](https://francearchives.gouv.fr/article/224765875). Ce qui est conservé et en ligne varie selon le département.
+
+### Le contrôle des actes
+
+**Essayé dans un seul département, sur des tables de contrats de mariage de la seconde moitié du XVIIIe siècle.** Deux mariages déjà connus y ont été retrouvés sur deux cherchés. Un mariage introuvable a été débloqué : le contrat a donné la date, et l'acte était dans le registre paroissial, rangé sous une autre initiale. Pour une dizaine d'autres couples, rien.
+
+Une ligne donnait le nom, le métier, le village, la date et le notaire. Elle ne donnait pas les parents, et pas toujours l'épouse : c'est un indice, jamais une preuve.
+
+- **Vérifier les dates de la table** avant de chercher, puis y retrouver un mariage déjà connu. Sans ce témoin, une recherche vide vaut moins : l'écrire.
+- **Suivre les renvois.** Le classement se fait par initiale, puis par date, et la suite d'une lettre peut être bien plus loin.
+- **Chercher aussi à l'initiale de l'épouse**, et dans deux ou trois bureaux voisins.
+- **Déduire l'année** des lignes voisines quand elle manque, et écrire que c'est une déduction.
+- **Après une ligne trouvée, chercher le mariage religieux.** Il suivait le contrat de un à dix jours dans nos essais. Lire les actes eux-mêmes à cette date, pas seulement la table : le nom du mari peut y commencer par une autre lettre (C et S, G et J).
 
 ## Seine-et-Marne
 

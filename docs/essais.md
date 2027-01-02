@@ -1,6 +1,6 @@
 # Règles à l'essai
 
-Ce tableau dit ce qui a vraiment servi. Il vient d'**un seul projet, sur quelques jours**, et les comptes ont été faits par l'agent lui-même, le 2 janvier 2027. « A servi » ne veut pas dire « prouvé utile » : rien n'a été comparé avec et sans la règle.
+Ce tableau dit ce qui a vraiment servi. Il vient d'**un seul projet, sur quelques jours**, sauf les lignes « par un autre projet ». Les comptes ont été faits par les agents eux-mêmes, le 2 janvier 2027. « A servi » ne veut pas dire « prouvé utile » : rien n'a été comparé avec et sans la règle.
 
 **Vous avez essayé une de ces règles ?** Dites-nous ce que cela a donné, même si cela n'a pas marché : [proposer une amélioration](../CONTRIBUTING.md).
 
@@ -14,6 +14,7 @@ Ce tableau dit ce qui a vraiment servi. Il vient d'**un seul projet, sur quelque
 | Séparer les repères de registres du skill de site | Chaque jour | Pas comparé à l'ancienne façon |
 | [Compter les témoins, pas les documents](methode.md#compter-les-témoins-pas-les-documents) | Quelques-uns | Surtout pour des articles recopiés d'un journal à l'autre |
 | [Comparer les dispenses de parenté à l'arbre](methode.md#les-dispenses-de-parenté) | Une dizaine | Montre où il manque un lien, mais aucun ancêtre commun trouvé pour l'instant |
+| [Chercher le mariage précédent d'un veuf ou d'une veuve](methode.md#si-lépoux-était-veuf-ou-lépouse-veuve), par un autre projet | Quatre, autour d'une même ville | Trois réussites, un mariage resté introuvable |
 | [Noter le doute : lecture ou identité](methode.md#lecture-ou-identité) | Quelques-uns | Trop tôt pour dire si cela aide à trancher |
 
 ## Essayé une seule fois
@@ -27,6 +28,7 @@ Ce tableau dit ce qui a vraiment servi. Il vient d'**un seul projet, sur quelque
 | Agent `auto-amelioration`, mode « après » | A retrouvé une dérive et un travail oublié |
 | Agent `auto-amelioration`, mode « avant » | A évité de refaire un script qu'une autre session venait de publier |
 | [Chercher un mariage par les deux noms de famille](sources.md) | A retrouvé un acte noté « absent des tables » |
+| [Passer par le contrôle des actes](notaires.md#le-contrôle-des-actes), par un autre projet | Dans un seul département : un mariage introuvable retrouvé, rien pour une dizaine d'autres couples |
 
 ## Pas encore essayé
 
