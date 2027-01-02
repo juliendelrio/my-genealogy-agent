@@ -72,7 +72,26 @@ Si une collection où vous n'aviez rien trouvé y figure, refaites la recherche.
 - **Penser à la presse locale.** Un journal consulté donnait aussi, commune par commune, les tirages au sort, les conseils de révision, les prix agricoles et les annonces.
 - **Regarder aussi l'après-guerre.** Un titre local de cette période y a été trouvé, avec des photos légendées. Une photo peut aider la famille à écarter un homonyme (piste pas encore éprouvée) ; sa réponse est un témoignage. Attention aux personnes encore vivantes.
 - **Penser aux médailles du Journal officiel.** Au début du XXe siècle, les listes de médailles d'honneur des sapeurs-pompiers nomment de simples villageois, avec prénom, grade et commune, classés par département. Recherche qui a marché : « sapeur », la commune et « subdivision ». La raison de la médaille est dans l'arrêté en tête de liste, parfois des dizaines de pages avant. Sans âge ni métier, l'identité reste une hypothèse à confirmer par un acte ou un recensement.
+- **Chercher les listes de noms.** État civil hebdomadaire des bourgs, comptes d'épargne oubliés, civils rapatriés pendant la Première Guerre mondiale, médailles du travail, élections contestées : de simples habitants y sont nommés. Comme pour les médailles, un nom seul reste une hypothèse.
+- **Chercher le patron.** Quand un recensement donne l'employeur, chercher son nom avec la commune, décennie par décennie, puis avec « grève » ou « incendie ».
 - **Un résultat vide ne prouve rien.** La couverture est inégale selon les départements, et plusieurs recherches avec une petite commune n'ont rien donné.
+
+## Éclairer la vie d'un ancêtre
+
+Ces pistes ont servi dans le projet d'origine, certaines une seule fois. Elles éclairent surtout un lieu et une époque : **ce qui est vrai du village ne l'est pas forcément de l'ancêtre.**
+
+- **Le village dans la littérature.** Chercher son nom entre guillemets dans [Wikisource](https://fr.wikisource.org/), aussi en ancienne orthographe. Lire ensuite l'image de la page, et vérifier qu'il ne s'agit pas d'un autre lieu du même nom.
+- **Le cahier de doléances**, pour un ancêtre vivant en 1789 (essayé une fois). Il dit de quoi le village se plaignait. Chercher l'ancêtre parmi les signataires, et écrire quand il n'y est pas.
+- **Une description ancienne du canton.** Elle peut signaler un incendie ou une épidémie, avec une date parfois fausse. La presse des jours suivants donne le récit et permet de corriger la date.
+- **L'usine ou l'atelier.** Quand l'employeur est connu, chercher l'établissement dans l'inventaire du patrimoine, puis [dans la presse](#chercher-dans-retronews).
+
+## Tombes et monuments
+
+- **Décès introuvable après 1880 environ.** Commencer par les bases de photos de cimetières, avec le nom et la commune. Lire **la photo**, pas le relevé : des relevés faux ont été rencontrés. La tombe donne une piste de date ; chercher ensuite l'acte.
+- **Recherche vide.** Noter « pas relevé », pas « pas enterré ici » : tous les cimetières ne sont pas photographiés, et des tombes disparaissent.
+- **Soldat tué à la guerre** (essayé une fois). Après Mémoire des hommes, chercher les pages consacrées aux nécropoles et aux monuments aux morts, puis une photo de la croix.
+
+Lire les conditions de chaque base avant d'y faire travailler l'agent : ces photos appartiennent souvent à des bénévoles. Une tombe peut aussi nommer des personnes encore vivantes : voir [Vie privée](vie-privee.md).
 
 ## Bases nominatives par commune
 
