@@ -18,6 +18,18 @@ Un agent lit vite, cherche longtemps et tient bien ses notes. Il produit aussi, 
 3. **Les recherches vides sont notées**, pour ne pas les refaire.
 4. **L'humain garde la main** sur les connexions, les conditions d'utilisation, les courriers, les sujets délicats et toute publication.
 
+## Un exemple
+
+Famille fictive. La question : **qui sont les parents de Jean MODÈLE ?**
+
+| Ce que l'agent trouve | Ce qu'il note |
+|---|---|
+| Son acte de décès, à Villefictive : « fils de Paul MODÈLE et d'Anne EXEMPLE » | Parents **prouvés**, avec la cote, la vue et la transcription |
+| La naissance d'un Jean MODÈLE au même endroit, sans rien qui la relie à cet acte | **Hypothèse** : un cousin du même nom est né deux ans plus tard |
+| Le souvenir de sa petite-fille : « il était horloger » | **Témoignage**, avec son nom et la date |
+
+L'agent ne choisit pas entre les deux naissances. Il écrit ce qui ne colle pas et l'acte à chercher pour trancher, par exemple le mariage de Jean, qui peut donner sa date de naissance.
+
 ## En bref
 
 1. Créez un dépôt **privé** et copiez-y le contenu de [`template/`](template/).
