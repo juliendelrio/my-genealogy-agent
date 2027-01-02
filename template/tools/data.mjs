@@ -128,7 +128,7 @@ function check(data) {
 }
 
 // Turns a date into the span of years it may cover: "~" allows 3 years either way, "<" and ">" are open-ended.
-function span(date) {
+export function span(date) {
   const [, sign, y, m, d] = date.match(/^([~<>]?)(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?$/);
   const start = +y + (m ? (m - 1) / 12 : 0) + (d ? (d - 1) / 365 : 0);
   const end = start + (d ? 1 / 365 : m ? 1 / 12 : 1);
