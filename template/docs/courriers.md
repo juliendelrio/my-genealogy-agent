@@ -1,6 +1,6 @@
 # Courriers
 
-L'agent prépare, l'humain relit et envoie.
+L'agent prépare, l'humain relit et envoie. Un titre numéroté par courrier (`## 1. Acte de naissance de…`) : `Arbre.html` l'ouvre depuis l'action qui cite « courrier 1 ».
 
 ## Modèle
 

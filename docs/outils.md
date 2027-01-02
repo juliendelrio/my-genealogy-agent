@@ -5,7 +5,8 @@ Les scripts sont dans `template/tools/`. Ils n'ont besoin que de Node.js et ont 
 | Commande | Rôle |
 |---|---|
 | `node tools/data.mjs check` | Refuse les données incohérentes et signale les invraisemblances |
-| `node tools/data.mjs docs` | Génère `docs/ancetres.md` et `docs/sources.md` |
+| `node tools/data.mjs docs` | Génère `docs/ancetres.md` et `docs/sources.md`, et lance `actions.mjs` |
+| `node tools/actions.mjs` | Rassemble les actions ouvertes pour la partie « Construction » de `Arbre.html` |
 | `node tools/data.mjs registers <texte>` | Liste les registres déjà utilisés |
 | `node tools/data.mjs impact <I… ou S…>` | Liste ce qui est à revoir si une personne ou une source est fausse |
 | `node tools/proof.mjs [nombre]` | Classe les actes à chercher d'abord pour prouver le plus d'ancêtres |
@@ -16,6 +17,30 @@ Les scripts sont dans `template/tools/`. Ils n'ont besoin que de Node.js et ont 
 | `node tools/apply.mjs <modification.mjs>` | Sauvegarde, modifie, contrôle, et restaure si le contrôle échoue |
 | `node tools/blind.mjs S1 S2` ou `<nombre>` | Prépare une relecture à l'aveugle |
 | `node tools/booklet.mjs <livret.html>` | Contrôle un livret, puis produit son PDF ; avec `--check`, le contrôle seul |
+
+## Voir l'arbre
+
+Ouvrez `template/Arbre.html` d'un double-clic. Il n'y a rien à installer, et la page fonctionne hors ligne. Elle lit `donnees.js`, le même fichier que les outils, et ne le modifie jamais.
+
+| Partie | Vues |
+|---|---|
+| Visualisation | Arbre en éventail, personnes et recherche, chiffres, chronologie, éphéméride, carte |
+| Récits | Récit (`story`), destins (`highlights`) |
+| Données brutes | Documents, avec image et transcription |
+| Construction | Actions, questions à la famille, demandes d'actes, recherches, notes |
+
+- **Sans `donnees.js`**, la page montre une famille fictive (`app/demo/`) et le signale en haut. Si `donnees.js` existe mais contient une erreur, elle affiche l'erreur.
+- **La partie « Construction »** apparaît après `node tools/actions.mjs`, lancé aussi par `node tools/data.mjs docs`. Il rassemble les lignes ouvertes de `A-FAIRE.md` et de `docs/pistes.md` dans `app/actions.js`. Une ligne dont « Fait le » ou « Réponse de l'humain » est rempli n'y figure plus. Ce fichier contient de vrais noms : Git l'ignore.
+- **Personnes vivantes** : la page les affiche, avec leurs dates. Ne la partagez pas telle quelle. L'export JPG « Sans les personnes vivantes » retire leurs prénoms, leurs dates et les couleurs qui diraient où et quand elles sont nées ; leur nom de famille peut rester dans la légende.
+
+### Fonds de carte
+
+`app/fond-de-carte.js` contient des contours simplifiés :
+
+- pays : [Natural Earth](https://www.naturalearthdata.com/), 1:50m, domaine public ;
+- départements : [france-geojson](https://github.com/gregoiredavid/france-geojson) de Grégoire David, d'après IGN Admin Express COG (édition 2018) et les noms de l'INSEE (2018), sous [Licence Ouverte](https://www.etalab.gouv.fr/licence-ouverte-open-licence/).
+
+Ce sont les limites actuelles, pas celles de l'époque des actes.
 
 ## Ce que `check` refuse
 
@@ -162,7 +187,26 @@ Des commentaires sont possibles avant `window.FAMILY = `. Après, c'est du JSON 
 | `type` (événement) | `birth`, `baptism`, `marriage`, `death`, `burial`, `occupation`, `residence`, `military`, `other` |
 | `date` | `1890-03-12`, `1890-03`, `1890`, `~1890`, `<1890`, `>1890` |
 
-Identifiants : `I12` pour une personne, `S34` pour une source, `P5` pour un lieu. `story` (récit) et `highlights` (faits marquants) sont facultatifs et peuvent rester vides : ils alimentent une application de visualisation qui n'est pas dans ce dépôt.
+Identifiants : `I12` pour une personne, `S34` pour une source, `P5` pour un lieu.
+
+| Objet | Champs |
+|---|---|
+| Racine | `format` (numéro du format, voir plus bas), `updated` (date des données), `persons`, `places`, `sources`, `story`, `highlights` |
+| Personne | `id`, `sosa` (liste de numéros), `surname`, `given`, `sex` (`M` ou `F`), `living`, `variants` (autres orthographes), `nameLevel`, `nameSources`, `father`, `mother`, `events`, `notes` |
+| `father`, `mother` | `id`, `level`, `sources` |
+| Événement | `type`, `date`, `place`, `level`, `sources`, `text`, `people` (`role`, `name`, `note`, et `id` si la personne est dans l'arbre) ; pour un mariage, `spouse`, à noter chez les deux époux |
+| Lieu | `id`, `name`, `area` (département, ou « Province, Pays »), `lat`, `lon` |
+| Source | `id`, `kind`, `title`, `date`, `who`, `repository`, `callNumber`, `view`, `url`, `file` (chemin depuis `Arbre.html`), `transcription`, `notes` |
+| `story` (récit) | `title`, `paragraphs` : `text` avec ses sources, comme `[S1]`, et `level` |
+| `highlights` (destins) | `title`, `theme` (`war`, `name`, `origin`, `family`, `life`, `press`), `badge`, `date`, `persons`, `level`, `image` (une source dont le fichier est une image), `text` avec ses sources |
+
+- `format` : `1` aujourd'hui. Il change seulement quand d'anciennes données s'afficheraient mal. S'il diffère de celui de la page, elle l'indique en haut, et `check` échoue. Sans numéro, les données sont lues au format 1, et `check` propose de l'ajouter.
+- Deux sources se contredisent : gardez un événement par version.
+- `contradictedBy`, sur un événement, un père ou une mère, et `nameContradictedBy` pour le nom : les sources qui contredisent une affirmation que vous gardez.
+- `branch`, facultatif, pour un parent sans numéro Sosa ni parents connus : `4` à `7`, le grand-parent dont il prend la couleur.
+- `story` et `highlights` peuvent rester vides.
+
+La [famille de démonstration](../template/app/demo/donnees.demo.js) utilise presque tous ces champs.
 
 ## Relecture à l'aveugle
 
@@ -194,4 +238,4 @@ Ses limites :
 
 ## Tests
 
-Depuis la racine de ce dépôt : `node --test tests/tools.test.mjs tests/booklet.test.mjs tests/gedcom.test.mjs tests/namelist.test.mjs tests/proof.test.mjs`. Ils utilisent la famille fictive, dans un dossier temporaire.
+Depuis la racine de ce dépôt : `node --test "tests/*.test.mjs"`. Ils utilisent des familles fictives, dans un dossier temporaire. Les vues de `Arbre.html` s'essaient dans un navigateur.

@@ -1,0 +1,1315 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arbre de la famille</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #eef1f2; --surface: #ffffff; --ink: #16212b; --ink-2: #55636e; --line: #cdd5d9; --empty: #f3f5f6;
+  --accent: #1f4e79; --warn: #8a4b00; --warn-bg: #fff3df; --sea: #e3eaee; --land: #fbfbf9;
+  --b4: #2a6fc0; --b5: #c2571a; --b6: #159068; --b7: #8a4fae; --b0: #6b7780;
+  --c1: #257de0; --c2: #f47230; --c3: #00b894; --c4: #f2a600; --c5: #6a4ce2; --c6: #ee7fac;
+  --display: Constantia, "Iowan Old Style", Palatino, Georgia, serif;
+  --body: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #121619; --surface: #1b1d1f; --ink: #e8ecee; --ink-2: #a3afb7; --line: #3a4349; --empty: #202427;
+    --accent: #8fbfeb; --warn: #f0b765; --warn-bg: #33280f; --sea: #171c20; --land: #262b2f;
+    --b4: #3987e5; --b5: #d95926; --b6: #199e70; --b7: #9d6bc0; --b0: #84919a;
+    --c1: #338ced; --c2: #e76624; --c3: #00a888; --c4: #d28e05; --c5: #9887ef; --c6: #e24d8b;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--page); color: var(--ink); font: 16px/1.5 var(--body); }
+header { background: var(--surface); }
+h1 { margin: 0; font: 600 21px/1.25 var(--display); }
+h2 { margin: 0 0 8px; font: 600 23px/1.25 var(--display); }
+h3 { margin: 24px 0 6px; font: 600 16px/1.3 var(--body); }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+/* Side menu: the four parts and all their views. */
+header nav h2 { margin: 18px 0 4px; padding: 0 12px; font: 600 13px/1.4 var(--body); color: var(--ink-2); }
+header nav button { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; width: 100%; padding: 6px 12px; border: 0; border-radius: 6px; background: none; text-align: left; }
+header nav button:hover { background: var(--page); }
+header nav button[aria-current] { background: var(--accent); color: var(--surface); font-weight: 600; }
+header nav small { font-weight: 400; font-variant-numeric: tabular-nums; opacity: .8; }
+@media screen and (min-width: 901px) {
+  body { display: grid; grid-template: minmax(0, 1fr) / 232px minmax(0, 1fr); }
+  header { position: sticky; top: 0; height: 100vh; padding: 20px 12px; border-right: 1px solid var(--line); overflow-y: auto; }
+  h1 { padding: 0 12px; }
+  #menu-toggle { display: none; }
+}
+/* Small screens: a bar at the top, whose button opens the same menu. */
+@media screen and (max-width: 900px) {
+  header { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 12px; padding: 8px 14px; border-bottom: 1px solid var(--line); }
+  h1 { flex: 1; min-width: 0; font-size: 18px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  header nav { display: none; position: absolute; top: 100%; left: 0; width: min(300px, 100vw); max-height: calc(100vh - 100%); padding: 0 12px 16px; border: 1px solid var(--line); border-top: 0; background: var(--surface); box-shadow: 0 8px 24px rgb(0 0 0 / .2); overflow-y: auto; }
+  header.open nav { display: block; height: calc(100vh - 56px); }
+  header nav button { padding: 9px 12px; }
+}
+#person-search { width: 100%; }
+@media screen and (min-width: 901px) { #find { margin: 12px 12px 0; } }
+@media screen and (max-width: 900px) { #find { flex: 0 1 15em; min-width: 9em; } }
+@media screen and (max-width: 560px) { h1 { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); } #find { flex: 1; } } /* no room for the title: still read aloud */
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+main { flex: 1; width: 100%; max-width: 1500px; margin: 0 auto; padding: 20px 24px 40px; }
+main > section[hidden] { display: none; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-bottom: 12px; }
+.bar label { display: flex; align-items: center; gap: 8px; color: var(--ink-2); }
+.bar .push { margin-left: auto; display: flex; gap: 4px; }
+.btn, select, input[type=search], input[type=date] { padding: 6px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.btn:hover { border-color: var(--accent); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--ink-2); }
+.legend li { display: flex; align-items: center; gap: 7px; }
+.sw { width: 16px; height: 12px; border-radius: 3px; border: 2px solid var(--c, var(--line)); background: color-mix(in srgb, var(--c, transparent) 30%, transparent); }
+.legend button { display: flex; align-items: center; gap: 7px; padding: 2px 8px; border: 1px solid transparent; border-radius: 6px; background: none; }
+.legend button:hover { border-color: var(--line); }
+.legend button[aria-pressed="true"] { border-color: var(--accent); color: var(--ink); }
+.sw.hatch { background: repeating-linear-gradient(45deg, var(--surface) 0 3px, var(--ink-2) 3px 4px); }
+.sw.dash { border-style: dashed; background: none; --c: var(--ink-2); }
+.canvas { display: block; width: 100%; height: min(76vh, 900px); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; touch-action: none; cursor: grab; }
+.canvas.drag { cursor: grabbing; }
+.seg { cursor: pointer; }
+.seg path.cell { stroke-width: var(--edge, 1.5); }
+.seg:hover path.cell, .seg:focus path.cell { stroke: var(--ink); stroke-width: 3; }
+.seg:focus { outline: none; }
+.seg text { fill: var(--ink); pointer-events: none; text-anchor: middle; }
+.seg.off { opacity: .15; }
+.seg.missing text { fill: var(--ink-2); }
+.note { padding: 12px 16px; border-radius: 8px; background: var(--warn-bg); color: var(--ink); }
+.none { max-width: 62ch; padding: 40px 0; color: var(--ink-2); }
+.none strong { display: block; margin-bottom: 4px; color: var(--ink); font: 600 20px/1.3 var(--display); }
+.level { white-space: nowrap; font-size: 13px; color: var(--ink-2); }
+.level.hypothesis { border-bottom: 1.5px dashed currentColor; }
+.src { padding: 0 5px; border: 1px solid var(--line); border-radius: 4px; background: none; font-size: 13px; line-height: 1.4; color: var(--accent); }
+.src:hover { border-color: var(--accent); }
+.link { padding: 0; border: 0; background: none; color: var(--accent); text-align: left; text-decoration: underline; text-underline-offset: 3px; }
+details { margin-top: 20px; }
+summary { cursor: pointer; color: var(--accent); }
+.scroll { overflow-x: auto; }
+table { width: 100%; margin-top: 8px; border-collapse: collapse; font-size: 15px; }
+th, td { padding: 7px 12px 7px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { color: var(--ink-2); font-weight: 600; }
+#docs .cols { display: grid; grid-template-columns: minmax(240px, 340px) 1fr; gap: 28px; align-items: start; }
+#doc-list { margin: 0; padding: 0; list-style: none; overflow-y: auto; overscroll-behavior: contain; }
+#doc-list button:focus-visible { outline-offset: -3px; }
+/* Wide screens: the list and the document scroll on their own, the page does not. */
+@media screen and (min-width: 761px) {
+  body:has(#docs:not([hidden])) { height: 100vh; overflow: hidden; }
+  body:has(#docs:not([hidden])) main { display: flex; flex-direction: column; min-height: 0; padding-bottom: 20px; }
+  #docs { flex: 1; min-height: 0; }
+  #docs .cols { height: 100%; grid-template-rows: minmax(0, 1fr); align-items: stretch; }
+  #docs .cols > div:first-child { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+  #doc-list { flex: 1; min-height: 0; }
+  #doc-sheet { overflow-y: auto; overscroll-behavior: contain; }
+}
+#doc-list button { display: block; width: 100%; padding: 10px 12px; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; }
+#doc-list button:hover { background: var(--surface); }
+#doc-list button[aria-current="true"] { background: var(--surface); box-shadow: inset 3px 0 var(--accent); }
+#doc-list small, .muted { color: var(--ink-2); }
+.sheet { padding: 24px 28px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); overflow-wrap: anywhere; }
+.sheet img, .sheet iframe { display: block; width: 100%; margin: 16px 0; border: 1px solid var(--line); }
+.sheet iframe { height: 70vh; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 18px; margin: 12px 0; }
+dt { color: var(--ink-2); } dd { margin: 0; }
+.transcript { margin: 8px 0 0; padding-left: 18px; border-left: 2px solid var(--line); white-space: pre-wrap; font: 17px/1.65 var(--display); }
+.dated ol { max-width: 900px; margin: 0; padding: 0; list-style: none; }
+.dated li { display: grid; grid-template-columns: 150px 1fr; gap: 20px; padding: 10px 0; }
+.dated li > div { padding-left: 16px; border-left: 4px solid var(--c); }
+.dated li.hypothesis > div { border-left-style: dashed; }
+.dated h3 { padding-bottom: 4px; border-bottom: 1px solid var(--line); font: 600 20px/1.3 var(--display); }
+.when { text-align: right; font-variant-numeric: tabular-nums; }
+#days h3 { max-width: 900px; }
+#days h3.today { color: var(--accent); border-bottom: 2px solid var(--accent); }
+#days h3 small { font: 14px var(--body); color: var(--ink-2); }
+#map .canvas { background: var(--sea); }
+.country { fill: var(--land); stroke: var(--ink-2); stroke-width: .8; vector-effect: non-scaling-stroke; }
+.dept { fill: none; stroke: var(--line); stroke-width: .7; vector-effect: non-scaling-stroke; }
+.pin { cursor: pointer; }
+.pin circle { fill: var(--accent); fill-opacity: .75; stroke: var(--surface); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.pin.hypothesis circle { fill-opacity: .15; stroke: var(--accent); stroke-dasharray: 4 3; }
+.pin:hover circle, .pin:focus circle { fill-opacity: 1; }
+.pin:focus { outline: none; }
+.pin text { fill: var(--ink); paint-order: stroke; stroke: var(--land); stroke-linejoin: round; pointer-events: none; }
+.story { max-width: 68ch; }
+.story article { margin-bottom: 44px; }
+.story p { font: 18px/1.7 var(--display); }
+.story p.hypothesis { padding-left: 16px; border-left: 2px dashed var(--ink-2); }
+.fates { columns: 420px 2; column-gap: 20px; max-width: 1200px; }
+#fates h2 { margin: 28px 0 12px; }
+.fate { break-inside: avoid; margin: 0 0 20px; padding: 18px 22px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.fate.hypothesis { border-style: dashed; }
+.fate h3 { margin: 2px 0 8px; font: 600 20px/1.3 var(--display); }
+.fate p { margin: 0 0 10px; }
+.fate .text { font: 17px/1.6 var(--display); }
+.fate .badge { display: inline-block; margin-left: 8px; padding: 0 8px; border: 1px solid currentColor; border-radius: 4px; color: var(--accent); font-weight: 600; }
+.fate img { display: block; max-width: 100%; max-height: 300px; margin: 0 0 12px; border: 1px solid var(--line); }
+#people-list { max-width: 900px; }
+#people-list ul { margin: 0; padding: 0; list-style: none; }
+#people-list li { padding: 9px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+#people-list small { font-size: 14px; color: var(--ink-2); }
+#people-list h2 { margin: 28px 0 4px; scroll-margin-top: 72px; }
+#letters { display: flex; flex-wrap: wrap; gap: 4px; }
+#letters[hidden] { display: none; }
+#letters .btn { padding: 4px 10px; }
+#stats .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin: 16px 0 24px; padding: 0; list-style: none; }
+#stats .cards li { padding: 14px 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+#stats .cards li > span, #stats .cards strong { display: block; }
+#stats .cards strong { font: 600 26px/1.35 var(--display); }
+.figs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: 8px 48px; }
+.fig p { margin: 0 0 8px; }
+.fig ul { margin: 0; padding: 0; list-style: none; }
+.fig li { padding: 5px 0; }
+.row { display: grid; grid-template-columns: minmax(0, 11em) 1fr 2em; gap: 10px; align-items: center; width: 100%; padding: 4px 0; border: 0; background: none; text-align: left; font-size: 15px; line-height: 1.3; }
+.row:disabled { cursor: default; }
+.row:not(:disabled):hover span { color: var(--accent); }
+.row b { display: block; height: 14px; border-radius: 0 4px 4px 0; background: var(--accent); }
+.row .num { font-variant-numeric: tabular-nums; }
+#todo-body { max-width: 900px; overflow-wrap: anywhere; }
+.bar label, .bar select { min-width: 0; max-width: 100%; }
+#todo-search { width: 17em; max-width: 100%; }
+#todo .bar label[hidden] { display: none; }
+#todo a, .md a { color: var(--accent); }
+#todo h2 { margin: 32px 0 8px; }
+#todo h3 small { font-weight: 400; color: var(--ink-2); }
+#todo .note p { margin: 0; }
+#todo .badge { margin-right: 4px; padding: 0 8px; border: 1px solid var(--line); border-radius: 4px; font-size: 13px; color: var(--ink-2); white-space: nowrap; }
+#todo dl { grid-template-columns: minmax(0, 11em) minmax(0, 1fr); margin: 6px 0 0; font-size: 15px; }
+#todo .btn { text-align: left; }
+.actions { margin: 0; padding: 0; list-style: none; }
+.actions > li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.actions > li > p { margin: 8px 0 0; }
+.md { overflow-wrap: anywhere; }
+.md table { overflow-wrap: normal; }
+.md ul, dialog .md ul { margin: 6px 0; padding-left: 20px; list-style: disc; }
+.md li, dialog .md li { padding: 3px 0; border: 0; }
+.md li.numbered { list-style: none; }
+.md blockquote { margin: 12px 0; padding-left: 16px; border-left: 2px solid var(--line); }
+dialog { position: fixed; inset: 0 0 0 auto; width: min(460px, 100vw); height: 100vh; max-height: none; margin: 0; padding: 24px; border: 0; border-left: 1px solid var(--line); background: var(--surface); color: var(--ink); overflow-y: auto; }
+dialog::backdrop { background: rgb(0 0 0 / .25); }
+dialog .close { float: right; }
+dialog h4 { margin: 14px 0 0; font: 600 15px/1.4 var(--body); }
+dialog .actions .badge { margin-right: 4px; padding: 0 8px; border: 1px solid var(--line); border-radius: 4px; font-size: 13px; color: var(--ink-2); }
+dialog .actions dl { grid-template-columns: minmax(0, 1fr); gap: 0; font-size: 15px; }
+dialog .actions dd { margin-bottom: 6px; overflow-wrap: anywhere; }
+dialog .actions .btn { text-align: left; }
+dialog ul { margin: 0; padding: 0; list-style: none; }
+dialog li { padding: 9px 0; border-bottom: 1px solid var(--line); }
+.crumbs { display: flex; flex-wrap: wrap; gap: 2px 6px; margin: 0 0 14px; padding: 0; list-style: none; font-size: 14px; }
+.crumbs li { padding: 0; border: 0; }
+.crumbs li + li::before { content: '›'; margin-right: 6px; color: var(--ink-2); }
+.crumbs .unsure { border-bottom: 1.5px dashed currentColor; }
+#tip { position: fixed; z-index: 5; max-width: 280px; padding: 7px 11px; border-radius: 6px; background: var(--ink); color: var(--page); font-size: 14px; pointer-events: none; }
+@media (max-width: 760px) {
+  main { padding-left: 14px; padding-right: 14px; }
+  #docs .cols { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  #doc-list { max-height: 30vh; }
+  .dated li { grid-template-columns: 1fr; gap: 2px; }
+  .when { text-align: left; }
+  #todo dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  #todo dd { margin-bottom: 6px; }
+  .canvas { height: 60vh; }
+}
+@media print { header nav, #menu-toggle, .bar, .canvas { display: none; } }
+</style>
+</head>
+<body>
+<header>
+  <button class="btn" id="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+  <h1 id="title">Arbre de la famille</h1>
+  <form id="find" role="search"><input type="search" id="person-search" placeholder="Chercher un nom" aria-label="Chercher une personne : nom, prénom, lieu, année ou numéro Sosa" autocomplete="off"></form>
+  <nav id="menu" aria-label="Menu"></nav>
+</header>
+<main>
+  <noscript><p class="note">Cette page a besoin de JavaScript pour afficher l'arbre.</p></noscript>
+  <p class="note" id="demo" hidden>Famille fictive, pour essayer l'application. Pour voir la vôtre, créez <code>donnees.js</code> à côté de Arbre.html.</p>
+  <p class="note" id="format" role="alert" hidden></p>
+  <div class="bar" id="scope" hidden></div>
+  <section id="fan" hidden>
+    <div class="bar">
+      <label>Générations <select id="gens"></select></label>
+      <label>Couleurs <select id="colour"></select></label>
+      <span class="muted" id="count"></span>
+      <button class="btn" id="show-all" hidden></button>
+      <button class="btn" id="recenter" data-view="fan/1" hidden></button>
+      <span class="push"><button class="btn" data-zoom="in" aria-label="Agrandir">+</button><button class="btn" data-zoom="out" aria-label="Réduire">−</button><button class="btn" data-zoom="home">Tout voir</button><button class="btn" id="export">Exporter en JPG</button></span>
+    </div>
+    <svg class="canvas" id="fan-svg" role="group" aria-label="Arbre en éventail"></svg>
+    <ul class="legend" id="fan-legend"></ul>
+    <details><summary>Voir les ancêtres en tableau</summary><div class="scroll" id="fan-table"></div></details>
+  </section>
+  <section id="people" hidden>
+    <div class="bar"><span class="muted" id="people-count" role="status"></span><button class="btn" id="people-all" hidden>Voir toute la liste</button></div>
+    <div id="letters" role="group" aria-label="Aller à une lettre"></div>
+    <div id="people-list"></div>
+  </section>
+  <section id="docs" hidden>
+    <div class="cols">
+      <div><input type="search" id="doc-search" placeholder="Chercher dans les documents" aria-label="Chercher dans les documents" style="width:100%"><ul id="doc-list"></ul></div>
+      <div class="sheet" id="doc-sheet"></div>
+    </div>
+  </section>
+  <section id="time" class="dated" hidden>
+    <div class="bar"><label>Branche <select id="time-branch"></select></label><label>Fiabilité <select id="time-level"></select></label>
+      <label>Ordre <select id="time-order"><option value="1">Du plus ancien au plus récent</option><option value="-1">Du plus récent au plus ancien</option></select></label></div>
+    <div class="bar" id="time-types" role="group" aria-label="Types d'événements à afficher"></div>
+    <div id="time-list"></div>
+  </section>
+  <section id="days" class="dated" hidden>
+    <p class="muted">Naissances, mariages et décès dont on connaît le jour exact : les trois derniers jours, aujourd'hui et les jours à venir.</p>
+    <div class="bar"><label>Aller au <input type="date" id="days-date" min="1600-01-01" max="2199-12-31"></label>
+      <button class="btn" id="days-today" hidden>Revenir à aujourd'hui</button></div>
+    <div id="days-list"></div>
+    <p><button class="btn" id="days-more"></button></p>
+  </section>
+  <section id="map" hidden>
+    <div class="bar"><span class="muted" id="map-count"></span>
+      <span class="push"><button class="btn" data-zoom="in" aria-label="Agrandir">+</button><button class="btn" data-zoom="out" aria-label="Réduire">−</button><button class="btn" data-zoom="home">Tous les lieux</button><button class="btn" id="france">France</button></span></div>
+    <svg class="canvas" id="map-svg" role="group" aria-label="Carte des lieux de la famille"></svg>
+    <p class="muted">Contours actuels des pays et des départements. Un cercle en pointillés ne repose que sur des hypothèses.</p>
+  </section>
+  <section id="story" hidden><div class="story" id="story-body"></div></section>
+  <section id="fates" hidden>
+    <div class="bar"><label>Thème <select id="fates-theme"></select></label><span class="muted" id="fates-count"></span></div>
+    <div id="fates-body"></div>
+  </section>
+  <section id="stats" hidden>
+    <div class="bar"><label>Branche <select id="stats-branch"></select></label></div>
+    <div id="stats-body"></div>
+  </section>
+  <section id="todo" hidden>
+    <div class="bar"><label id="todo-who">Personne <select id="todo-person"></select></label>
+      <input type="search" id="todo-search" placeholder="Chercher dans les actions" aria-label="Chercher dans les actions"><span class="muted" id="todo-count" role="status"></span></div>
+    <p class="muted">Liste tirée de A-FAIRE.md et docs/pistes.md. Pour cocher ou changer une action, modifier ces fichiers, puis lancer <code>node tools/actions.mjs</code>.</p>
+    <div id="todo-body"></div>
+  </section>
+</main>
+<dialog id="panel" aria-label="Détail"></dialog>
+<div id="tip" hidden></div>
+
+<!-- Without donnees.js, the fictional family is shown. A donnees.js that exists but is broken must give an error, never the fictional family. -->
+<script src="donnees.js" onerror="window.DEMO = true"></script>
+<script>
+for (const file of window.DEMO ? ['app/demo/donnees.demo.js', 'app/demo/actions.demo.js'] : ['app/actions.js']) document.write(`<script src="${file}"><\/script>`);
+</script>
+<script src="app/fond-de-carte.js"></script>
+<script>
+'use strict';
+const $ = (s, el = document) => el.querySelector(s);
+const F = window.FAMILY;
+if (!F) {
+  $('main').innerHTML = '<p class="note">Le fichier donnees.js est introuvable ou contient une erreur. Il doit se trouver à côté de Arbre.html.</p>';
+  throw new Error('donnees.js missing or invalid');
+}
+$('#demo').hidden = !window.DEMO;
+// Version of the data format this page reads. Raise it, here and in tools/data.mjs, when older data would be shown wrongly.
+// Data without a number predates it and is read as format 1.
+const FORMAT = 1, dataFormat = F.format ?? 1;
+if (dataFormat !== FORMAT) {
+  $('#format').textContent = `Attention : donnees.js est au format ${dataFormat}, et cette page lit le format ${FORMAT}. Des informations peuvent manquer ou être fausses. ${dataFormat > FORMAT ? 'Mettez Arbre.html à jour.' : 'Adaptez donnees.js au nouveau format.'}`;
+  $('#format').hidden = false;
+}
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const persons = new Map(F.persons.map((p) => [p.id, p]));
+const sources = new Map(F.sources.map((s) => [s.id, s]));
+const places = new Map(F.places.map((p) => [p.id, p]));
+// Siblings share Sosa 1: the first one listed carries the tree, all of them are shown at its centre.
+const bySosa = new Map([...F.persons].reverse().flatMap((p) => (p.sosa || []).map((n) => [n, p])));
+const roots = F.persons.filter((p) => p.sosa?.includes(1));
+const rootNames = roots.map((p) => p.given.split(/[\s,]+/)[0]).join(' et ');
+const LEVEL = { proven: '● prouvé', testimony: '◐ témoignage', hypothesis: '◌ hypothèse' };
+const TYPE = { birth: 'Naissance', baptism: 'Baptême', marriage: 'Mariage', death: 'Décès', burial: 'Inhumation', occupation: 'Métier', residence: 'Domicile', military: 'Armée', other: 'Autre' };
+const KIND = { record: 'Acte ou document', testimony: 'Témoignage', lead: 'Piste, jamais une preuve' };
+const MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+
+// ---------- helpers ----------
+const generation = (n) => Math.floor(Math.log2(n));
+const nameOf = (p) => `${p.given || '[prénom inconnu]'} ${p.surname || '[nom inconnu]'}`;
+const yearOf = (d) => (d ? +d.replace(/^[~<>]/, '').slice(0, 4) : NaN);
+function dateText(d) {
+  if (!d) return 'date inconnue';
+  const prefix = { '~': 'vers ', '<': 'avant ', '>': 'après ' }[d[0]] || '';
+  const [y, m, day] = d.replace(/^[~<>]/, '').split('-');
+  return prefix + [day && (+day === 1 ? '1er' : +day), m && MONTHS[m - 1], y].filter(Boolean).join(' ');
+}
+const srcTags = (ids = []) => ids.map((id) => `<button class="src" data-source="${esc(id)}">${esc(id)}</button>`).join(' ');
+const levelTag = (l) => `<span class="level ${esc(l)}">${LEVEL[l] || '? non évalué'}</span>`;
+const personLink = (id, label) => (persons.has(id) ? `<button class="link" data-person="${esc(id)}">${esc(label || nameOf(persons.get(id)))}</button>` : esc(label || ''));
+const linkOf = (n) => (n > 1 ? bySosa.get(n >> 1)?.[n % 2 ? 'mother' : 'father'] : null);
+// A line is uncertain as soon as one filiation between this ancestor and the starting point is.
+function uncertainLine(n, from = 1) {
+  for (; n > from; n >>= 1) if (linkOf(n)?.level === 'hypothesis') return true;
+  return false;
+}
+const branchOf = (n) => (n >= 4 ? n >> (generation(n) - 2) : 0);
+function kinship(n) {
+  const g = generation(n), f = n % 2;
+  if (n === 1) return 'Point de départ de l\'arbre';
+  if (g === 1) return f ? 'Mère' : 'Père';
+  return 'Arrière-'.repeat(g - 2).replace(/(?!^)A/g, 'a') + (g === 2 ? (f ? 'Grand-mère' : 'Grand-père') : (f ? 'grand-mère' : 'grand-père'));
+}
+function lifespan(p) {
+  const find = (...t) => t.map((x) => p.events?.find((e) => e.type === x && e.date)).find(Boolean);
+  const b = find('birth', 'baptism'), d = find('death', 'burial');
+  const y = (e) => ({ '~': 'v. ', '<': 'av. ', '>': 'ap. ' }[e.date[0]] || '') + yearOf(e.date);
+  return b || d ? `${b ? y(b) : '?'} – ${d ? y(d) : p.living ? '' : '?'}` : '';
+}
+function conflicts(p) {
+  return ['birth', 'baptism', 'death', 'burial'].filter((t) => {
+    const list = (p.events || []).filter((e) => e.type === t);
+    return new Set(list.map((e) => e.date).filter(Boolean)).size > 1 || new Set(list.map((e) => e.place).filter(Boolean)).size > 1;
+  });
+}
+const empty = (title, text) => `<div class="none"><strong>${title}</strong>${text}</div>`;
+const svgKey = (el, fn) => { el.onclick = fn; el.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } }; };
+
+// ---------- pan and zoom, shared by the fan and the map ----------
+function zoomable(svg, onChange = () => {}) {
+  let box = [0, 0, 1, 1], home = box, start = null;
+  const apply = () => { svg.setAttribute('viewBox', box.join(' ')); onChange(box); };
+  const at = (e) => new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+  const zoom = (k, x = box[0] + box[2] / 2, y = box[1] + box[3] / 2) => {
+    const w = Math.min(home[2] * 40, Math.max(home[2] / 80, box[2] * k)); k = w / box[2];
+    box = [x - (x - box[0]) * k, y - (y - box[1]) * k, w, box[3] * k]; apply();
+  };
+  svg.addEventListener('wheel', (e) => { e.preventDefault(); const p = at(e); zoom(e.deltaY > 0 ? 1.18 : 1 / 1.18, p.x, p.y); }, { passive: false });
+  svg.addEventListener('pointerdown', (e) => { svg.dataset.moved = ''; start = { x: e.clientX, y: e.clientY, box, scale: svg.getScreenCTM().a }; });
+  svg.addEventListener('pointermove', (e) => {
+    if (!start || !e.buttons) return;
+    const dx = e.clientX - start.x, dy = e.clientY - start.y;
+    if (!svg.dataset.moved && Math.hypot(dx, dy) < 5) return;
+    if (!svg.dataset.moved) { svg.dataset.moved = '1'; svg.setPointerCapture(e.pointerId); svg.classList.add('drag'); }
+    box = [start.box[0] - dx / start.scale, start.box[1] - dy / start.scale, start.box[2], start.box[3]]; apply();
+  });
+  const stop = () => { start = null; svg.classList.remove('drag'); };
+  svg.addEventListener('pointerup', stop); svg.addEventListener('pointercancel', stop);
+  svg.addEventListener('click', (e) => { if (svg.dataset.moved) { e.stopPropagation(); svg.dataset.moved = ''; } }, true);
+  svg.closest('section').querySelectorAll('[data-zoom]').forEach((b) => {
+    b.onclick = () => (b.dataset.zoom === 'home' ? (box = home, apply()) : zoom(b.dataset.zoom === 'in' ? 1 / 1.4 : 1.4));
+  });
+  return { setHome(b) { home = box = b; apply(); }, show(b) { box = b; apply(); }, refresh: apply };
+}
+
+// ---------- fan ----------
+const fanSvg = $('#fan-svg'), fanZoom = zoomable(fanSvg);
+const SPAN = 220, CENTER = 74;
+// The fan can start from any ancestor. "Place" is the number inside the current view, "Sosa" the number in the whole tree.
+let center = 1, fanBox;
+const sosaAt = (place) => { const g = generation(place); return center * 2 ** g + place - 2 ** g; };
+const placeOf = (n) => { const d = generation(n) - generation(center); return d >= 0 && n >> d === center ? n - (center - 1) * 2 ** d : 0; };
+// Everyone shown when the tree starts from the current centre, with their branch: 0, or 4 to 7 for its four grandparents.
+let scope = new Map();
+const sosaHere = (p) => (p.sosa || []).filter(placeOf).sort((x, y) => placeOf(x) - placeOf(y))[0];
+const inScope = (e) => scope.has(e.person.id) || scope.has(e.spouse);
+const branchOfEvent = (e) => scope.get(e.person.id) ?? scope.get(e.spouse) ?? 0;
+const branchName = (b) => (!b ? 'Départ et parents' : bySosa.has(sosaAt(b)) ? nameOf(bySosa.get(sosaAt(b))) : ['Père du père', 'Mère du père', 'Père de la mère', 'Mère de la mère'][b - 4]);
+function findScope() {
+  const found = new Map(), others = F.persons.filter((p) => !p.sosa?.length);
+  for (const p of F.persons) { const n = sosaHere(p); if (n) found.set(p.id, branchOf(placeOf(n))); }
+  if (center === 1) { for (const p of others) found.set(p.id, p.branch || 0); return found; }
+  // Relatives outside the direct line: brothers and sisters of an ancestor or of the centre, their spouses, then those only known by their branch.
+  for (const p of others) {
+    const parent = [p.father?.id, p.mother?.id].find((id) => found.has(id) && sosaHere(persons.get(id)) !== center);
+    if (parent) found.set(p.id, found.get(parent));
+  }
+  for (const p of others) {
+    const spouse = p.events?.find((e) => e.spouse && e.spouse !== bySosa.get(center).id && found.has(e.spouse))?.spouse;
+    if (!found.has(p.id) && spouse) found.set(p.id, found.get(spouse));
+    else if (!found.has(p.id) && !p.father && !p.mother && placeOf(p.branch || 0)) found.set(p.id, branchOf(placeOf(p.branch)));
+  }
+  return found;
+}
+const firstName = (n) => (n === 1 ? rootNames : bySosa.get(n).given.split(/[\s,]+/)[0]);
+const ofName = (n) => (/^[aeiouyhàâéèêëîïôûœ]/i.test(firstName(n)) ? `d'${firstName(n)}` : `de ${firstName(n)}`);
+const kinshipHere = (place) => (center === 1 ? kinship(place) : place === 1 ? 'Centre de cette vue' : `${kinship(place)} ${ofName(center)}`);
+const ringWidth = (g) => (g <= 4 ? 82 : 118);
+const radius = (g) => { let r = CENTER; for (let i = 1; i <= g; i++) r += ringWidth(i); return r; };
+const polar = (r, deg) => { const a = (deg - 90) * Math.PI / 180; return `${(r * Math.cos(a)).toFixed(2)} ${(r * Math.sin(a)).toFixed(2)}`; };
+const clip = (s, max) => (s.length <= max ? s : max < 3 ? '' : s.slice(0, max - 1) + '…');
+function sector(r0, r1, a0, a1) {
+  const large = a1 - a0 > 180 ? 1 : 0;
+  return `M${polar(r0, a0)}L${polar(r1, a0)}A${r1} ${r1} 0 ${large} 1 ${polar(r1, a1)}L${polar(r0, a1)}A${r0} ${r0} 0 ${large} 0 ${polar(r0, a0)}Z`;
+}
+// What the colours of the fan show. "of" gives the category of an ancestor, and the detail read out in its label.
+// "cats" lists [category, label, colour, strength] in the order of the legend. Without a category, the cell is hatched.
+// Only the first three colours can be told apart by everyone: each cell also gives its value in its label, and a click in the legend singles a category out.
+const RANK = ['proven', 'testimony', 'hypothesis'];
+const weakest = (levels) => (levels.every((l) => RANK.includes(l)) ? RANK[Math.max(...levels.map((l) => RANK.indexOf(l)))] : undefined);
+const birthOf = (p, field) => ['birth', 'baptism'].flatMap((t) => (p.events || []).filter((e) => e.type === t && e[field])).sort((a, b) => RANK.indexOf(a.level) - RANK.indexOf(b.level))[0];
+// A department in France, a country elsewhere: "Province, Pays" counts as Pays.
+const regionOf = (pl) => (pl?.area || pl?.name || '').replace(/\s*\(.*\)/, '').split(', ').pop();
+const proofsOf = (p) => new Set([p.nameSources, p.father?.sources, p.mother?.sources, ...(p.events || []).map((e) => e.sources)].flat().filter((id) => sources.has(id) && sources.get(id).kind !== 'lead')).size;
+const roman = (c) => ['', 'X', 'XX'][Math.floor(c / 10)] + ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'][c % 10];
+const regions = new Map(); // the most frequent birthplaces of the whole tree, so that a place keeps its colour when the centre changes
+for (const p of new Set(bySosa.values())) { const r = regionOf(places.get(birthOf(p, 'place')?.place)); if (r) regions.set(r, (regions.get(r) || 0) + 1); }
+const topRegions = [...regions].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([r]) => r);
+const levelCats = [['proven', 'Prouvée', 'c1', 55], ['testimony', 'Témoignage', 'c3', 55], ['hypothesis', 'Hypothèse', 'c2', 55], ['start', 'Départ', 'b0', 30]];
+const STEPS = [6, 19, 32, 45, 58, 72]; // one colour, from light to strong, for what can be counted
+const COLOURS = {
+  branch: { name: 'Branche', of: (p, n, place) => ({ key: branchOf(place) }) },
+  link: { name: 'Fiabilité de la filiation', cats: levelCats, unknown: 'Filiation non évaluée',
+    of: (p, n) => (n === center ? { key: 'start' } : { key: weakest([linkOf(n)?.level]) }) },
+  line: { name: 'Fiabilité de toute la lignée', cats: levelCats, unknown: 'Lignée non évaluée',
+    of: (p, n) => { const levels = []; for (let m = n; m > center; m >>= 1) levels.push(linkOf(m)?.level); return { key: levels.length ? weakest(levels) : 'start' }; } },
+  proofs: { name: 'Nombre de sources', cats: [0, 1, 2, 3, 4, 5].map((k) => [k, ['Aucune source', '1 source', '2 sources', '3 sources', '4 sources', '5 sources ou plus'][k], 'c1', STEPS[k]]),
+    of: (p) => { const k = proofsOf(p); return { key: Math.min(5, k), detail: k > 5 ? `${k} sources` : '' }; } },
+  place: { name: 'Lieu de naissance', cats: [...topRegions.map((r, i) => [r, r, `c${i + 1}`, 55]), ['other', 'Autre lieu', 'b0', 45]], unknown: 'Lieu de naissance inconnu',
+    of: (p) => { const pl = places.get(birthOf(p, 'place')?.place), r = regionOf(pl); return r ? { key: topRegions.includes(r) ? r : 'other', detail: `né${{ M: '', F: 'e' }[p.sex] ?? '(e)'} à ${pl.name} (${pl.area || r})` } : {}; } },
+  // "Before 1712" does not say which century: only dates that are known, or about known, count.
+  century: { name: 'Siècle de naissance', cats: [16, 17, 18, 19, 20, 21].map((c, i) => [c, `${roman(c)}e siècle${i ? '' : ' ou avant'}`, 'c1', STEPS[i]]), unknown: 'Siècle de naissance inconnu',
+    of: (p) => { const e = (p.events || []).some((x) => (x.type === 'birth' || x.type === 'baptism') && /^[~\d]/.test(x.date || '')) && birthOf({ events: p.events.filter((x) => /^[~\d]/.test(x.date || '')) }, 'date'); return e ? { key: Math.min(21, Math.max(16, Math.ceil(yearOf(e.date) / 100))), detail: `${roman(Math.ceil(yearOf(e.date) / 100))}e (${TYPE[e.type].toLowerCase()} : ${dateText(e.date)})` } : {}; } },
+};
+let colour = 'branch', onlyKey = null; // onlyKey: the category singled out from the legend
+const mix = (c, strength) => `color-mix(in srgb, var(--${c}) ${strength}%, var(--surface))`;
+const HATCH = '<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" style="fill:var(--surface)"/><path d="M0 0V7" style="stroke:var(--line);stroke-width:3"/></pattern></defs>';
+// The legend, for the page and for the picture: [category, label, style of the swatch in SVG, classes and style in HTML].
+function legendOf(shown, label = branchName) {
+  const entry = (key, text, c, strength) => [key, text, `fill:${mix(c, strength)};stroke:var(--${c})`, `class="sw" style="--c:var(--${c});background:${mix(c, strength)}"`];
+  const keys = new Set(shown), { cats, unknown } = COLOURS[colour];
+  const list = cats ? cats.filter((c) => keys.has(c[0])).map((c) => entry(...c)) : [...[4, 5, 6, 7].map((b) => entry(b, label(b), `b${b}`, 30)), entry(0, 'Départ et parents', 'b0', 30)];
+  if (cats && keys.has(undefined)) list.push(['unknown', unknown, 'fill:url(#hatch);stroke:var(--line)', 'class="sw hatch"']);
+  return [...list, [null, cats ? 'Lignée ou nom en hypothèse' : 'Hypothèse', 'fill:none;stroke:var(--ink-2);stroke-dasharray:4 3', 'class="sw dash"'], [null, 'À trouver', 'fill:var(--empty);stroke:var(--line)', 'class="sw"']];
+}
+function single(key) {
+  onlyKey = key;
+  fanSvg.querySelectorAll('.seg').forEach((el) => el.classList.toggle('off', key !== null && el.dataset.key !== key));
+  $('#fan-legend').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.key === key));
+}
+function segment(place) {
+  const g = generation(place), i = place - 2 ** g, n = sosaAt(place), p = bySosa.get(n);
+  const { key, detail } = p ? COLOURS[colour].of(p, n, place) : {}, cats = COLOURS[colour].cats, cat = cats?.find((c) => c[0] === key);
+  const color = `var(--b${branchOf(place)})`, dashed = p && (uncertainLine(n, center) || p.nameLevel === 'hypothesis');
+  const style = p && cats ? `fill:${cat ? mix(cat[2], cat[3]) : 'url(#hatch)'};stroke:${dashed ? 'var(--ink-2);stroke-dasharray:6 4' : 'var(--surface)'}` : p ? `fill:color-mix(in srgb, ${color} ${dashed ? 7 : 30}%, var(--surface));stroke:${dashed ? color : 'var(--surface)'}${dashed ? ';stroke-dasharray:6 4' : ''}`
+    : 'fill:var(--empty);stroke:var(--surface)';
+  const label = p ? `${n === 1 ? `${rootNames} ${p.surname}` : nameOf(p)}, Sosa ${n}, ${kinshipHere(place)}${dashed ? ', hypothèse' : ''}${cats ? `. ${COLOURS[colour].name} : ${detail || (cat ? cat[1] : 'inconnu').toLowerCase()}` : ''}` : `Sosa ${n}, ${kinshipHere(place)}, à trouver`;
+  let shape, text = '';
+  if (g === 0) {
+    shape = `<circle class="cell" r="${CENTER - 3}" style="${style}"/>`;
+    shape = shape.replace('<circle class="cell"', '<path class="cell"').replace(`r="${CENTER - 3}"`, `d="M0 ${3 - CENTER}A${CENTER - 3} ${CENTER - 3} 0 1 1 -.01 ${3 - CENTER}Z"`);
+    const lines = p ? [clip(firstName(n), 17), clip(p.surname, 14), n === 1 && roots.length > 1 ? '' : lifespan(p)] : ['Sosa 1'];
+    text = lines.map((l, k) => `<text y="${k * 20 - 10}" font-size="16"${k === 1 ? ' font-weight="600"' : ''}>${esc(l)}</text>`).join('');
+  } else {
+    const step = SPAN / 2 ** g, a0 = -SPAN / 2 + i * step, a1 = a0 + step, r0 = radius(g - 1), r1 = radius(g), mid = (a0 + a1) / 2;
+    const gap = Math.min(0.35, step * 0.06), edge = r0 * step * Math.PI / 180 * 0.12; // a full outline would cover the thinnest cells
+    shape = `<path class="cell" d="${sector(r0 + 1.5, r1 - 1.5, a0 + gap, a1 - gap)}" style="${style}${edge < 1.5 ? `;--edge:${edge.toFixed(3)}` : ''}"/>`;
+    const given = p ? p.given.split(/[\s,]+/)[0] : '', arc = (r) => r * step * Math.PI / 180;
+    if (g <= 4) {
+      const size = g < 4 ? 15 : 13;
+      const lines = p ? [given, p.surname, lifespan(p)] : [`${n}`, g < 4 ? 'à trouver' : ''];
+      text = lines.map((l, k) => {
+        const r = (r0 + r1) / 2 + ((lines.length - 1) / 2 - k) * (size + 4) - size * 0.35, id = `arc${n}-${k}`;
+        return l ? `<path id="${id}" d="M${polar(r, a0)}A${r} ${r} 0 0 1 ${polar(r, a1)}" fill="none"/><text font-size="${size}"${k === 1 && p ? ' font-weight="600"' : ''}><textPath href="#${id}" startOffset="50%">${esc(clip(l, Math.floor(arc(r) / (size * 0.62))))}</textPath></text>` : '';
+      }).join('');
+    } else {
+      const width = arc(r0), two = width > 26, size = Math.min(12, width / (two ? 2.5 : 1.35));
+      const max = Math.floor((r1 - r0 - 8) / (size * 0.53)), rot = mid < 0 ? mid + 90 : mid - 90;
+      const lines = !p ? [`${n}`] : two ? [clip(`${given} ${p.surname}`, max), lifespan(p)] : [clip(`${given} ${p.surname}`, max)];
+      text = `<g transform="translate(${polar((r0 + r1) / 2, mid)}) rotate(${rot.toFixed(2)})">${lines.map((l, k) => `<text font-size="${size.toFixed(1)}" y="${((k - (lines.length - 1) / 2) * size * 1.15 + size * 0.35).toFixed(1)}">${esc(l)}</text>`).join('')}</g>`;
+    }
+  }
+  return `<g class="seg${p ? '' : ' missing'}" data-sosa="${n}"${p ? ` data-key="${esc(key ?? 'unknown')}"` : ''} tabindex="${p || g < 3 ? 0 : -1}" role="button" aria-label="${esc(label)}">${shape}${text}</g>`;
+}
+function drawFan() {
+  const gens = +$('#gens').value, R = radius(gens - 1), total = 2 ** gens - 1;
+  let html = HATCH, found = 0;
+  // Past the 8th generation, skip the places whose child is unknown too: there are thousands of them.
+  for (let place = 1; place <= total; place++) {
+    const n = sosaAt(place);
+    if (place < 256 || bySosa.has(n) || bySosa.has(n >> 1)) html += segment(place);
+    if (bySosa.has(n)) found++;
+  }
+  fanSvg.innerHTML = html;
+  const bottom = Math.max(CENTER, -R * Math.cos(SPAN / 2 * Math.PI / 180));
+  fanBox = [-R - 10, -R - 10, 2 * R + 20, R + bottom + 20];
+  fanZoom.setHome(fanBox);
+  const shown = [...bySosa].map(([n, p]) => [n, p, placeOf(n)]).filter((x) => x[2] && x[2] <= total).map(([n, p, place]) => COLOURS[colour].of(p, n, place).key);
+  // A click on an entry of the legend singles it out; a second click shows everything again.
+  $('#fan-legend').innerHTML = legendOf(shown).map(([key, label, , look]) => `<li>${key === null ? `<span ${look}></span>${esc(label)}` : `<button data-key="${esc(key)}" aria-pressed="false" title="Ne montrer que ces cases"><span ${look}></span>${esc(label)}</button>`}</li>`).join('');
+  const entries = [...$('#fan-legend').querySelectorAll('button')];
+  entries.forEach((b) => { b.onclick = () => single(onlyKey === b.dataset.key ? null : b.dataset.key); });
+  single(entries.some((b) => b.dataset.key === onlyKey) ? onlyKey : null);
+  const all = [...bySosa.keys()].filter(placeOf).length, hidden = all - found;
+  $('#count').textContent = `${found} personne${found > 1 ? 's affichées' : ' affichée'} sur ${all}${center === 1 ? '' : ` en partant ${ofName(center)}`}. Données du ${dateText(F.updated)}.`;
+  $('#show-all').hidden = !hidden;
+  $('#show-all').textContent = `Montrer ${hidden > 1 ? `les ${hidden} ancêtres cachés` : 'l\'ancêtre caché'}`;
+  fanSvg.querySelectorAll('.seg').forEach((el) => {
+    svgKey(el, () => showAncestor(+el.dataset.sosa));
+    el.onpointerenter = (e) => tip(e, el.getAttribute('aria-label')); el.onpointerleave = () => tip();
+  });
+}
+function setCenter(n) {
+  center = bySosa.has(n) ? n : 1;
+  onlyKey = null;
+  scope = findScope();
+  const here = [...bySosa].map(([sosa, p]) => ({ sosa, p, place: placeOf(sosa) })).filter((x) => x.place).sort((x, y) => x.sosa - y.sosa);
+  const deepest = Math.max(...here.map((x) => generation(x.place))) + 1;
+  $('#gens').innerHTML = Array.from({ length: Math.max(10, deepest) - 2 }, (_, i) => `<option>${i + 3}</option>`).join('');
+  $('#gens').value = Math.min(8, Math.max(5, deepest)); $('#gens').onchange = drawFan;
+  $('#show-all').onclick = () => { $('#gens').value = deepest; drawFan(); $('#gens').focus(); };
+  $('#recenter').hidden = center === 1;
+  $('#recenter').textContent = `Revenir à l'arbre ${ofName(1)}`;
+  $('#fan-table').innerHTML = `<table><thead><tr><th>Sosa</th><th>Nom</th><th>Lien</th><th>Dates</th><th>Lieu de naissance</th><th>Filiation</th><th>Sources</th></tr></thead><tbody>${here
+    .map(({ sosa, p, place }) => `<tr><td>${sosa}</td><td>${personLink(p.id)}</td><td>${esc(kinshipHere(place))}</td><td>${esc(lifespan(p))}</td><td>${esc(places.get(birthOf(p, 'place')?.place)?.name || '')}</td><td>${place > 1 ? `${levelTag(linkOf(sosa)?.level)} ${srcTags(linkOf(sosa)?.sources)}` : ''}</td><td>${proofsOf(p)}</td></tr>`).join('')}</tbody></table>`;
+  const present = new Set(scope.values());
+  const options = (list) => `<option value="">Toutes</option>${list.filter((b) => present.has(b)).map((b) => `<option value="${b}">${esc(branchName(b))}</option>`).join('')}`;
+  $('#time-branch').innerHTML = options([0, 4, 5, 6, 7]);
+  const group = (label, list) => { const known = list.filter((b) => bySosa.has(sosaAt(b))); return known.length ? `<optgroup label="${label}">${known.map((b) => `<option value="${b}">${esc(branchName(b))}</option>`).join('')}</optgroup>` : ''; };
+  $('#stats-branch').innerHTML = `<option value="">Toutes</option>${group('Parents', [2, 3])}${group('Grands-parents', [4, 5, 6, 7])}`;
+  drawFan(); drawTime(); drawFates(); drawStats();
+}
+
+// ---------- detail panel ----------
+const panel = $('#panel');
+function openPanel(html) {
+  panel.innerHTML = `<button class="btn close" autofocus>Fermer</button>${html}`;
+  $('.close', panel).onclick = () => panel.close();
+  if (!panel.open) panel.showModal();
+  panel.scrollTop = 0;
+}
+panel.onclick = (e) => { if (e.target === panel && e.clientX < panel.getBoundingClientRect().left) panel.close(); };
+function showAncestor(n) {
+  const p = bySosa.get(n);
+  if (n === 1 && roots.length > 1) return openPanel(`<h2>${esc(rootNames)}</h2><p class="muted">Sosa 1, point de départ de l'arbre</p><ul>${roots.map((r) => `<li>${personLink(r.id)}<br>${esc(lifespan(r))}</li>`).join('')}</ul>`);
+  if (p) return showPerson(p.id);
+  const child = bySosa.get(n >> 1);
+  openPanel(`<h2>À trouver</h2><p class="muted">Sosa ${n}, ${kinship(n)}</p><p>${child
+    ? `Cherchez l'acte de mariage, puis l'acte de naissance de ${personLink(child.id)}.` : `Trouvez d'abord le Sosa ${n >> 1}.`}</p>`);
+}
+// Sources that contradict a claim that is kept.
+const againstTags = (ids) => (ids?.length ? ` <span class="muted">contredit par</span> ${srcTags(ids)}` : '');
+function eventHtml(e, own) {
+  const where = places.get(e.place);
+  const bits = [e.date || !e.text ? dateText(e.date) : '', where && `${where.name}${where.area ? ` (${where.area})` : ''}`].filter(Boolean).map(esc).join(', ');
+  return `<strong>${own ? '' : `${personLink(e.person.id)}, `}${TYPE[e.type] || esc(e.type)}</strong> ${levelTag(e.level)} ${srcTags(e.sources)}${againstTags(e.contradictedBy)}<br>${own ? bits : esc(where ? `${where.name}${where.area ? ` (${where.area})` : ''}` : '')}` +
+    `${e.spouse ? `<br>avec ${personLink(e.spouse)}` : ''}${e.text ? `<br>${esc(e.text)}` : ''}` +
+    `${e.people?.length ? `<br><span class="muted">${e.people.map((x) => `${esc(x.role)} : ${personLink(x.id, x.name)}${x.note ? ` (${esc(x.note)})` : ''}`).join(' ; ')}</span>` : ''}`;
+}
+// Shortest way from the centre to a person, through parents first, then children and spouses.
+function pathTo(id) {
+  const starts = center === 1 ? roots.map((p) => p.id) : [bySosa.get(center).id];
+  const from = new Map(starts.map((s) => [s, null])), queue = [...starts];
+  for (let i = 0; i < queue.length && !from.has(id); i++) {
+    const p = persons.get(queue[i]);
+    const reach = (next, relation, level) => { if (persons.has(next) && !from.has(next)) { from.set(next, { prev: p.id, relation, level }); queue.push(next); } };
+    if (p.father) reach(p.father.id, 'père', p.father.level);
+    if (p.mother) reach(p.mother.id, 'mère', p.mother.level);
+    for (const k of F.persons) for (const role of ['father', 'mother']) if (k[role]?.id === p.id) reach(k.id, { M: 'fils', F: 'fille' }[k.sex] || 'enfant', k[role].level);
+    for (const e of allEvents) if (e.type === 'marriage' && e.spouse && (e.person.id === p.id || e.spouse === p.id)) {
+      const other = e.spouse === p.id ? e.person.id : e.spouse;
+      reach(other, { M: 'mari', F: 'femme' }[persons.get(other)?.sex] || 'conjoint', e.level);
+    }
+  }
+  if (!from.has(id)) return null;
+  const path = [];
+  for (let at = id; at; at = from.get(at)?.prev) path.unshift({ id: at, ...from.get(at) });
+  return path;
+}
+function breadcrumb(id) {
+  const path = pathTo(id);
+  if (!path) return `<p class="muted">Lien exact avec ${esc(firstName(center))} non établi.</p>`;
+  if (path.length < 2) return '';
+  const short = (p) => `${(p.given || '[prénom inconnu]').split(/[\s,]+/)[0]} ${p.surname || '[nom inconnu]'}`;
+  return `<nav aria-label="Fil d'Ariane depuis le centre de l'arbre"><ol class="crumbs">${path.map((s, i) => {
+    if (!i) return `<li><button class="link" data-home>${esc(firstName(center))}</button></li>`;
+    const name = short(persons.get(s.id)), unsure = s.level === 'hypothesis';
+    return `<li>${s.id === id ? `<strong aria-current="page">${esc(name)}</strong>` : personLink(s.id, name)} <span class="muted${unsure ? ' unsure' : ''}">(${s.relation}${unsure ? ', hypothèse' : ''})</span></li>`;
+  }).join('')}</ol></nav>`;
+}
+const byBirth = (a, b) => (yearOf(birthOf(a, 'date')?.date) || 9999) - (yearOf(birthOf(b, 'date')?.date) || 9999);
+// Brothers and sisters are deduced from the parents: the link is worth the weakest of the filiations it rests on.
+function siblingsHtml(p) {
+  const list = F.persons.filter((s) => s !== p && ['father', 'mother'].some((r) => p[r] && s[r]?.id === p[r].id)).sort(byBirth);
+  return !list.length ? '' : `<h3>Frères et sœurs</h3><ul>${list.map((s) => {
+    const shared = ['father', 'mother'].filter((r) => p[r] && s[r]?.id === p[r].id), other = shared[0] === 'father' ? 'mother' : 'father';
+    const by = shared[0] === 'father' ? 'père' : 'mère', rest = other === 'father' ? 'père' : 'mère';
+    const note = shared.length === 2 ? '' : p[other] && s[other] ? `${{ M: 'demi-frère', F: 'demi-sœur' }[s.sex] || 'demi-frère ou demi-sœur'} : même ${by}` : `même ${by}, ${rest} non établi${other === 'mother' ? 'e' : ''} pour ${!p[other] && !s[other] ? 'les deux' : 'l\'un des deux'}`;
+    return `<li>${personLink(s.id)} <span class="muted">${esc(lifespan(s))}</span> ${levelTag(weakest(shared.flatMap((r) => [p[r].level, s[r].level])))}${note ? `<br><span class="muted">${note}</span>` : ''}</li>`;
+  }).join('')}</ul>`;
+}
+// Children are listed by couple. A husband or wife without a known child is listed too.
+function couplesHtml(id) {
+  const couples = new Map(), at = (other) => { if (!couples.has(other)) couples.set(other, { children: [], weddings: [] }); return couples.get(other); };
+  for (const e of allEvents) if (e.type === 'marriage' && e.spouse && (e.person.id === id || e.spouse === id)) at(e.spouse === id ? e.person.id : e.spouse).weddings.push(e);
+  for (const c of F.persons) for (const [role, other] of [['father', 'mother'], ['mother', 'father']]) if (c[role]?.id === id) at(c[other]?.id || '').children.push({ c, link: c[role], other: c[other] });
+  if (!couples.size) return '';
+  const first = ({ children, weddings }) => Math.min(9999, ...weddings.map((e) => yearOf(e.date) || 9999), ...children.map(({ c }) => yearOf(birthOf(c, 'date')?.date) || 9999));
+  const known = [...couples.keys()].filter(Boolean).length;
+  return `<h3>${known > 1 ? 'Couples' : known ? 'Couple' : 'Enfants'}${known && [...couples.values()].some((x) => x.children.length) ? ' et enfants' : ''}</h3>${[...couples].sort((a, b) => !a[0] - !b[0] || first(a[1]) - first(b[1])).map(([other, { children, weddings }]) => `
+    <h4>${other ? `Avec ${personLink(other)}` : 'Autre parent inconnu'}</h4>
+    ${weddings.length ? `<p class="muted">Mariage : ${weddings.map((e) => `${esc(dateText(e.date))} ${levelTag(e.level)}`).join(' ou ')}</p>` : ''}
+    ${children.length ? `<ul>${children.sort((a, b) => byBirth(a.c, b.c)).map(({ c, link, other: o }) => `<li>${personLink(c.id)} <span class="muted">${esc(lifespan(c))}</span> ${levelTag(link.level)} ${srcTags(link.sources)}${againstTags(link.contradictedBy)}${o && weakest([link.level, o.level]) !== link.level ? `<br><span class="muted">Filiation avec l'autre parent : ${levelTag(o.level)}</span>` : ''}</li>`).join('')}</ul>` : '<p class="muted">Aucun enfant connu.</p>'}`).join('')}`;
+}
+// The actions that name a person, by "Sosa 12" or by first name and surname. Two persons of the same name cannot be told apart
+// without the Sosa number: the action is then shown for both, and says so.
+let actionsOf;
+function findActions() {
+  const found = new Map(F.persons.map((p) => [p.id, { ask: [], about: [] }])), surnames = new Map();
+  for (const p of F.persons) if (p.surname && p.given) surnames.set(p.surname, [...(surnames.get(p.surname) || []), p]);
+  for (const a of TODO.items) {
+    const text = [a.text, ...a.details.flat()].join('\n').replace(/https?:\/\/\S+/g, ' '), exact = new Set(), sure = new Set();
+    for (const [, list] of text.matchAll(/Sosa (\d+(?:(?:,| et| ou| à) \d+)*)(?![\d/])/g)) {
+      for (const [, from, to] of list.matchAll(/(\d+)(?: à (\d+))?/g)) for (let n = +from; n <= (to && to - from <= 32 ? +to : +from); n++) if (bySosa.has(n)) exact.add(bySosa.get(n).id);
+    }
+    for (const id of exact) sure.add(id);
+    const unsure = new Set();
+    for (const [surname, people] of surnames) {
+      if (!text.includes(surname)) continue;
+      const S = surname.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), cap = "[A-ZÀ-Ý][a-zà-ÿœ'-]+", name = `${cap}(?: ${cap})*`;
+      const said = [...text.matchAll(new RegExp(`(?<![\\p{L}-])(${name}) ${S}(?![\\p{L}-])|(?<![\\p{L}-])${S} (${name})`, 'gu'))].map((m) => (m[1] || m[2]).split(' '));
+      for (const given of said) {
+        // The words before a surname can hold more than the name ("Naissance de Jean"): keep the longest end that fits someone.
+        const fits = (words) => people.filter((p) => { const own = p.given.split(/[\s,]+/); return own[0] === words[0] && words.every((w) => own.includes(w)); });
+        let hits = []; for (let i = 0; i < given.length && !hits.length; i++) hits = fits(given.slice(i));
+        for (let i = given.length - 1; i > 0 && !hits.length; i--) hits = fits(given.slice(0, i));
+        const named = hits.filter((p) => exact.has(p.id));
+        if (named.length || hits.length === 1) (named.length ? named : hits).forEach((p) => sure.add(p.id)); else hits.forEach((p) => unsure.add(p.id));
+      }
+    }
+    for (const id of sure) found.get(id).about.push({ a });
+    for (const id of unsure) if (!sure.has(id)) found.get(id).about.push({ a, unsure: true });
+    for (const who of a.who) { const close = F.persons.filter((p) => p.living && p.given?.split(/[\s,]+/)[0] === who); if (close.length === 1) found.get(close[0].id).ask.push({ a }); }
+  }
+  return found;
+}
+function actionsHtml(id) {
+  if (!TODO) return '';
+  const { ask, about } = (actionsOf ||= findActions()).get(id), rest = about.filter(({ a }) => !ask.some((x) => x.a === a));
+  const list = (items) => `<ul class="actions">${items.map(({ a, unsure }) => actionHtml(a).replace('<li>', `<li>${unsure ? '<span class="badge">Homonyme possible</span> ' : ''}`)).join('')}</ul>`;
+  return (rest.length ? `<h3>Actions à faire qui citent cette personne (${rest.length})</h3>${list(rest)}` : '') +
+    (ask.length ? `<h3>Questions à lui poser (${ask.length})</h3><p class="note">À ne pas lui montrer : certaines lignes disent la réponse attendue.</p>${list(ask)}` : '');
+}
+function showPerson(id) {
+  const p = persons.get(id), clash = conflicts(p);
+  const events = [...(p.events || [])].sort((a, b) => (yearOf(a.date) || 9999) - (yearOf(b.date) || 9999) || String(a.date).localeCompare(String(b.date)));
+  const parent = (role, label) => (p[role] ? `<li>${label} : ${personLink(p[role].id)} ${levelTag(p[role].level)} ${srcTags(p[role].sources)}${againstTags(p[role].contradictedBy)}</li>` : `<li class="muted">${label} : à trouver</li>`);
+  openPanel(`${breadcrumb(id)}<h2>${esc(nameOf(p))}</h2>
+    <p class="muted">${p.sosa?.length ? p.sosa.map((n) => `Sosa ${n}, ${kinship(n)}`).join(' ; ') : 'Parent hors de la lignée directe'}</p>
+    <p>Nom : ${levelTag(p.nameLevel)} ${srcTags(p.nameSources)}${againstTags(p.nameContradictedBy)}</p>
+    ${p.sosa?.length && p.sosa[0] !== center && (p.father || p.mother) ? `<p><button class="btn" data-view="fan/${p.sosa[0]}">Voir l'arbre ${esc(ofName(p.sosa[0]))}</button></p>` : ''}
+    ${p.living ? '<p class="note">Personne vivante : ne rien publier sans son accord.</p>' : ''}
+    ${p.variants?.length ? `<p>Autres orthographes : ${p.variants.map(esc).join(', ')}</p>` : ''}
+    ${clash.length ? `<p class="note">Les sources se contredisent : ${clash.map((t) => TYPE[t].toLowerCase()).join(', ')}. Toutes les versions sont gardées ci-dessous.</p>` : ''}
+    <h3>Vie</h3>${events.length ? `<ul>${events.map((e) => `<li>${eventHtml(e, true)}</li>`).join('')}</ul>` : '<p class="muted">Aucun événement connu.</p>'}
+    <h3>Parents</h3><ul>${parent('father', 'Père')}${parent('mother', 'Mère')}</ul>
+    ${siblingsHtml(p)}${couplesHtml(id)}
+    ${p.notes ? `<h3>Remarques</h3><p>${esc(p.notes)}</p>` : ''}
+    ${actionsHtml(id)}`);
+}
+
+// ---------- picture of the tree ----------
+// Draws the whole fan, with a title and the legend, as a JPG. Always in the light colours, whatever the zoom or the theme.
+// "hideLiving" leaves the cells of living people without any text, and their given names out of the title, legend and file name.
+async function exportFan(hideLiving) {
+  const secret = (n) => hideLiving && (n === 1 ? roots.some((r) => r.living) : bySosa.get(n)?.living);
+  const [x, y, w, h] = fanBox, k = w / 1500, pad = 30 * k, gens = +$('#gens').value;
+  const title = secret(center) ? 'Arbre de la famille' : center === 1 ? $('#title').textContent : `Arbre ${ofName(center)} ${bySosa.get(center).surname || ''}`.trim();
+  const fan = fanSvg.cloneNode(true);
+  fan.querySelectorAll('.seg').forEach((el) => { 
+    el.classList.remove('off');
+    if (!secret(+el.dataset.sosa)) return;
+    el.querySelectorAll('text').forEach((t) => t.remove());
+    if (COLOURS[colour].cats) $('.cell', el).style.cssText = 'fill:var(--surface);stroke:var(--ink-2)'; // the colour would tell where or when they were born
+  });
+
+  const branch = (b) => { const n = sosaAt(b); return secret(n) ? `Branche ${bySosa.get(n).surname}` : branchName(b); };
+  const shown = [...bySosa].map(([n, p]) => [n, p, placeOf(n)]).filter((c) => c[2] && c[2] < 2 ** gens && !secret(c[0])).map(([n, p, place]) => COLOURS[colour].of(p, n, place).key);
+  const legend = [...legendOf(shown, branch).map(([, label, style]) => [label, style]),
+    ...(!hideLiving ? [] : COLOURS[colour].cats ? [['Personne vivante', 'fill:var(--surface);stroke:var(--ink-2)']] : [['Case colorée sans nom : personne vivante', 'fill:none;stroke:none']])];
+  const pen = document.createElement('canvas').getContext('2d');
+  pen.font = `15px ${getComputedStyle(document.body).fontFamily}`;
+  let at = 0, line = 0;
+  const entries = legend.map(([label, style]) => {
+    const width = 26 + pen.measureText(label).width + 24;
+    if (at && at + width > 1500 - 60) { at = 0; line++; }
+    const entry = `<g transform="translate(${at} ${line * 26})"><rect y="-12" width="18" height="14" rx="3" style="${style};stroke-width:2"/><text x="26">${esc(label)}</text></g>`;
+    at += width;
+    return entry;
+  }).join('');
+
+  const top = 100 * k, bottom = (60 + line * 26) * k, H = top + h + bottom;
+  const rules = [...document.styleSheets[0].cssRules];
+  const css = [rules.find((r) => r.selectorText === ':root'), ...rules.filter((r) => /^\.seg\b/.test(r.selectorText) && !/:/.test(r.selectorText))].map((r) => r.cssText).join('\n');
+  // At least 8000 pixels wide, and 12000 for deep trees, whose outer names are tiny. Less if the browser cannot hold such a picture.
+  for (let width = gens > 8 ? 12000 : 8000; width >= 2000; width /= 2) {
+    const height = Math.round(width * H / w);
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="${x} ${y - top} ${w} ${H}"><style>${css}\ntext { font-family: var(--body); }</style>
+      <g transform="translate(${x + pad} ${y - top}) scale(${k})" style="fill:var(--ink)"><text y="50" style="font:600 32px var(--display)">${esc(title)}</text>
+      <text y="78" font-size="15" style="fill:var(--ink-2)">${gens} générations. ${colour === 'branch' ? '' : `Couleurs : ${COLOURS[colour].name.toLowerCase()}. `}Données du ${esc(dateText(F.updated))}.</text></g>
+      ${new XMLSerializer().serializeToString(fan).replace(/^<svg[^>]*>|<\/svg>$/g, '')}
+      <g transform="translate(${x + pad} ${y + h + 30 * k}) scale(${k})" font-size="15" style="fill:var(--ink-2)">${entries}</g></svg>`;
+    const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+    try {
+      const picture = new Image(); picture.src = url; await picture.decode();
+      const canvas = document.createElement('canvas'); canvas.width = width; canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, width, height); ctx.drawImage(picture, 0, 0, width, height);
+      const jpg = await new Promise((done) => canvas.toBlob(done, 'image/jpeg', 0.9));
+      if (!jpg) continue;
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(jpg); link.download = `${title.replace(/[\\/:*?"<>|]/g, '')} - ${gens} générations${hideLiving ? ' - sans les vivants' : ''}.jpg`;
+      link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+      return { width, height, size: jpg.size };
+    } catch (e) { console.warn(`JPG export, ${width} pixels:`, e); } finally { URL.revokeObjectURL(url); }
+  }
+  return null;
+}
+$('#export').onclick = () => {
+  const gens = +$('#gens').value;
+  openPanel(`<h2>Exporter l'arbre en JPG</h2><p>L'image contient les ${gens} générations affichées, en entier, avec le titre et la légende. Pour en changer, fermer et choisir « Générations ».</p>
+    ${gens > 11 ? '<p class="note">Au-delà de 11 générations, les noms du bord sont trop petits pour être lus sur l\'image.</p>' : ''}
+    <p><button class="btn" data-export="all">Arbre complet</button></p><p class="muted">Avec les noms et les dates des personnes vivantes : à garder pour soi, ou à donner avec leur accord.</p>
+    <p><button class="btn" data-export="safe">Sans les personnes vivantes</button></p><p class="muted">Leurs cases restent, sans prénom ni date.</p><p id="export-state" role="status"></p>`);
+  const buttons = panel.querySelectorAll('[data-export]'), state = $('#export-state');
+  buttons.forEach((b) => { b.onclick = async () => {
+    buttons.forEach((o) => { o.disabled = true; });
+    state.textContent = 'Préparation de l\'image…';
+    await new Promise((done) => setTimeout(done, 50)); // lets the message appear first
+    const made = await exportFan(b.dataset.export === 'safe');
+    state.textContent = made ? `Image enregistrée dans les téléchargements : ${made.width} × ${made.height} pixels, ${(made.size / 1e6).toLocaleString('fr', { maximumFractionDigits: 1 })} Mo.` : 'L\'image n\'a pas pu être créée. Essayer avec moins de générations.';
+    buttons.forEach((o) => { o.disabled = false; });
+  }; });
+};
+
+// ---------- people ----------
+const plain = (s) => fold(s).replace(/œ/g, 'oe').replace(/[^a-z0-9]+/g, ' ').trim();
+const surnameOf = (p) => p.surname || '[nom inconnu]';
+const blank = (s) => !s || s.startsWith('['); // "[prénom inconnu]" comes last
+const byName = (a, b) => !a.surname - !b.surname || surnameOf(a).localeCompare(surnameOf(b), 'fr') || blank(a.given) - blank(b.given) || (a.given || '').localeCompare(b.given || '', 'fr') || byBirth(a, b);
+const hasWord = (text, word) => ` ${text}`.includes(` ${word}`); // the beginning of a word is enough
+let index;
+const peopleIndex = () => (index ||= [...F.persons].sort(byName).map((p) => {
+  const years = (p.events || []).filter((e) => ['birth', 'baptism', 'death', 'burial'].includes(e.type) && e.date).map((e) => yearOf(e.date));
+  const spots = (p.events || []).filter((e) => places.has(e.place)).map((e) => ({ e, pl: places.get(e.place) })).map((x) => ({ ...x, text: plain(`${x.pl.name} ${x.pl.area || ''}`) }));
+  return { p, name: plain(`${p.surname} ${p.given}`), variants: (p.variants || []).map((v) => ({ v, text: plain(v) })), years, spots };
+}));
+// Every word must be found: in the name or a variant, as the year of a birth or a death, in a place, or as a Sosa number. Best matches first.
+function findPeople(query) {
+  const words = plain(query).split(' ').filter(Boolean), phrase = words.join(' '), sosaOnly = words.includes('sosa') && words.some((w) => /^\d+$/.test(w));
+  const wanted = sosaOnly ? words.filter((w) => w !== 'sosa') : words, hits = [];
+  if (!words.length) return hits;
+  const placeWhy = ({ e, pl }) => `${TYPE[e.type]}${e.date ? ` ${dateText(e.date)}` : ''}, ${pl.name}${pl.area ? ` (${pl.area})` : ''}`;
+  for (const x of peopleIndex()) {
+    let score = 0; const why = [];
+    // Several words that name a place are first that place, then people who match each word separately.
+    const whole = words.length > 1 && !hasWord(x.name, phrase) && x.spots.find((s) => hasWord(s.text, phrase));
+    if (whole) { hits.push({ p: x.p, score: words.length + 1, why: [placeWhy(whole)] }); continue; }
+    for (const w of wanted) {
+      const variant = x.variants.find((v) => hasWord(v.text, w)), spot = x.spots.find((s) => hasWord(s.text, w));
+      if (/^\d+$/.test(w) && x.p.sosa?.includes(+w)) score += 0;
+      else if (sosaOnly && /^\d+$/.test(w)) { score = -1; break; }
+      else if (` ${x.name} `.includes(` ${w} `)) score += 1;
+      else if (hasWord(x.name, w)) score += 2;
+      else if (variant) { score += 3; why.push(`aussi écrit ${variant.v}`); }
+      else if (x.years.includes(+w)) score += 3;
+      else if (w.length > 2 && x.name.includes(w)) score += 4;
+      else if (w.length > 1 && spot) { score += 5; why.push(placeWhy(spot)); }
+      else { score = -1; break; }
+    }
+    if (score >= 0) hits.push({ p: x.p, score, why: [...new Set(why)] });
+  }
+  return hits.sort((a, b) => a.score - b.score); // stable: the alphabetical order is kept
+}
+// What tells two people of the same name apart.
+function placeInTree(p) {
+  if (p.sosa?.length) return `Sosa ${p.sosa[0]}, ${kinship(p.sosa[0])}${p.sosa.length > 1 ? `, et ${p.sosa.length - 1} autre${p.sosa.length > 2 ? 's' : ''} place${p.sosa.length > 2 ? 's' : ''}` : ''}${p.sosa.every((n) => uncertainLine(n)) ? ', lignée en hypothèse' : ''}`;
+  const parents = [p.father, p.mother].filter((x) => x && persons.has(x.id));
+  if (parents.length) return `Enfant de ${parents.map((x) => nameOf(persons.get(x.id)) + (x.level === 'hypothesis' ? ' (hypothèse)' : '')).join(' et de ')}`;
+  const e = allEvents.find((x) => x.type === 'marriage' && x.spouse && (x.person.id === p.id || x.spouse === p.id)), spouse = e && persons.get(e.spouse === p.id ? e.person.id : e.spouse);
+  return spouse ? `${{ M: 'Mari', F: 'Femme' }[p.sex] || 'Conjoint'} de ${nameOf(spouse)}` : 'Parent hors de la lignée directe';
+}
+function personRow({ p, why = [] }) {
+  const birth = places.get(birthOf(p, 'place')?.place);
+  return `<li>${personLink(p.id, `${surnameOf(p)} ${p.given || '[prénom inconnu]'}`)} ${esc(lifespan(p))}${p.nameLevel === 'hypothesis' ? ` ${levelTag('hypothesis')}` : ''}<br><small>${esc([placeInTree(p), birth && `Naissance à ${birth.name}`].filter(Boolean).join('. '))}${why.length ? `<br>${esc(why.join(' ; '))}` : ''}</small></li>`;
+}
+function drawPeople() {
+  const query = $('#person-search').value.trim(), hits = query ? findPeople(query) : peopleIndex();
+  $('#people-count').textContent = query ? `${hits.length || 'Aucune'} personne${hits.length > 1 ? 's' : ''} pour « ${query} », sur ${F.persons.length}` : `${F.persons.length} personnes, par ordre alphabétique`;
+  $('#people-all').hidden = !query;
+  const groups = new Map();
+  if (!query) for (const x of hits) { const l = (plain(x.p.surname || '')[0] || '?').toUpperCase(); groups.set(l, [...(groups.get(l) || []), x]); }
+  const initials = [...groups].sort(([a], [b]) => (a === '?') - (b === '?') || a.localeCompare(b));
+  $('#letters').hidden = !!query;
+  $('#letters').innerHTML = initials.map(([l]) => `<button class="btn" data-letter-to="${esc(l)}"${l === '?' ? ' aria-label="Nom inconnu"' : ''}>${esc(l)}</button>`).join('');
+  $('#letters').querySelectorAll('button').forEach((b) => { b.onclick = () => { const h = $('#people-list').querySelector(`[data-initial="${b.dataset.letterTo}"]`); h.scrollIntoView(); h.focus({ preventScroll: true }); }; });
+  $('#people-list').innerHTML = query ? (hits.length ? `<ul>${hits.map(personRow).join('')}</ul>` : empty('Aucune personne trouvée', 'Essayez moins de mots, une autre orthographe, un lieu, une année de naissance ou de décès, ou un numéro Sosa.'))
+    : initials.map(([l, list]) => `<h2 tabindex="-1" data-initial="${esc(l)}">${l === '?' ? 'Nom inconnu' : esc(l)}</h2><ul>${list.map(personRow).join('')}</ul>`).join('');
+}
+
+// ---------- documents ----------
+let currentDoc = F.sources[0]?.id, shownDoc;
+function usedBy(id) {
+  return F.persons.filter((p) => [p.nameSources, p.nameContradictedBy, p.father?.sources, p.father?.contradictedBy, p.mother?.sources, p.mother?.contradictedBy, ...(p.events || []).flatMap((e) => [e.sources, e.contradictedBy])].some((s) => s?.includes(id)));
+}
+function drawDocs() {
+  const q = fold($('#doc-search').value.trim());
+  const list = F.sources.filter((s) => fold([s.id, s.title, s.transcription, s.repository, s.callNumber, s.notes, s.who].join(' ')).includes(q));
+  $('#doc-list').innerHTML = list.map((s) => `<li><button data-source="${esc(s.id)}" aria-current="${s.id === currentDoc}">${esc(s.id)}. ${esc(s.title)}<br><small>${KIND[s.kind]}${s.date ? `, ${esc(dateText(s.date))}` : ''}</small></button></li>`).join('') || `<li>${empty('Aucun document', q ? 'Essayez un autre mot.' : 'Déposez vos documents dans Sources/_A-trier.')}</li>`;
+  const s = sources.get(currentDoc);
+  if (!s) { $('#doc-sheet').innerHTML = empty('Aucun document', 'Déposez vos documents dans Sources/_A-trier.'); return; }
+  const file = s.file ? s.file.split('/').map(encodeURIComponent).join('/') : '';
+  const media = !file ? '' : /\.pdf$/i.test(s.file) ? `<iframe src="${file}" title="${esc(s.title)}"></iframe>` : /\.(jpe?g|png|gif|webp|avif|bmp|svg)$/i.test(s.file) ? `<a href="${file}" target="_blank"><img src="${file}" alt="${esc(s.title)}"></a>` : '';
+  const rows = [['Nature', KIND[s.kind]], ['Date', s.date && dateText(s.date)], ['Qui', s.who], ['Conservation', s.repository], ['Cote', s.callNumber], ['Vue', s.view]]
+    .filter((r) => r[1]).map((r) => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('') +
+    (/^https?:\/\//.test(s.url || '') ? `<dt>Lien</dt><dd><a href="${esc(s.url)}" target="_blank" rel="noreferrer">${esc(s.url)}</a></dd>` : '') +
+    (file ? `<dt>Fichier</dt><dd><a href="${file}" target="_blank">${esc(s.file)}</a></dd>` : '');
+  const people = usedBy(s.id);
+  $('#doc-sheet').innerHTML = `<h2>${esc(s.id)}. ${esc(s.title)}</h2><dl>${rows}</dl>${media}
+    <h3>Transcription</h3>${s.transcription ? `<p class="transcript">${esc(s.transcription)}</p>` : '<p class="muted">Pas encore transcrit.</p>'}
+    ${s.notes ? `<h3>Remarques</h3><p>${esc(s.notes)}</p>` : ''}
+    ${people.length ? `<h3>Personnes citées à partir de ce document</h3><p>${people.map((p) => personLink(p.id)).join(', ')}</p>` : ''}`;
+}
+
+// Once the view is visible: start a new document at its top, and keep its line in sight in the list.
+function showCurrentDoc() {
+  if (shownDoc !== currentDoc) $('#doc-sheet').scrollTop = 0;
+  shownDoc = currentDoc;
+  const list = $('#doc-list'), line = list.querySelector('[aria-current="true"]'); if (!line) return;
+  const a = list.getBoundingClientRect(), b = line.getBoundingClientRect();
+  if (b.top < a.top || b.bottom > a.bottom) list.scrollTop += b.top - a.top - (a.height - b.height) / 2;
+}
+
+// ---------- timeline ----------
+const allEvents = F.persons.flatMap((p) => (p.events || []).map((e) => ({ ...e, person: p })))
+  // A marriage is recorded on both spouses: keep one entry per couple and version.
+  .filter((e, i, all) => e.type !== 'marriage' || !e.spouse || all.findIndex((o) => o.type === 'marriage' && o.date === e.date && o.place === e.place &&
+    ((o.person.id === e.person.id && o.spouse === e.spouse) || (o.person.id === e.spouse && o.spouse === e.person.id))) === i);
+// Event types shown in the timeline, grouped by checkbox; the last value says whether the box starts checked.
+const TIME_TYPES = [
+  ['Naissances et baptêmes', ['birth', 'baptism'], true], ['Mariages', ['marriage'], true], ['Décès et inhumations', ['death', 'burial'], true],
+  ['Métiers', ['occupation'], false], ['Domiciles', ['residence'], false], ['Armée', ['military'], false], ['Autres', ['other'], true],
+];
+$('#time-types').innerHTML = TIME_TYPES.map(([label, types, on]) => `<label><input type="checkbox" value="${types.join(' ')}"${on ? ' checked' : ''}> ${label}</label>`).join('');
+$('#time-types').onchange = () => drawTime();
+function drawTime() {
+  const b = $('#time-branch').value, l = $('#time-level').value, order = +$('#time-order').value;
+  const types = new Set([...document.querySelectorAll('#time-types input:checked')].flatMap((x) => x.value.split(' ')));
+  const events = allEvents.filter((e) => inScope(e) && types.has(e.type));
+  const list = events.filter((e) => e.date && (b === '' || branchOfEvent(e) === +b) && (l === '' || e.level === l))
+    .sort((x, y) => order * (yearOf(x.date) - yearOf(y.date) || x.date.replace(/^[~<>]/, '').localeCompare(y.date.replace(/^[~<>]/, ''))));
+  const undated = events.filter((e) => !e.date).length;
+  let html = '', decade = null;
+  for (const e of list) {
+    const d = Math.floor(yearOf(e.date) / 10) * 10;
+    if (d !== decade) { html += `${decade === null ? '' : '</ol>'}<h3>Années ${d}</h3><ol>`; decade = d; }
+    html += `<li class="${esc(e.level)}"><span class="when">${esc(dateText(e.date))}</span><div style="--c:var(--b${branchOfEvent(e)})">${eventHtml(e, false)}</div></li>`;
+  }
+  $('#time-list').innerHTML = html ? `${html}</ol>${undated ? `<p class="muted">${undated} événement(s) sans date ne figurent pas ici. Ils sont dans les fiches des personnes.</p>` : ''}`
+    : empty('Aucun événement daté', allEvents.length ? 'Aucun événement daté ne correspond à ces filtres.' : 'La chronologie se remplira dès la première date connue.');
+}
+
+// ---------- almanac ----------
+const DAYS_BEFORE = 3, DAYS_STEP = 30, DAYS_MAX = 361;
+let daysAhead = DAYS_STEP, pickedDay = null; // pickedDay: [year, month, day] chosen by the reader, null = today
+function drawDays() {
+  const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate()), byDay = new Map();
+  const [y, m, d] = pickedDay || [today.getFullYear(), today.getMonth(), today.getDate()];
+  for (const e of allEvents) {
+    if (!['birth', 'marriage', 'death'].includes(e.type) || !isFull(e.date) || !inScope(e)) continue;
+    const key = e.date.slice(5);
+    byDay.set(key, [...(byDay.get(key) || []), e]);
+  }
+  let html = '';
+  for (let i = pickedDay ? 0 : -DAYS_BEFORE; i <= daysAhead; i++) { // a chosen day comes first
+    const day = new Date(y, m, d + i), year = day.getFullYear();
+    const key = `${String(day.getMonth() + 1).padStart(2, '0')}-${String(day.getDate()).padStart(2, '0')}`;
+    // 29 February is remembered on the 28th when the year has no such day.
+    const noLeapDay = key === '02-28' && new Date(year, 1, 29).getMonth() !== 1;
+    const list = [...(byDay.get(key) || []), ...(noLeapDay ? byDay.get('02-29') || [] : [])]
+      .filter((e) => yearOf(e.date) <= year).sort((a, b) => a.date.localeCompare(b.date));
+    // Coming days without any event are skipped; the last days and the starting day always show.
+    if (!list.length && i > 0) continue;
+    const label = day.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    const away = Math.round((day - today) / 864e5); // rounded: a day lasts 23 or 25 hours when the clocks change
+    const near = { '-2': 'avant-hier', '-1': 'hier', 0: 'aujourd\'hui', 1: 'demain', 2: 'après-demain' }[away] || (Math.abs(away) > 366 ? '' : away < 0 ? `il y a ${-away} jours` : `dans ${away} jours`);
+    html += `<h3${i ? '' : ' class="today"'}>${esc(label[0].toUpperCase() + label.slice(1))} <small>${near}</small></h3>`;
+    html += list.length ? `<ol>${list.map((e) => {
+      const n = year - yearOf(e.date);
+      return `<li class="${esc(e.level)}"><span class="when">${esc(dateText(e.date))}<br><span class="muted">${n ? `${n} an${n > 1 ? 's' : ''}` : 'cette année'}</span></span><div style="--c:var(--b${branchOfEvent(e)})">${eventHtml(e, false)}</div></li>`;
+    }).join('')}</ol>` : '<p class="muted">Aucun événement connu ce jour-là.</p>';
+  }
+  $('#days-list').innerHTML = html;
+  $('#days-date').value = [String(y).padStart(4, '0'), String(m + 1).padStart(2, '0'), String(d).padStart(2, '0')].join('-');
+  $('#days-today').hidden = !pickedDay;
+  $('#days-more').hidden = daysAhead >= DAYS_MAX;
+  $('#days-more').textContent = `Voir ${DAYS_STEP} jours de plus`;
+}
+
+// ---------- map ----------
+const mercator = (lon, lat) => [lon, -Math.log(Math.tan(Math.PI / 4 + Math.max(-84, Math.min(84, lat)) * Math.PI / 360)) * 180 / Math.PI];
+const FRANCE = [-6, mercator(0, 51.6)[1], 16.5, mercator(0, 41)[1] - mercator(0, 51.6)[1]];
+let mapZoom, mapCenter;
+function drawMap() {
+  const svg = $('#map-svg');
+  const outline = (rings) => rings.map((r) => { let d = ''; for (let i = 0; i < r.length; i += 2) d += `${i ? 'L' : 'M'}${mercator(r[i], r[i + 1]).map((v) => v.toFixed(3)).join(' ')}`; return `${d}Z`; }).join('');
+  mapCenter = center;
+  if (!mapZoom) {
+    const base = window.BASEMAP || { countries: [], departments: [] };
+    svg.innerHTML = base.countries.map((c) => `<path class="country" d="${outline(c[1])}"/>`).join('') + base.departments.map((c) => `<path class="dept" d="${outline(c[1])}"/>`).join('') + '<g id="pins"></g>';
+    // Pins keep the same size on screen whatever the zoom.
+    mapZoom = zoomable(svg, () => { const m = svg.getScreenCTM(); if (m) svg.querySelectorAll('.fixed').forEach((g) => g.setAttribute('transform', `scale(${1 / m.a})`)); });
+  }
+  const spots = F.places.map((pl) => ({ pl, events: allEvents.filter((e) => e.place === pl.id && inScope(e)) })).filter((s) => s.events.length && Number.isFinite(s.pl.lat) && Number.isFinite(s.pl.lon));
+  $('#pins').innerHTML = spots.map((s) => `<g class="pin${s.events.every((e) => e.level === 'hypothesis') ? ' hypothesis' : ''}" tabindex="0" role="button" aria-label="${esc(s.pl.name)}, ${s.events.length} événement(s)" transform="translate(${mercator(s.pl.lon, s.pl.lat).join(' ')})"><g class="fixed"><circle r="${Math.min(22, 7 + 2 * Math.sqrt(s.events.length))}"/><text x="${Math.min(22, 7 + 2 * Math.sqrt(s.events.length)) + 5}" y="5" font-size="14" stroke-width="3">${esc(s.pl.name)}</text></g></g>`).join('');
+  svg.querySelectorAll('.pin').forEach((el, i) => {
+    const { pl, events } = spots[i];
+    svgKey(el, () => openPanel(`<h2>${esc(pl.name)}</h2><p class="muted">${esc(pl.area || '')}</p><ul>${[...events].sort((a, b) => (yearOf(a.date) || 9999) - (yearOf(b.date) || 9999)).map((e) => `<li>${esc(dateText(e.date))}<br>${eventHtml(e, false)}</li>`).join('')}</ul>`));
+    el.onpointerenter = (e) => tip(e, el.getAttribute('aria-label')); el.onpointerleave = () => tip();
+  });
+  if (spots.length) {
+    const pts = spots.map((s) => mercator(s.pl.lon, s.pl.lat)), xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+    const w = Math.max(2, Math.max(...xs) - Math.min(...xs)) * 1.4, h = Math.max(2, Math.max(...ys) - Math.min(...ys)) * 1.4;
+    mapZoom.setHome([(Math.max(...xs) + Math.min(...xs) - w) / 2, (Math.max(...ys) + Math.min(...ys) - h) / 2, w, h]);
+  } else mapZoom.setHome(FRANCE);
+  $('#france').onclick = () => mapZoom.show(FRANCE);
+  $('#map-count').textContent = spots.length ? `${spots.length} lieu${spots.length > 1 ? 'x' : ''}` : 'Aucun lieu pour l\'instant. Les lieux apparaîtront avec les premiers actes.';
+}
+
+// ---------- story ----------
+function drawStory() {
+  $('#story-body').innerHTML = F.story.map((c) => `<article><h2>${esc(c.title)}</h2>${c.paragraphs.map((p) =>
+    `<p class="${esc(p.level)}">${esc(p.text).replace(/\[(S\d+)\]/g, (_, id) => srcTags([id]))} ${p.level === 'proven' ? '' : levelTag(p.level)}</p>`).join('')}</article>`).join('') ||
+    empty('Le récit n\'est pas commencé', 'Le premier chapitre s\'écrira avec les premières sources. Aucun détail ne sera inventé.');
+}
+
+// ---------- remarkable lives ----------
+const THEMES = { war: 'Dans les guerres', name: 'Noms de famille', origin: 'Venus d\'ailleurs', family: 'Couples et familles', life: 'Vies marquantes', press: 'Journaux et justice' };
+function drawFates() {
+  const theme = $('#fates-theme').value;
+  const here = (F.highlights || []).filter((h) => h.persons.some((id) => scope.has(id)));
+  $('#fates-theme').innerHTML = `<option value="">Tous</option>${Object.entries(THEMES).filter(([k]) => here.some((h) => h.theme === k)).map(([k, v]) => `<option value="${k}"${k === theme ? ' selected' : ''}>${esc(v)}</option>`).join('')}`;
+  const shown = here.filter((h) => !$('#fates-theme').value || h.theme === $('#fates-theme').value);
+  $('#fates-count').textContent = `${shown.length} histoire${shown.length > 1 ? 's' : ''}`;
+  $('#fates-body').innerHTML = Object.entries(THEMES).map(([k, v]) => {
+    const list = shown.filter((h) => h.theme === k);
+    return list.length ? `<h2>${esc(v)}</h2><div class="fates">${list.map((h) => {
+      const pic = h.image && sources.get(h.image);
+      return `<article class="fate ${esc(h.level)}"><span class="muted">${esc(dateText(h.date))}</span>${h.badge ? `<span class="badge">${esc(h.badge)}</span>` : ''}<h3>${esc(h.title)}</h3>
+        ${pic ? `<a href="${encodeURI(pic.file)}" target="_blank"><img src="${encodeURI(pic.file)}" alt="${esc(pic.title)}"></a>` : ''}
+        <p class="text">${esc(h.text).replace(/« /g, '«\u00a0').replace(/ ([»:?])/g, '\u00a0$1').replace(/\[(S\d+)\]/g, (_, id) => srcTags([id]))} ${h.level === 'proven' ? '' : levelTag(h.level)}</p>
+        <p>${h.persons.map((id) => personLink(id)).join(' · ')}</p></article>`;
+    }).join('')}</div>` : '';
+  }).join('') || empty('Aucune histoire pour l\'instant', 'Elles viendront avec les recherches.');
+}
+
+// ---------- figures ----------
+const JOBS = [
+  ['Cultivateurs, laboureurs, fermiers', /cultivateur|laboureur|fermier|agriculteur|ménager|exploitant|maître-valet/i],
+  ['Manouvriers et journaliers', /manouvri|journali|ouvrier agricole|batteur en grange/i],
+  ['Vignerons', /vigneron/i],
+  ['Commerce et table', /aubergiste|épici|boulanger|boucher|débitant|marchand/i],
+  ['Tissu, gants et cuir', /couturi|gantière|tisserand|cordier|confection|chapelier|cordonnier/i],
+  ['Métiers du bois', /charron|menuisier|sabotier|bûcheron/i],
+  ['Propriétaires', /^propriétaire(?! (cultivateur|exploitant))/i],
+  ['Charretiers et voituriers', /charretier|voiturier/i],
+  ['Domestiques', /domestique/i],
+  ['Maçons', /maçon/i],
+  ['Bergers et gardes', /berger|garde de/i],
+  ['Métiers d\'aujourd\'hui', /informati|ingénieur|technicien|secrétaire|commercial/i],
+];
+const TRADES = ['sabotier', 'charron', 'menuisier', 'aubergiste', 'vigneron', 'tisserand', 'boulanger', 'cordier', 'cordonnier', 'maçon', 'berger', 'charretier', 'boucher'];
+const GLOSSARY = [
+  ['manouvri', 'Manouvrier', 'ouvrier sans terre, ou presque, payé à la journée'],
+  ['batteur en grange', 'Batteur en grange', 'sépare le grain de la paille au fléau, l\'hiver'],
+  ['charron', 'Charron', 'fabrique et répare les charrettes et leurs roues'],
+  ['gantière', 'Gantière', 'coud des gants, souvent chez elle'],
+  ['ménager', 'Ménager', 'dans le Midi, paysan qui cultive sa propre terre'],
+  ['maître-valet', 'Maître-valet', 'conduit une métairie pour le propriétaire, contre des gages'],
+  ['débitant', 'Débitant', 'tient un débit de boissons ou de tabac'],
+];
+const isFull = (d) => /^\d{4}-\d\d-\d\d$/.test(d || '');
+const firstEvent = (p, ...types) => types.map((t) => p.events?.find((e) => e.type === t && e.date)).find(Boolean);
+const bornOn = (p) => firstEvent(p, 'birth', 'baptism')?.date;
+const diedOn = (p) => firstEvent(p, 'death', 'burial')?.date;
+const ageAt = (from, to) => +to.slice(0, 4) - +from.slice(0, 4) - (to.slice(5) < from.slice(5) ? 1 : 0);
+const jobsOf = (p) => (p.events || []).filter((e) => e.type === 'occupation' && e.text);
+const firstGiven = (p) => p.given?.split(/[\s,]+/)[0] || '';
+// "Jean [incertain : Paul]" holds two given names, not four words.
+const givenNames = (p) => (p.given || '').replace(/\[incertain : ([^\]]*)\]/g, '$1').split(/[\s,]+/).filter((n) => /^\p{Lu}/u.test(n));
+const doubt = (p) => (uncertainLine(sosaHere(p), center) ? ` ${levelTag('hypothesis')}` : '');
+// Rows are { label, items: [{ p, note }], value? }, one item per person.
+function groupRows(people, keyOf) {
+  const rows = new Map();
+  for (const p of people) { const key = keyOf(p); if (key && key[0] !== '[') rows.set(key, [...(rows.get(key) || []), { p }]); }
+  return [...rows].map(([label, items]) => ({ label, items })).sort((a, b) => b.items.length - a.items.length || a.label.localeCompare(b.label));
+}
+function drawStats() {
+  // The figures cover one person and the ancestors above: the centre, or the parent or grandparent chosen in the list.
+  const b = $('#stats-branch').value, base = b === '' ? center : sosaAt(+b);
+  const above = (n) => { const d = generation(n) - generation(base); return d >= 0 && n >> d === base; };
+  // The centre counts too: every sibling who shares Sosa 1.
+  const people = F.persons.filter((p) => p.sosa?.some(above)).sort((x, y) => sosaHere(x) - sosaHere(y));
+  const ancestors = people.filter((p) => !p.sosa.includes(base)).length;
+  const charts = [];
+  const chart = (title, rows, note = '') => {
+    if (!rows.length) return '';
+    const max = Math.max(...rows.map((r) => r.value ?? r.items.length)), c = charts.push(rows) - 1;
+    return `<section class="fig"><h3>${esc(title)}</h3>${note ? `<p class="muted">${note}</p>` : ''}${rows.map((r, i) => {
+      const v = r.value ?? r.items.length;
+      return `<button class="row" data-chart="${c}" data-row="${i}"${r.items.length ? '' : ' disabled'}><span>${esc(r.label)}</span><i><b style="width:${v / max * 100}%"></b></i><span class="num">${v}</span></button>`;
+    }).join('')}</section>`;
+  };
+  const women = people.filter((p) => p.sex === 'F'), men = people.filter((p) => p.sex === 'M');
+  const womenNames = groupRows(women, firstGiven), menNames = groupRows(men, firstGiven);
+
+  // Trades: a person counts once per family of trades, even when several records repeat it.
+  const jobRows = JOBS.map(([label, re]) => ({ label, items: people.map((p) => ({ p, note: jobsOf(p).filter((e) => re.test(e.text)).map((e) => `${dateText(e.date)} : ${e.text}`).join(' ') })).filter((x) => x.note) }));
+  jobRows.push({ label: 'Autres', items: people.map((p) => ({ p, note: jobsOf(p).filter((e) => !JOBS.some((j) => j[1].test(e.text))).map((e) => `${dateText(e.date)} : ${e.text}`).join(' ') })).filter((x) => x.note) });
+  const jobs = jobRows.filter((r) => r.items.length).sort((x, y) => y.items.length - x.items.length);
+  const allJobs = people.flatMap(jobsOf).map((e) => e.text.toLowerCase()).join(' ');
+  const does = (p, trade) => jobsOf(p).some((e) => e.text.toLowerCase().includes(trade));
+  const inherited = TRADES.flatMap((trade) => men.filter((p) => { const f = persons.get(p.father?.id); return f && does(p, trade) && does(f, trade); })
+    .map((p) => `<li>${trade[0].toUpperCase() + trade.slice(1)} : ${personLink(p.father.id)}, puis ${personLink(p.id)}${doubt(p)}</li>`));
+
+  // Ages use complete dates only: "about" and "before" would give false records.
+  const lives = people.filter((p) => isFull(bornOn(p)) && isFull(diedOn(p))).map((p) => ({ p, age: ageAt(bornOn(p), diedOn(p)) })).sort((x, y) => y.age - x.age);
+  const weddings = people.flatMap((p) => (p.events || []).filter((e) => e.type === 'marriage' && e.date && persons.has(e.spouse)).map((e) => ({ p, date: e.date, other: persons.get(e.spouse) })));
+  const wedAges = weddings.filter((w) => isFull(w.date) && isFull(bornOn(w.p))).map((w) => ({ ...w, age: ageAt(bornOn(w.p), w.date) })).sort((x, y) => x.age - y.age);
+  // One entry per couple, under the wife when both are in the list.
+  const couples = [...weddings].sort((x, y) => (y.p.sex === 'F') - (x.p.sex === 'F'))
+    .filter((w, i, all) => all.findIndex((o) => o.date === w.date && [o.p.id, o.other.id].includes(w.p.id) && [o.p.id, o.other.id].includes(w.other.id)) === i);
+  const gaps = couples.filter((w) => isFull(bornOn(w.p)) && isFull(bornOn(w.other)))
+    .map((w) => { const [x, y] = [bornOn(w.p), bornOn(w.other)].sort(); return { ...w, gap: ageAt(x, y) }; }).sort((x, y) => y.gap - x.gap);
+  const mean = (list) => (list.length ? Math.round(list.reduce((s, w) => s + w.age, 0) / list.length) : 0);
+  const brides = wedAges.filter((w) => w.p.sex === 'F'), grooms = wedAges.filter((w) => w.p.sex === 'M');
+  const months = MONTHS.map((m, i) => ({ label: m, items: couples.filter((w) => +w.date.split('-')[1] === i + 1 && !/^[~<>]/.test(w.date)).map((w) => ({ p: w.p, note: `${dateText(w.date)}, avec ${nameOf(w.other)}` })) }));
+  const longest = [...people].sort((x, y) => givenNames(y).length - givenNames(x).length)[0];
+  const oldest = people.filter((p) => bornOn(p) && !/^[<>]/.test(bornOn(p))).sort((x, y) => yearOf(bornOn(x)) - yearOf(bornOn(y)))[0];
+  const card = (title, big, text) => `<li><span class="muted">${title}</span><strong>${big}</strong><span>${text}</span></li>`;
+  const cards = [
+    lives[0] && card('Vie la plus longue', `${lives[0].age} ans`, `${personLink(lives[0].p.id)}, ${esc(lifespan(lives[0].p))}${doubt(lives[0].p)}`),
+    brides[0] && card('Plus jeune mariée', `${brides[0].age} ans`, `${personLink(brides[0].p.id)}, le ${dateText(brides[0].date)}${doubt(brides[0].p)}`),
+    grooms[0] && card('Marié le plus âgé', `${grooms.at(-1).age} ans`, `${personLink(grooms.at(-1).p.id)}, le ${dateText(grooms.at(-1).date)}${doubt(grooms.at(-1).p)}`),
+    gaps[0] && card('Plus grand écart dans un couple', `${gaps[0].gap} ans`, `${personLink(gaps[0].p.id)} et ${personLink(gaps[0].other.id)}${doubt(gaps[0].p)}`),
+    brides.length > 2 && grooms.length > 2 && card('Âge moyen au mariage', `${mean(brides)} et ${mean(grooms)} ans`, `Femmes, puis hommes. Calculé sur ${brides.length} mariées et ${grooms.length} mariés aux dates complètes.`),
+    longest && card('Plus grand nombre de prénoms', `${givenNames(longest).length} prénoms`, `${personLink(longest.id)}${doubt(longest)}`),
+    oldest && card('Naissance la plus ancienne', dateText(bornOn(oldest)), `${personLink(oldest.id)}${doubt(oldest)}`),
+  ].filter(Boolean);
+
+  // Next anniversaries, from today's date.
+  const now = new Date(), today = `${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  const mine = new Set(people.map((p) => p.id));
+  const next = allEvents.filter((e) => ['birth', 'marriage', 'death'].includes(e.type) && isFull(e.date) && mine.has(e.person.id))
+    .map((e) => ({ e, day: e.date.slice(5), year: now.getFullYear() + (e.date.slice(5) < today ? 1 : 0) }))
+    .sort((x, y) => x.year - y.year || x.day.localeCompare(y.day)).slice(0, 5);
+
+  const counts = new Map(); for (const n of people.flatMap(givenNames)) counts.set(n, (counts.get(n) || 0) + 1);
+  const unique = [...counts].filter(([n, c]) => c === 1).map(([n]) => n).sort((x, y) => x.localeCompare(y));
+  const topWoman = womenNames[0], unsure = people.filter((p) => uncertainLine(sosaHere(p), center)).length;
+  const deep = Math.max(0, ...people.flatMap((p) => p.sosa.filter(above).map((n) => generation(n) - generation(base))));
+  $('#stats-body').innerHTML = !people.length ? empty('Aucun ancêtre dans cette branche', 'Les chiffres viendront avec les premiers actes.') : `
+    <p><strong>${esc(firstName(base))}</strong> et <strong>${ancestors} ancêtre${ancestors > 1 ? 's' : ''}</strong>${deep ? `, jusqu'à ${deep} génération${deep > 1 ? 's' : ''} au-dessus ${esc(ofName(base))}` : ''}. ${unsure ? `<span class="muted">Rattachés par une hypothèse : ${unsure}. Ces chiffres bougeront avec les recherches.</span>` : ''}</p>
+    <ul class="cards">${cards.join('')}</ul>
+    <p class="muted">Cliquez sur une barre pour voir de qui il s'agit.</p>
+    <div class="figs">
+      ${chart('Premiers prénoms des femmes', womenNames.slice(0, 8), topWoman && topWoman.items.length > 2 ? `${Math.round(topWoman.items.length / women.length * 100)} % des femmes ont ${esc(topWoman.label)} pour premier prénom.` : '')}
+      ${chart('Premiers prénoms des hommes', menNames.slice(0, 8))}
+      ${chart('Métiers', jobs, `${people.filter((p) => jobsOf(p).length).length} personnes au métier connu. Certaines en ont eu plusieurs.`)}
+      ${chart('Mois des mariages', months.some((m) => m.items.length) ? months : [])}
+      ${chart('Noms de famille', groupRows(people, (p) => p.surname).slice(0, 8))}
+      ${chart('Lieux de naissance', groupRows(people, (p) => places.get(firstEvent(p, 'birth', 'baptism')?.place)?.name).slice(0, 8), 'Quand le lieu est connu.')}
+      ${chart('Âge au décès', lives.slice(0, 8).map(({ p, age }) => ({ label: nameOf({ ...p, given: firstGiven(p) }), value: age, items: [{ p, note: lifespan(p) }] })), 'Les vies les plus longues, en années.')}
+    </div>
+    <div class="figs">
+      ${inherited.length ? `<section class="fig"><h3>De père en fils</h3><ul>${inherited.join('')}</ul></section>` : ''}
+      ${GLOSSARY.some((g) => allJobs.includes(g[0])) ? `<section class="fig"><h3>Métiers d'autrefois</h3><ul>${GLOSSARY.filter((g) => allJobs.includes(g[0])).map((g) => `<li><strong>${g[1]}</strong> : ${g[2]}.</li>`).join('')}</ul></section>` : ''}
+      ${next.length ? `<section class="fig"><h3>Prochaines dates</h3><ul>${next.map(({ e, day, year }) => `<li>${esc(dateText(e.date))}, ${day === today ? 'aujourd\'hui' : 'il y aura'} ${year - yearOf(e.date)} ans : ${TYPE[e.type].toLowerCase()}, ${personLink(e.person.id)}${e.type === 'marriage' && e.spouse ? ` et ${personLink(e.spouse)}` : ''}</li>`).join('')}</ul></section>` : ''}
+      ${unique.length ? `<section class="fig"><h3>Prénoms portés une seule fois</h3><p>${unique.map(esc).join(', ')}.</p></section>` : ''}
+    </div>`;
+  $('#stats-body').querySelectorAll('.row').forEach((el) => {
+    const r = charts[el.dataset.chart][el.dataset.row];
+    el.onclick = () => openPanel(`<h2>${esc(r.label)}</h2><p class="muted">${r.items.length} personne${r.items.length > 1 ? 's' : ''}</p><ul>${r.items.map(({ p, note }) => `<li>${personLink(p.id)} <span class="muted">${esc(lifespan(p))}</span>${doubt(p)}${note && note !== lifespan(p) ? `<br>${esc(note)}` : ''}</li>`).join('')}</ul>`);
+  });
+}
+
+// ---------- to do ----------
+// app/actions.js is gathered from the hand-written files by tools/actions.mjs. Without it, the view is not offered.
+const TODO = window.ACTIONS;
+const TODO_TYPES = { mine: 'Actions et décisions', family: 'Questions à la famille', request: 'Demandes d\'actes et de dossiers', search: 'Recherches', notes: 'Notes de recherche' };
+// Inline Markdown, with sources and Sosa numbers turned into links. One pass, so that a link is never changed inside another.
+function inline(text) {
+  const run = (t) => t.replace(/`([^`]+)`|\*\*(.+?)\*\*|\[([^\]]+)\]\((https?:\/\/(?:[^\s()]|\([^\s()]*\))+)\)|(https?:\/\/(?:[^\s()<]|\([^\s()<]*\))*[^\s()<.,;:])|\*([^*\s][^*]*)\*|\b(S\d+)\b|\bSosa (\d+)\b/g,
+    (all, code, bold, label, href, url, italic, source, sosa) => {
+      if (code) return `<code>${code}</code>`;
+      if (bold) return `<strong>${run(bold)}</strong>`;
+      if (href || url) return `<a href="${href || url}" target="_blank" rel="noreferrer">${label || url}</a>`;
+      if (italic) return `<em>${run(italic)}</em>`;
+      if (source) return sources.has(source) ? srcTags([source]) : all;
+      return bySosa.has(+sosa) ? personLink(bySosa.get(+sosa).id, all) : all;
+    });
+  return run(esc(text));
+}
+// Block Markdown used in our files: paragraphs, nested lists, tables, quotes and small headings.
+function blocks(text) {
+  const lines = text.split('\n'), out = [];
+  const ITEM = /^(\s*)(?:[-*]|(\d+)\.) (.*)/;
+  const indent = (l) => l.match(/^\s*/)[0].length;
+  const take = (test) => { const from = i; while (i < lines.length && lines[i].trim() && test(lines[i])) i++; return lines.slice(from, i); };
+  let i = 0;
+  while (i < lines.length) {
+    const line = lines[i];
+    if (!line.trim()) i++;
+    else if (line.startsWith('|')) {
+      const rows = take((l) => l.startsWith('|')).map((l) => l.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map((c) => c.replace(/\\\|/g, '|').trim())).filter((r) => !r.every((c) => /^:?-+:?$/.test(c)));
+      out.push(`<div class="scroll"><table>${rows.map((r, n) => `<tr>${r.map((c) => (n ? `<td>${inline(c)}</td>` : `<th>${inline(c)}</th>`)).join('')}</tr>`).join('')}</table></div>`);
+    } else if (/^>/.test(line)) out.push(`<blockquote>${blocks(take((l) => l.startsWith('>')).map((l) => l.replace(/^> ?/, '')).join('\n'))}</blockquote>`);
+    else if (/^#+ /.test(line)) { out.push(`<h4>${inline(line.replace(/^#+ /, ''))}</h4>`); i++; }
+    else if (ITEM.test(line)) {
+      const base = indent(line), items = [];
+      for (const l of take(() => true)) {
+        const found = indent(l) <= base && l.match(ITEM);
+        if (found) items.push({ number: found[2], text: found[3], rest: [] }); else items.at(-1).rest.push(l);
+      }
+      out.push(`<ul>${items.map((it) => `<li${it.number ? ' class="numbered"' : ''}>${it.number ? `${it.number}. ` : ''}${inline(it.text)}${it.rest.length ? blocks(it.rest.join('\n')) : ''}</li>`).join('')}</ul>`);
+    } else out.push(`<p>${take((l) => !/^(\||>|#+ )/.test(l) && !ITEM.test(l)).map((l) => inline(l.trim())).join('<br>')}</p>`);
+  }
+  return out.join('');
+}
+function showLetter(n) {
+  const letter = TODO.letters[n];
+  openPanel(`<h2>${esc(letter.title)}</h2><p class="muted">docs/courriers.md, partie ${esc(n)}. À relire avant l'envoi.</p><div class="md">${blocks(letter.text)}</div>`);
+}
+const fold = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+function actionHtml(a) {
+  const [first, ...rest] = a.text.split('\n');
+  return `<li>${a.badge ? `<span class="badge">${esc(a.badge)}</span> ` : ''}${inline(first)}${rest.length ? `<div class="md">${blocks(rest.join('\n'))}</div>` : ''}
+    ${a.details.length ? `<dl>${a.details.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${inline(v)}</dd>`).join('')}</dl>` : ''}
+    ${a.letters.length ? `<p>${a.letters.map((n) => `<button class="btn" data-letter="${esc(n)}">Lire le texte ${esc(n)} : ${esc(TODO.letters[n].title)}</button>`).join(' ')}</p>` : ''}</li>`;
+}
+let todoType = ''; // '' shows everything
+function drawTodo() {
+  $('#todo-who').hidden = todoType !== 'family';
+  const type = todoType, person = type === 'family' ? $('#todo-person').value : '', q = fold($('#todo-search').value.trim());
+  const shown = TODO.items.filter((a) => (!type || a.type === type) && (!person || a.who.includes(person)) &&
+    fold([a.text, a.badge, a.group, ...a.details.flat(), ...a.letters.map((n) => TODO.letters[n].title)].join(' ')).includes(q));
+  const notes = type && type !== 'notes' ? [] : TODO.notes.filter((n) => fold(`${n.title} ${n.text}`).includes(q));
+  const html = Object.entries(TODO_TYPES).map(([key, title]) => {
+    if (key === 'notes') return notes.length ? `<h2>${esc(title)}</h2><p class="muted">Ce qui est fait et ce qui reste y sont mêlés : à lire en entier avant de reprendre une branche.</p>
+      ${notes.map((n) => `<details${q ? ' open' : ''}><summary>${esc(n.title)}</summary><div class="md">${blocks(n.text)}</div></details>`).join('')}` : '';
+    const groups = new Map();
+    for (const a of shown) if (a.type === key) {
+      const name = key !== 'family' ? a.group : a.who.length ? [...a.who].sort().join(' et ') : 'Sans destinataire précis';
+      groups.set(name, [...(groups.get(name) || []), a]);
+    }
+    if (!groups.size) return '';
+    const names = [...groups.keys()];
+    if (key === 'family') names.sort((a, b) => a.startsWith('Sans ') - b.startsWith('Sans ') || a.localeCompare(b, 'fr'));
+    return `<h2>${esc(title)}</h2>${key === 'request' && TODO.requestNote ? `<div class="note">${blocks(TODO.requestNote)}</div>` : ''}
+      ${key === 'family' ? '<p class="note">À ne pas montrer à la personne interrogée : certaines lignes disent la réponse attendue.</p>' : ''}
+      ${names.map((name) => `${key === 'request' ? '' : `<h3>${esc(name)} <small>${groups.get(name).length}</small></h3>`}<ul class="actions">${groups.get(name).map(actionHtml).join('')}</ul>`).join('')}`;
+  }).join('');
+  $('#todo-count').textContent = type === 'notes' ? `${notes.length} dossier${notes.length > 1 ? 's' : ''}` : `${shown.length} action${shown.length > 1 ? 's' : ''}`;
+  $('#todo-body').innerHTML = html || empty('Rien à afficher', q ? `Essayez un autre mot${type ? ', ou cherchez dans « Tout »' : ''}.` : 'Aucune action ouverte.');
+}
+if (TODO) {
+  const people = [...new Set(TODO.items.flatMap((a) => a.who))].sort((a, b) => a.localeCompare(b, 'fr'));
+  $('#todo-person').innerHTML = `<option value="">Toutes</option>${people.map((p) => `<option value="${esc(p)}">${esc(p)} (${TODO.items.filter((a) => a.who.includes(p)).length})</option>`).join('')}`;
+  $('#todo-person').onchange = $('#todo-search').oninput = drawTodo;
+}
+
+// ---------- shell ----------
+// The side menu: the four parts of the app and their views.
+const PARTS = [
+  ['Visualisation', [['fan', 'Arbre'], ['people', 'Personnes'], ['stats', 'Chiffres'], ['time', 'Chronologie'], ['days', 'Éphéméride'], ['map', 'Carte']]],
+  ['Récits', [['story', 'Récit'], ['fates', 'Destins']]],
+  ['Données brutes', [['docs', 'Documents']]],
+  ...(TODO ? [['Construction', [['todo', 'Tout'], ['todo/mine', 'Actions'], ['todo/family', 'Questions'], ['todo/request', 'Demandes'], ['todo/search', 'Recherches'], ['todo/notes', 'Notes']]]] : []),
+];
+const todoCount = (view) => { const type = view.split('/')[1]; return !view.startsWith('todo') || type === 'notes' ? '' : `<small>${TODO.items.filter((a) => !type || a.type === type).length}</small>`; };
+$('#menu').innerHTML = PARTS.map(([name, views]) => `<h2>${name}</h2>${views.map(([view, label]) => `<button data-view="${view}"><span>${label}</span>${todoCount(view)}</button>`).join('')}`).join('');
+function showMenu(view) {
+  for (const b of $('#menu').querySelectorAll('button')) {
+    if (b.dataset.view !== view) { b.removeAttribute('aria-current'); continue; }
+    b.setAttribute('aria-current', 'page');
+    document.title = `${$('span', b).textContent} - ${$('#title').textContent}`;
+  }
+}
+// On small screens the menu opens with a button, and closes on a choice, a click elsewhere or Escape.
+const toggle = $('#menu-toggle');
+function openMenu(open) { $('header').classList.toggle('open', open); toggle.setAttribute('aria-expanded', open); }
+toggle.onclick = () => openMenu(!$('header').classList.contains('open'));
+document.addEventListener('click', (e) => { if (!toggle.contains(e.target) && (!$('header').contains(e.target) || e.target.closest('[data-view]'))) openMenu(false); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('header').classList.contains('open')) { openMenu(false); toggle.focus(); } });
+// A view opened by a click starts at its top; the back button returns to where the reader was.
+const scrolls = new Map();
+let shownView = '', clicked = false;
+function tip(e, text) {
+  const t = $('#tip'); t.hidden = !text; if (!text) return;
+  t.textContent = text; t.style.left = `${Math.min(e.clientX + 14, innerWidth - 290)}px`; t.style.top = `${Math.min(e.clientY + 16, innerHeight - 70)}px`;
+}
+// Views that follow the centre: "#/fan/11", "#/map/11"... start from Sosa 11, so the back button and bookmarks work.
+const CENTRED = ['fan', 'time', 'days', 'map', 'fates', 'stats'];
+function go(view) {
+  const [name, id] = view.split('/'), known = ['fan', 'people', 'docs', 'time', 'days', 'map', 'story', 'fates', 'stats', ...(TODO ? ['todo'] : [])].includes(name) ? name : 'fan';
+  if (CENTRED.includes(known)) { const n = bySosa.has(+id) ? +id : 1; if (n !== center) setCenter(n); }
+  if (known === 'docs') { if (sources.has(id)) currentDoc = id; drawDocs(); }
+  if ($('#days').hidden) pickedDay = null; // coming back to the almanac starts from today again
+  document.querySelectorAll('main > section').forEach((s) => { s.hidden = s.id !== known; });
+  if (known === 'people') drawPeople();
+  if (known === 'todo') { todoType = id in TODO_TYPES ? id : ''; drawTodo(); }
+  const shown = known === 'todo' && todoType ? `todo/${todoType}` : known;
+  showMenu(shown);
+  if (known === 'docs') showCurrentDoc();
+  $('#scope').hidden = center === 1 || known === 'fan' || !CENTRED.includes(known);
+  $('#scope').innerHTML = $('#scope').hidden ? '' : `<span>En partant ${esc(ofName(center))} : ${known === 'stats' ? `${esc(firstName(center))} et ses ancêtres` : 'ses ancêtres et leurs proches'}.</span><button class="btn" data-view="${known}/1">Revenir à l'arbre ${esc(ofName(1))}</button>`;
+  if (known === 'days') { daysAhead = DAYS_STEP; drawDays(); }
+  if (known === 'map') mapCenter === center ? mapZoom.refresh() : drawMap();
+  if (shown !== shownView) scrollTo(0, clicked ? 0 : scrolls.get(location.hash) || 0);
+  shownView = shown; clicked = false;
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-view],[data-source],[data-person],[data-home],[data-letter]'); if (!b) return;
+  if ('home' in b.dataset) return showAncestor(center);
+  if (b.dataset.person) return showPerson(b.dataset.person);
+  if (b.dataset.letter) return showLetter(b.dataset.letter);
+  if (panel.open) panel.close();
+  // The menu keeps the current centre.
+  const view = CENTRED.includes(b.dataset.view) && center !== 1 ? `${b.dataset.view}/${center}` : b.dataset.view;
+  const target = `#/${view || `docs/${b.dataset.source}`}`;
+  if (target === location.hash) return;
+  scrolls.set(location.hash, scrollY);
+  clicked = true;
+  location.hash = target;
+});
+addEventListener('hashchange', () => go(location.hash.slice(2)));
+addEventListener('resize', () => { if (!$('#map').hidden) mapZoom?.refresh(); });
+
+if (bySosa.has(1)) $('#title').textContent = `Arbre de ${rootNames} ${bySosa.get(1).surname}`;
+$('#time-level').innerHTML = `<option value="">Toutes</option>${Object.entries(LEVEL).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}`;
+$('#time-branch').onchange = $('#time-level').onchange = $('#time-order').onchange = drawTime;
+$('#stats-branch').onchange = drawStats;
+$('#fates-theme').onchange = drawFates;
+const goToDay = (day) => { pickedDay = day; daysAhead = DAYS_STEP; drawDays(); };
+$('#days-date').onchange = (e) => {
+  // While a year is being typed, the field holds dates like 0019-05-01: wait for a complete one.
+  if (!e.target.value || !e.target.checkValidity()) return;
+  const [year, month, day] = e.target.value.split('-').map(Number);
+  goToDay([year, month - 1, day]);
+};
+$('#days-today').onclick = () => goToDay(null);
+$('#days-more').onclick = () => { daysAhead = Math.min(DAYS_MAX, daysAhead + DAYS_STEP); drawDays(); };
+// A page left open overnight must not keep yesterday's date.
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('#days').hidden) drawDays(); });
+const personSearch = $('#person-search');
+personSearch.onfocus = () => openMenu(false);
+personSearch.oninput = () => {
+  if (!$('#people').hidden) { drawPeople(); scrollTo(0, 0); } else if (personSearch.value.trim()) { scrolls.set(location.hash, scrollY); clicked = true; location.hash = '#/people'; }
+};
+$('#find').onsubmit = (e) => {
+  e.preventDefault();
+  const hits = personSearch.value.trim() ? findPeople(personSearch.value) : [];
+  if (hits.length === 1) showPerson(hits[0].p.id); else if (!$('#people').hidden) $('#people-list .link')?.focus();
+};
+$('#people-all').onclick = () => { personSearch.value = ''; drawPeople(); scrollTo(0, 0); personSearch.focus(); };
+$('#colour').innerHTML = Object.entries(COLOURS).map(([k, c]) => `<option value="${k}">${c.name}</option>`).join('');
+$('#colour').value = colour; // browsers restore the last choice of a reloaded page
+$('#colour').onchange = (e) => { colour = e.target.value; onlyKey = null; drawFan(); };
+$('#doc-search').oninput = () => { drawDocs(); $('#doc-list').scrollTop = 0; };
+setCenter(1); drawStory();
+go(location.hash.slice(2) || 'fan');
+</script>
+</body>
+</html>

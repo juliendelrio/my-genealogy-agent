@@ -13,6 +13,7 @@ Pour essayer sans rien installer, voir la [version courte](version-courte.md).
 1. Copiez le contenu de `template/` dans un nouveau dossier, hors de ce dépôt, sans oublier `.claude/` et `.gitignore`.
 2. Lancez `git init`. Si vous ajoutez un dépôt distant, vérifiez qu'il est privé.
 3. Copiez `donnees.exemple.js` vers `donnees.js`, lancez `node tools/data.mjs check` pour vérifier l'installation, puis remplacez la famille fictive par la vôtre (voir [Outils](outils.md)).
+   Pour voir l'arbre, ouvrez `Arbre.html` d'un double-clic. Sans `donnees.js`, la page montre une famille fictive plus grande, pour [essayer toutes les vues](outils.md#voir-larbre).
 4. Relisez `CLAUDE.md` et adaptez-le : ces règles seront lues à chaque session. Choisissez notamment si l'agent garde [une copie des documents ou seulement leur référence](methode.md#garder-une-copie-ou-seulement-la-référence) ; sinon, il vous le demandera.
 
 Par défaut, `.gitignore` exclut `Sources/`, `donnees.js`, les deux documents générés, `edits/` (vos fichiers de modification), `recits/` et `index/`. Ces fichiers n'ont alors **aucune sauvegarde par Git** : prévoyez-en une autre. Si votre dépôt est privé et que vous voulez les suivre, retirez ces lignes en connaissance de cause.

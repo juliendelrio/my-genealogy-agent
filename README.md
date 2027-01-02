@@ -46,7 +46,7 @@ L'agent ne choisit pas entre les deux naissances. Il écrit ce qui ne colle pas 
 | [Raconter](docs/raconter.md) | Partager l'histoire avec la famille sans dépasser les preuves |
 | [Enseignements](docs/enseignements.md) | Les erreurs rencontrées, ce qui marche, ce qui marche moins bien |
 | [Règles à l'essai](docs/essais.md) | Ce qui a déjà servi, combien de fois, et ce qui reste à essayer |
-| [Outils](docs/outils.md) | Les scripts de contrôle, le format des données |
+| [Outils](docs/outils.md) | Voir l'arbre, les scripts de contrôle, le format des données |
 | [Sources](docs/sources.md) | Les services en ligne utiles et leurs limites |
 | [Archives départementales](docs/archives-departementales.md) | Mode d'emploi de quatorze sites déjà essayés, et un non évalué |
 | [Archives notariales](docs/notaires.md) | Chercher un contrat de mariage ou un partage quand l'état civil ne suffit pas |
@@ -60,7 +60,8 @@ L'agent ne choisit pas entre les deux naissances. Il écrit ce qui ne colle pas 
 
 - La méthode vient d'un seul projet, surtout sur des sources françaises. Un second projet a complété les fiches de sites. Ce n'est pas une norme généalogique.
 - Aucun paléographe n'a contrôlé les lectures faites avec elle.
-- Il y a un [export GEDCOM](docs/outils.md#exporter-en-gedcom), pas encore ouvert dans un autre programme, mais ni import GEDCOM ni affichage graphique de l'arbre.
+- Il y a un [export GEDCOM](docs/outils.md#exporter-en-gedcom), pas encore ouvert dans un autre programme, mais pas d'import GEDCOM.
+- L'[application qui affiche l'arbre](docs/outils.md#voir-larbre) n'a été essayée que dans Edge, sous Windows.
 - Les noms et les actes donnés en exemple sont fictifs.
 
 ## English summary

@@ -33,6 +33,20 @@ test('the fictional family is valid and its documents are generated', (t) => {
   assert.match(run('data.mjs', 'registers', 'fictif').stdout, /1 registre/);
 });
 
+test('data in another format is refused, data without a number is still read', (t) => {
+  const { data, run } = project(t);
+  const sample = fs.readFileSync(data, 'utf8');
+  assert.doesNotMatch(run('data.mjs', 'check').stdout, /Numéro de format/);
+  fs.writeFileSync(data, sample.replace('  "format": 1,\n', ''));
+  const old = run('data.mjs', 'check');
+  assert.equal(old.status, 0);
+  assert.match(old.stdout, /Numéro de format absent/);
+  fs.writeFileSync(data, sample.replace('"format": 1', '"format": 2'));
+  const other = run('data.mjs', 'check');
+  assert.equal(other.status, 1);
+  assert.match(other.stderr, /Format des données 2/);
+});
+
 test('ancestors above a hypothetical filiation are marked as uncertain', (t) => {
   const { root, run, edit } = project(t);
   const result = edit(`const add = (sosa, given, sex) => addPerson({ sosa: [sosa], surname: 'FICTIF', given, sex, nameSources: ['S1'] });
