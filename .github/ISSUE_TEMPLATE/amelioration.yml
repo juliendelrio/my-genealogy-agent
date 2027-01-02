@@ -11,6 +11,7 @@ body:
     attributes:
       label: Partie concernée / Which part
       options:
+        - À choisir / Please choose
         - Méthode / Method
         - Site ou source / Website or source
         - Outil / Tool
@@ -30,6 +31,7 @@ body:
     attributes:
       label: Essayé combien de fois ? / How often did you try it?
       options:
+        - À choisir / Please choose
         - Pas encore essayé, c'est une idée / Not yet, it is an idea
         - Une fois / Once
         - Plusieurs fois / Several times
