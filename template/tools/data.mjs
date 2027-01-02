@@ -377,6 +377,59 @@ function impact(data, id) {
   console.log('\nNon vus : noms écrits dans les remarques, les transcriptions et les textes, documents tenus à la main.');
 }
 
+// Couples whose two members share a known ancestor, with the nearest shared ancestors and the shortest way up on each side.
+// Steps are counted as in the old church dispensations: 2 and 2 for first cousins, 3 and 4 for "du 3e au 4e degré".
+export function relatedCouples(data) {
+  const persons = new Map(data.persons.map((p) => [p.id, p]));
+  const STRENGTH = ['proven', 'testimony', 'hypothesis'];
+  const known = new Map();
+  // Everyone above a person: the links to get there, and the weakest of them. Between two ways of the same length, the stronger one is kept.
+  const above = (id) => {
+    if (known.has(id)) return known.get(id);
+    const all = new Map([[id, { path: [id], levels: [], weakest: 0 }]]);
+    for (let layer = all; layer.size;) {
+      const next = new Map();
+      for (const way of layer.values()) for (const role of ['father', 'mother']) {
+        const link = persons.get(way.path.at(-1))[role];
+        if (!link || !persons.has(link.id) || all.has(link.id)) continue;
+        const weakest = Math.max(way.weakest, STRENGTH.indexOf(link.level));
+        if (!next.has(link.id) || weakest < next.get(link.id).weakest) next.set(link.id, { path: [...way.path, link.id], levels: [...way.levels, link.level], weakest });
+      }
+      for (const [k, v] of next) all.set(k, v);
+      layer = next;
+    }
+    known.set(id, all);
+    return all;
+  };
+  const couples = new Map();
+  const add = (a, b) => {
+    if (!persons.has(a) || !persons.has(b) || a === b) return;
+    if (persons.get(a).sex === 'F' && persons.get(b).sex !== 'F') [a, b] = [b, a];
+    if (!couples.has(`${b} ${a}`)) couples.set(`${a} ${b}`, [a, b]);
+  };
+  for (const p of data.persons) {
+    add(p.father?.id, p.mother?.id);
+    for (const e of p.events || []) if (e.type === 'marriage') add(p.id, e.spouse);
+  }
+  const found = [];
+  for (const [a, b] of couples.values()) {
+    const left = above(a), right = above(b), links = new Map();
+    const shared = new Set([...left.keys()].filter((id) => right.has(id)));
+    for (const id of shared) {
+      const x = left.get(id), y = right.get(id);
+      if (x.path.some((k) => k !== id && shared.has(k)) && y.path.some((k) => k !== id && shared.has(k))) continue; // already related lower down
+      // A father and a mother reached by the same children, with the same certainty, are one link.
+      const key = `${x.path.slice(0, -1)}|${y.path.slice(0, -1)}|${x.weakest}|${y.weakest}`;
+      if (!links.has(key)) links.set(key, { ancestors: [], left: x, right: y, level: 0 });
+      const link = links.get(key);
+      link.ancestors.push(id);
+      link.level = Math.max(link.level, x.weakest, y.weakest);
+    }
+    if (links.size) found.push({ couple: [a, b], links: [...links.values()].map((l) => ({ ...l, level: STRENGTH[l.level] })) });
+  }
+  return found;
+}
+
 const cell = (s) => String(s || '').replace(/\|/g, '\\|').replace(/\s*\n\s*/g, ' ');
 const HEADER = '<!-- Fichier produit par « node tools/data.mjs docs » à partir de donnees.js. Ne pas modifier à la main. -->\n\n';
 
@@ -409,6 +462,24 @@ function docs(data) {
       name, facts(p, ['birth', 'baptism']), facts(p, ['marriage']), facts(p, ['death', 'burial']), facts(p, ['occupation']),
       link ? `${LEVELS[link.level]}, ${link.sources.join(', ')}${against(link.contradictedBy)}${weak.get(n) ? ` ; lignée incertaine depuis ${weak.get(n)}` : ''}` : '',
     ].map(cell).join(' | ')} |\n`;
+  }
+  const related = relatedCouples(data);
+  if (related.length) {
+    const persons = new Map(data.persons.map((p) => [p.id, p]));
+    const sosa = (p) => Math.min(...(p.sosa?.length ? p.sosa : [Infinity]));
+    const name = (id) => {
+      const p = persons.get(id);
+      return `${(p.given || '').split(/[\s,]+/)[0] || '[prénom inconnu]'} ${p.surname || '[nom inconnu]'} (${p.sosa?.length ? p.sosa.join(', ') : id})`;
+    };
+    const way = ({ path: ids, levels }) => ids.slice(1).map((id, i) => `${name(id)}${levels[i] === 'proven' ? '' : ` [${LEVELS[levels[i]]}]`}`).join(' → ');
+    const ordinal = (n) => (n === 1 ? '1er' : `${n}e`);
+    const degree = (x, y) => (x === y ? ordinal(x) : `${ordinal(Math.min(x, y))} au ${ordinal(Math.max(x, y))}`);
+    out += `\n## Couples parents entre eux\n\nCouples dont les deux membres ont un ancêtre commun connu dans l'arbre (${related.length}). Le degré se compte comme dans les dispenses de l'Église : 2e pour des cousins germains.\nLe chemin est le plus court, et le niveau est celui de son maillon le plus faible. Un couple absent d'ici n'a pas de lien **connu** : il peut en avoir un.\n\n`;
+    out += '| Couple | Mariage | Ancêtres communs | Degré | Niveau | Chemin du premier | Chemin du second |\n|---|---|---|---|---|---|---|\n';
+    for (const { couple: [a, b], links } of related.sort((x, y) => sosa(persons.get(x.couple[0])) - sosa(persons.get(y.couple[0])))) {
+      const dates = [...new Set([[a, b], [b, a]].flatMap(([x, y]) => (persons.get(x).events || []).filter((e) => e.type === 'marriage' && e.spouse === y)).map((e) => e.date).filter(Boolean))].join(' / ');
+      for (const l of links) out += `| ${[`${name(a)} et ${name(b)}`, dates, l.ancestors.map(name).join(' et '), degree(l.left.levels.length, l.right.levels.length), LEVELS[l.level], way(l.left), way(l.right)].map(cell).join(' | ')} |\n`;
+    }
   }
   const others = data.persons.filter((p) => !p.sosa?.length);
   if (others.length) {
