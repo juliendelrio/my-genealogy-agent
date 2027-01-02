@@ -81,6 +81,8 @@ To start, copy [`template/`](template/) into a new **private** repository. Never
 
 [Julien Del Rio](https://github.com/juliendelrio), ingénieur IA à Toulouse. Site : [juliendelrio.fr](https://juliendelrio.fr)
 
+L'idée de compter les ancêtres prouvés maillon par maillon (`proof.mjs`) vient d'un [fil d'Alex Kirshenbaum sur X](https://x.com/alexkirsh7/status/2139236779354210397), sans reprise de code. Le classement des actes à chercher a été ajouté ici.
+
 ## Licence
 
 [Apache 2.0](LICENSE)

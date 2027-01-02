@@ -8,6 +8,7 @@ Les scripts sont dans `template/tools/`. Ils n'ont besoin que de Node.js et ont 
 | `node tools/data.mjs docs` | Génère `docs/ancetres.md` et `docs/sources.md` |
 | `node tools/data.mjs registers <texte>` | Liste les registres déjà utilisés |
 | `node tools/data.mjs impact <I… ou S…>` | Liste ce qui est à revoir si une personne ou une source est fausse |
+| `node tools/proof.mjs [nombre]` | Classe les actes à chercher d'abord pour prouver le plus d'ancêtres |
 | `node tools/data.mjs living` | Liste les personnes à traiter comme vivantes, et ce qui les nomme |
 | `node tools/gedcom.mjs [fichier.ged]` | Exporte l'arbre en GEDCOM, sans les personnes vivantes |
 | `node tools/namelist.mjs <liste.csv>` | Compare une liste de noms téléchargée avec l'arbre |
@@ -77,6 +78,19 @@ Ses limites : un prénom déformé n'est pas trouvé, donc lire aussi à la main
 - les récits à relire.
 
 Elle suit les identifiants, pas les noms écrits dans les remarques, les transcriptions et les textes. Un lien « prouvé » qui perd son acte compte comme perdu, même si un témoignage peut encore le soutenir à un niveau plus faible : c'est à vous d'en juger.
+
+## Quel acte chercher d'abord ?
+
+`node tools/proof.mjs` classe les filiations à prouver. Un ancêtre compte comme prouvé si **toutes** les filiations qui mènent à lui depuis le Sosa 1 sont `proven`. L'outil cherche donc l'acte qui rendrait prouvés le plus d'ancêtres. Quand un acte ne suffit pas sans le suivant, il propose la suite d'actes. Il donne 10 étapes, ou le nombre demandé, et ne modifie rien.
+
+**Un arbre aux actes anciens bien lus peut être presque entièrement non prouvé**, parce que quelques filiations récentes tiennent à un témoignage. Commencez par les actes de naissance récents : les personnes vivantes peuvent demander le leur.
+
+Ses limites :
+
+- Il compte des places Sosa : un même ancêtre peut en occuper plusieurs.
+- Le gain suppose que l'acte confirme les parents. S'il les dément, la lignée au-dessus est à revoir.
+- Il ne sait pas si l'acte existe encore ni s'il est accessible.
+- **Sa réponse nomme des personnes vivantes** : ne la partagez pas.
 
 ## Les sources qui contredisent
 
@@ -151,4 +165,4 @@ Ses limites :
 
 ## Tests
 
-Depuis la racine de ce dépôt : `node --test tests/tools.test.mjs tests/booklet.test.mjs tests/gedcom.test.mjs tests/namelist.test.mjs`. Ils utilisent la famille fictive, dans un dossier temporaire.
+Depuis la racine de ce dépôt : `node --test tests/tools.test.mjs tests/booklet.test.mjs tests/gedcom.test.mjs tests/namelist.test.mjs tests/proof.test.mjs`. Ils utilisent la famille fictive, dans un dossier temporaire.
