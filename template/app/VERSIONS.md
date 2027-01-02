@@ -7,6 +7,10 @@ Le numéro s'affiche en bas du menu de `Arbre.html`. La plus récente est en hau
 
 Pour reprendre une version, copiez seulement `Arbre.html` et `app/fond-de-carte.js`, pris au même tag (`app-v1.0` pour la version 1.0). Tout autre fichier à copier est indiqué dans la version.
 
+## 1.1 (2027-01-02)
+
+- Chiffres : la catégorie « Métiers d'aujourd'hui » reconnaît plus de métiers.
+
 ## 1.0 (2027-01-02)
 
 Première version publiée. Format des données : 1.

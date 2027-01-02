@@ -308,7 +308,7 @@ if (!F) {
 }
 $('#demo').hidden = !window.DEMO;
 // Version of this page, described in app/VERSIONS.md. Its first number is the one of the data format.
-const VERSION = '1.0';
+const VERSION = '1.1';
 // Version of the data format this page reads. Raise it, here and in tools/data.mjs, when older data would be shown wrongly.
 // Data without a number predates it and is read as format 1.
 const FORMAT = 1, dataFormat = F.format ?? 1;
@@ -1011,7 +1011,7 @@ const JOBS = [
   ['Domestiques', /domestique/i],
   ['Maçons', /maçon/i],
   ['Bergers et gardes', /berger|garde de/i],
-  ['Métiers d\'aujourd\'hui', /informati|ingénieur|technicien|secrétaire|commercial/i],
+  ['Métiers d\'aujourd\'hui', /informati|numérique|logiciel|ingénieur|technicien|architecte|secrétaire|accueil|comptable|commercial|vendeu|artisan|infirmi|enseignant/i],
 ];
 const TRADES = ['sabotier', 'charron', 'menuisier', 'aubergiste', 'vigneron', 'tisserand', 'boulanger', 'cordier', 'cordonnier', 'maçon', 'berger', 'charretier', 'boucher'];
 const GLOSSARY = [
