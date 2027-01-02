@@ -55,6 +55,21 @@ Cherchez ceux des frères et sœurs : ils nomment en principe les mêmes parents
 
 Si cela ne suffit pas, cherchez un contrat de mariage ou un partage chez le notaire (voir [Archives notariales](notaires.md)).
 
+#### Si l'époux était veuf, ou l'épouse veuve
+
+Un remariage nomme souvent le conjoint décédé, mais pas les parents. Cherchez alors le **mariage précédent** : il peut les nommer.
+
+1. Relever dans le remariage le nom du conjoint décédé, le métier et la paroisse.
+2. Chercher ce premier mariage dans les tables. Elles sont souvent classées au nom du mari : pour une veuve, regarder au nom de son **premier mari**.
+3. S'il y a eu plusieurs veuvages, remonter un mariage à la fois, jusqu'à celui qui nomme les parents.
+4. Vérifier chaque maillon : le conjoint décédé doit porter le même nom dans les deux actes. Comparer aussi la paroisse, le métier et l'âge, et noter les écarts.
+
+Exemple inventé : Paul MODÈLE épouse Louise EXEMPLE, « veuve d'Henri FICTIF ». Le mariage FICTIF x EXEMPLE, quelques années plus tôt, nomme les parents de Louise.
+
+Attention : les parents trouvés sont ceux de la personne remariée, pas ceux du conjoint décédé, qui n'est pas forcément un ancêtre.
+
+Essayé quatre fois, autour d'une même ville, au XVIIIe siècle : trois réussites et un premier mariage resté introuvable.
+
 ### Les dispenses de parenté
 
 Un mariage ancien peut mentionner une dispense, parce que les époux étaient parents. Comparez-la aux [couples parents entre eux](outils.md#les-couples-parents-entre-eux) que l'outil trouve dans l'arbre :
