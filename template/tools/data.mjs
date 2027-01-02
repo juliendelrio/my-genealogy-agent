@@ -15,9 +15,9 @@ const TYPES = {
 const DATE = /^[~<>]?\d{4}(-\d{2}(-\d{2})?)?$/;
 
 // Lower case without accents, to compare texts.
-const plain = (value) => String(value || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+export const plain = (value) => String(value || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
-function load() {
+export function load() {
   const context = { window: {} };
   vm.runInNewContext(fs.readFileSync(dataFile, 'utf8'), context);
   return context.window.FAMILY;
@@ -211,7 +211,7 @@ function plausibility(data) {
 // A hypothetical date cannot make someone dead: it only counts when it is later than an established birth.
 // An unknown birth is bounded by the person's own events, the children (12 years older) and the parents (100 years at most).
 const LIVING_SPAN = 110;
-function presumedLiving(data, year = new Date().getFullYear()) {
+export function presumedLiving(data, year = new Date().getFullYear()) {
   const isBirth = (e) => ['birth', 'baptism'].includes(e.type);
   const established = (e) => e.date && e.level !== 'hypothesis';
   const latest = new Map(data.persons.map((p) => {
@@ -240,6 +240,19 @@ function presumedLiving(data, year = new Date().getFullYear()) {
   return data.persons.filter((p) => p.living === true || (!dead(p) && !(year - latest.get(p.id) > LIVING_SPAN)));
 }
 
+// Patterns that find the full name of each person in a text prepared by words().
+// "|" stops a name at the end of a sentence or field, and at "et": "Jean et Paul" is not Jean PAUL.
+export const words = (value) => plain(value).replace(/[".;:()[\]]|\bet\b/g, ' | ').replace(/[^\p{L}\p{N}|]+/gu, ' ').trim();
+export function namePatterns(people) {
+  // "MODÈLE (dit EXEMPLE)" gives two names to look for.
+  const parts = (value) => words(value).split(/\||\b(?:dite?|alias)\b/).map((s) => s.trim()).filter(Boolean);
+  return new Map(people.map((p) => {
+    const [given] = parts(String(p.given || '').split(/[\s,]+/).find(Boolean));
+    const names = given ? [p.surname, ...(p.variants || [])].flatMap(parts) : [];
+    return [p.id, names.map((n) => new RegExp(`(^| )(${given} ([^| ]+ ){0,3}${n}|${n} ([^| ]+ ){0,3}${given})( |$)`))];
+  }));
+}
+
 // Lists what to look at before sharing anything: who counts as living, and which other records name them.
 // It finds the first given name next to the surname or a variant, and links by id. Nicknames, pictures and names alone are not seen.
 function living(data) {
@@ -249,15 +262,7 @@ function living(data) {
   const unmarked = people.filter((p) => p.living !== true);
   console.log(`${people.length} personne(s) à traiter comme vivante(s), dont ${unmarked.length} non marquée(s)`);
   for (const p of unmarked) console.log(`- ${label(p)}`);
-  // "|" stops a name at the end of a sentence or field, and at "et": "Jean et Paul" is not Jean PAUL.
-  const words = (value) => plain(value).replace(/[".;:()[\]]|\bet\b/g, ' | ').replace(/[^\p{L}\p{N}|]+/gu, ' ').trim();
-  // "MODÈLE (dit EXEMPLE)" gives two names to look for.
-  const parts = (value) => words(value).split(/\||\b(?:dite?|alias)\b/).map((s) => s.trim()).filter(Boolean);
-  const patterns = new Map(people.map((p) => {
-    const [given] = parts(String(p.given || '').split(/[\s,]+/).find(Boolean));
-    const names = given ? [p.surname, ...(p.variants || [])].flatMap(parts) : [];
-    return [p.id, names.map((n) => new RegExp(`(^| )(${given} ([^| ]+ ){0,3}${n}|${n} ([^| ]+ ){0,3}${given})( |$)`))];
-  }));
+  const patterns = namePatterns(people);
   const named = (item) => {
     const raw = JSON.stringify(item), text = words(raw.replace(/\\[nrt]/g, ' '));
     return people.filter((p) => raw.includes(`"${p.id}"`) || patterns.get(p.id).some((re) => re.test(text))).map((p) => p.id);
@@ -433,8 +438,10 @@ function registers(data, text = '') {
   console.log(`${rows.size} registre(s)`);
 }
 
-const command = process.argv[2];
-if (command === 'backup') backup();
+// Imported by another tool: the functions only, no command.
+const command = process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url)) ? process.argv[2] : null;
+if (command === null);
+else if (command === 'backup') backup();
 else if (command === 'registers') registers(load(), process.argv.slice(3).join(' '));
 else if (command === 'living') living(load());
 else if (command === 'impact') impact(load(), process.argv[3]);

@@ -37,7 +37,7 @@ Un agent lit vite, cherche longtemps et tient bien ses notes. Il produit aussi, 
 
 - La méthode vient d'un seul projet, surtout sur des sources françaises. Un second projet a complété les fiches de sites. Ce n'est pas une norme généalogique.
 - Aucun paléographe n'a contrôlé les lectures faites avec elle.
-- Il n'y a ni import ni export GEDCOM, ni affichage graphique de l'arbre.
+- Il y a un [export GEDCOM](docs/outils.md#exporter-en-gedcom), pas encore ouvert dans un autre programme, mais ni import GEDCOM ni affichage graphique de l'arbre.
 - Les noms et les actes donnés en exemple sont fictifs.
 
 ## Inspirations
@@ -53,6 +53,8 @@ La page [Raconter](docs/raconter.md) s'inspire d'un [prompt partagé sur X par m
 La commande `impact` répond à une question de starl3xx, posée sous un [post de Roger Pierson](https://x.com/AegisSailor/status/2139091680879948026). Son projet [Genealogy Research Data Standard](https://github.com/AegisSailor/genealogy-research-data-standard) (en anglais, licence MIT, brouillon) a inspiré la note des sources qui contredisent un fait et la distinction entre lecture et identité. Nous n'avons pas adopté son format.
 
 Trois idées du livre qui raconte viennent d'un [post de Cryptinf sur X](https://x.com/Cryptinf/status/2139024947326464378) : ouvrir un chapitre par un acte, vérifier le contexte et écrire ce qu'on ne sait pas.
+
+L'idée de l'export GEDCOM vient du projet [Storigin](https://github.com/etienne0101/storigin) (licence Apache 2.0), sans reprise de code.
 
 ## Licence
 
