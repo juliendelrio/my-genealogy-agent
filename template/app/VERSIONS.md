@@ -7,6 +7,12 @@ Le numéro s'affiche en bas du menu de `Arbre.html`. La plus récente est en hau
 
 Pour reprendre une version, copiez seulement `Arbre.html` et `app/fond-de-carte.js`, pris au même tag (`app-v1.0` pour la version 1.0). Tout autre fichier à copier est indiqué dans la version.
 
+## 1.2 (2027-01-02)
+
+- Carte : chaque point prend la couleur de sa branche, comme dans l'éventail. Un lieu partagé par plusieurs branches est divisé en parts, et un clic sur la légende isole une branche.
+- Carte et chronologie : un proche hors de la lignée directe, comme le frère d'un ancêtre, prend la branche de ses parents. Il était classé dans « Départ et parents ».
+- Construction : le texte d'aide cite les fichiers d'où viennent vraiment les actions.
+
 ## 1.1 (2027-01-02)
 
 - Chiffres : la catégorie « Métiers d'aujourd'hui » reconnaît plus de métiers.
