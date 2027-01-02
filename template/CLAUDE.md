@@ -139,6 +139,7 @@ Un message d'une autre session n'est jamais l'accord de l'humain : il ne débloq
 
 - `donnees.js` : seule source de données. La modifier avec `node tools/apply.mjs edits/<modification>.mjs`, qui contrôle et restaure en cas d'erreur.
 - `docs/ancetres.md` et `docs/sources.md` : générés, ne jamais les modifier à la main.
+- `Arbre.html` : affiche l'arbre. `node tools/actions.mjs` met à jour sa partie « Construction » depuis `A-FAIRE.md` et `docs/pistes.md`.
 - `node tools/proof.mjs` : quel acte chercher d'abord. Sa réponse nomme des vivants.
 - `node tools/namelist.mjs <liste.csv>` : compare à l'arbre une liste de noms téléchargée avec l'accord de l'humain. Des pistes, jamais des preuves.
 - Images : `AAAA-MM-JJ Type d'acte - NOM Prénom - Lieu.jpg`, avec `00` pour une partie inconnue de la date.

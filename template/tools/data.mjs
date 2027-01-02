@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
+import { upToDate, write as writeActions } from './actions.mjs';
 
 const root = process.env.GENEALOGY_ROOT || path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dataFile = path.join(root, 'donnees.js');
@@ -121,7 +122,7 @@ function check(data) {
       if (!persons.has(id)) errors.push(`${where} : personne ${id} inconnue`);
       else if (persons.get(id).living) errors.push(`${where} : ${id} est une personne vivante`);
     }
-    if (h.image && !/\.(jpe?g|png|gif|webp)$/i.test(sources.get(h.image)?.file || '')) errors.push(`${where} : la source ${h.image} n'a pas d'image`);
+    if (h.image && !/\.(jpe?g|png|gif|webp|svg)$/i.test(sources.get(h.image)?.file || '')) errors.push(`${where} : la source ${h.image} n'a pas d'image`);
     claim(where, h.level, [...h.text.matchAll(/\[(S\d+)\]/g)].map((x) => x[1]));
   });
   return errors;
@@ -452,11 +453,14 @@ else if (command === 'check' || command === 'docs') {
     console.error(`${errors.length} problème(s) :\n- ${errors.join('\n- ')}`);
     process.exit(1);
   }
-  if (command === 'docs') docs(data);
-  else {
+  if (command === 'docs') {
+    docs(data);
+    writeActions(root);
+  } else {
     console.log(`Données cohérentes : ${data.persons.length} personne(s), ${data.sources.length} source(s)`);
     const warnings = plausibility(data);
     if (warnings.length) console.log(`${warnings.length} point(s) à vérifier (vraisemblance) :\n- ${warnings.join('\n- ')}`);
+    if (!upToDate(root)) console.log('Partie « Construction » de Arbre.html en retard sur les fichiers : node tools/actions.mjs');
   }
 } else {
   console.error('Usage : node tools/data.mjs backup | check | docs | living | registers [texte] | impact <identifiant>');

@@ -1,5 +1,6 @@
 # Real family data must never land in this public repository.
 donnees.js
+actions.js
 sauvegardes/
 *.ged
 *.gedcom
