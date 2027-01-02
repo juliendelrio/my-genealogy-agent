@@ -1,8 +1,10 @@
 # my-genealogy-agent
 
-My tools and learnings for genealogy research with AI agents. *(Documentation in French.)*
+**Faire sa généalogie avec un agent IA, sans le laisser inventer des ancêtres.**
 
-Une méthode pour faire sa généalogie avec un agent IA comme Claude Code, sans laisser l'agent inventer des ancêtres. Ce dépôt contient la méthode, les erreurs qui l'ont construite et un modèle de projet à copier.
+🇬🇧 *[English summary below](#english-summary). The documentation is in French.*
+
+Une méthode pour faire sa généalogie avec un agent IA comme Claude Code. Ce dépôt contient la méthode, les erreurs qui l'ont construite et un modèle de projet à copier.
 
 > [!WARNING]
 > **Votre dépôt de travail doit rester privé.** Il contiendra des données sur votre famille, y compris des personnes vivantes. Copiez le dossier `template/` dans un nouveau dépôt privé ; ne travaillez pas dans un fork public. Voir [Vie privée](docs/vie-privee.md).
@@ -16,7 +18,13 @@ Un agent lit vite, cherche longtemps et tient bien ses notes. Il produit aussi, 
 3. **Les recherches vides sont notées**, pour ne pas les refaire.
 4. **L'humain garde la main** sur les connexions, les conditions d'utilisation, les courriers, les sujets délicats et toute publication.
 
-## Par où commencer
+## En bref
+
+1. Créez un dépôt **privé** et copiez-y le contenu de [`template/`](template/).
+2. Suivez [Démarrer](docs/demarrer.md) pour mener une première session.
+3. Rien à installer pour un simple essai : collez la [version courte](docs/version-courte.md) dans votre assistant IA.
+
+## Documentation
 
 | Document | Contenu |
 |---|---|
@@ -55,6 +63,23 @@ La commande `impact` répond à une question de starl3xx, posée sous un [post d
 Trois idées du livre qui raconte viennent d'un [post de Cryptinf sur X](https://x.com/Cryptinf/status/2139024947326464378) : ouvrir un chapitre par un acte, vérifier le contexte et écrire ce qu'on ne sait pas.
 
 L'idée de l'export GEDCOM vient du projet [Storigin](https://github.com/etienne0101/storigin) (licence Apache 2.0), sans reprise de code.
+
+## English summary
+
+**Genealogy research with an AI agent, without letting it make up ancestors.**
+
+An agent reads fast, searches for hours and keeps good notes. It will also state a false but plausible family link with the same confidence. This repository shares a method, the mistakes that shaped it and a project template for agents such as Claude Code. It rests on four principles:
+
+1. **Every claim carries its evidence**: each name, date or family link has its own level (proven, testimony, hypothesis) and its sources.
+2. **A script checks the rules that matter**, because written instructions get forgotten.
+3. **Empty searches are logged**, so they are not repeated.
+4. **The human stays in charge** of logins, terms of use, letters, sensitive topics and anything published.
+
+To start, copy [`template/`](template/) into a new **private** repository. Never work in a public fork: your data will include living people. The method was mostly tested on French records, and the documentation is in French.
+
+## Auteur
+
+[Julien Del Rio](https://github.com/juliendelrio), ingénieur IA à Toulouse. Site : [juliendelrio.fr](https://juliendelrio.fr)
 
 ## Licence
 
