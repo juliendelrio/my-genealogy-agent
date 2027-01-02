@@ -36,6 +36,7 @@ header nav h2 { margin: 18px 0 4px; padding: 0 12px; font: 600 13px/1.4 var(--bo
 header nav button { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; width: 100%; padding: 6px 12px; border: 0; border-radius: 6px; background: none; text-align: left; }
 header nav button:hover { background: var(--page); }
 header nav button[aria-current] { background: var(--accent); color: var(--surface); font-weight: 600; }
+header nav .version { margin: 18px 0 12px; padding: 0 12px; font-size: 13px; color: var(--ink-2); }
 header nav small { font-weight: 400; font-variant-numeric: tabular-nums; opacity: .8; }
 @media screen and (min-width: 901px) {
   body { display: grid; grid-template: minmax(0, 1fr) / 232px minmax(0, 1fr); }
@@ -306,6 +307,8 @@ if (!F) {
   throw new Error('donnees.js missing or invalid');
 }
 $('#demo').hidden = !window.DEMO;
+// Version of this page, described in app/VERSIONS.md. Its first number is the one of the data format.
+const VERSION = '1.0';
 // Version of the data format this page reads. Raise it, here and in tools/data.mjs, when older data would be shown wrongly.
 // Data without a number predates it and is read as format 1.
 const FORMAT = 1, dataFormat = F.format ?? 1;
@@ -1219,7 +1222,7 @@ const PARTS = [
   ...(TODO ? [['Construction', [['todo', 'Tout'], ['todo/mine', 'Actions'], ['todo/family', 'Questions'], ['todo/request', 'Demandes'], ['todo/search', 'Recherches'], ['todo/notes', 'Notes']]]] : []),
 ];
 const todoCount = (view) => { const type = view.split('/')[1]; return !view.startsWith('todo') || type === 'notes' ? '' : `<small>${TODO.items.filter((a) => !type || a.type === type).length}</small>`; };
-$('#menu').innerHTML = PARTS.map(([name, views]) => `<h2>${name}</h2>${views.map(([view, label]) => `<button data-view="${view}"><span>${label}</span>${todoCount(view)}</button>`).join('')}`).join('');
+$('#menu').innerHTML = PARTS.map(([name, views]) => `<h2>${name}</h2>${views.map(([view, label]) => `<button data-view="${view}"><span>${label}</span>${todoCount(view)}</button>`).join('')}`).join('') + `<p class="version">Version ${VERSION}</p>`;
 function showMenu(view) {
   for (const b of $('#menu').querySelectorAll('button')) {
     if (b.dataset.view !== view) { b.removeAttribute('aria-current'); continue; }
