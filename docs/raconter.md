@@ -13,6 +13,13 @@ Dans le modèle, le skill `raconter` suit ces étapes, en [session courte ou lon
 3. **Faire l'inventaire** : les personnes et leurs liens, le niveau de preuve de chaque fait, les images vraiment lisibles. L'agent propose ensuite un plan, que vous validez avant qu'il écrive.
 4. **Choisir une seule histoire**, avec peu de personnages. Partir d'un acte qui pose une question, remonter dans le temps, puis revenir à cet acte à la fin.
 
+### Trouver un sujet
+
+- **Regarder les statistiques de l'arbre** : jour des mariages, prénoms qui reviennent. Un essai a donné un récit. Dire sur combien d'actes porte le calcul, et qu'il décrit l'arbre, pas toute l'époque. Avant la Révolution, un mariage un vendredi, en carême ou pendant l'avent est rare : revoir la date dans l'acte, sans corriger d'office. L'acte peut mentionner une dispense, et la date est alors juste. (Contrôle proposé : il n'a pas encore révélé d'erreur.)
+- **Croiser les dates de l'arbre avec les événements connus** (essayé avec un script jetable, absent des outils du modèle). Un script liste les ancêtres présents au bon endroit au bon moment, et ceux qui n'ont pas encore de récit. Ne garder que les dates exactes. Être là ne prouve pas avoir participé.
+
+Pour le contexte, voir [Éclairer la vie d'un ancêtre](sources.md#éclairer-la-vie-dun-ancêtre).
+
 ## Le tableau de contrôle
 
 Avant toute mise en forme, l'agent remplit une ligne par phrase, et vous la vérifiez :
@@ -28,6 +35,8 @@ Une phrase sans source est retirée. Une phrase sur un ancêtre situé au-dessus
 Reprendre dans le tableau les identifiants des sources (`S1`, `S2`). Quand une source ou un niveau de preuve change, l'agent cherche cet identifiant et signale les phrases à revoir.
 
 À la fin, l'agent donne aussi la **liste des « probablement »** : chaque hypothèse du récit, et ce sur quoi elle repose. Ce sont les passages à relire en premier.
+
+**Contrôle automatique** (essayé avec un script jetable, absent des outils du modèle) : un script vérifie que chaque nombre et chaque nom du récit se trouve dans les sources citées. Il peut repérer un oubli ou une faute de frappe, mais pas un nom juste attribué à la mauvaise personne. La relecture reste nécessaire.
 
 ## Pendant l'écriture
 
