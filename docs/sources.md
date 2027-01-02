@@ -28,6 +28,8 @@ Il ne couvre jamais :
 | Fichier des décès INSEE, via matchID | Décès depuis 1970 | API publique, accès anonyme limité. Une piste, pas une preuve |
 | FamilySearch | Registres numérisés et index | Compte gratuit. Conditions qui limitent les logiciels : voir l'exemple ci-dessus. Index parfois faux : ouvrir l'image. Certains boutons écrivent dans l'arbre public : ne pas y toucher |
 | Mémoire des hommes | Morts pour la France, journaux d'unités | Un soldat revenu vivant n'a pas de fiche de mort pour la France |
+| [Grand Mémorial](https://www.culture.gouv.fr/rechercher-une-publication-du-ministere-de-la-culture/bases-de-donnees/grand-memorial) | Matricules militaires de plusieurs départements à la fois, classes 1887 à 1921 | Sans connexion. Premier essai, sur très peu de cas : des soldats déjà connus ont été retrouvés, avec la bonne cote. Un soldat revenu vivant peut y figurer. Un mort pour la France peut avoir deux fiches, Armée et département. Certaines bases départementales sont très petites : une absence ne prouve rien |
+| Socface, sur FranceArchives | Recensements de 1836 à 1936, par nom | Utile quand la commune est inconnue. Lecture automatique, avec des pièges : voir [Chercher dans Socface](#chercher-dans-socface) |
 | RetroNews | Presse ancienne | Recherche simple gratuite, filtres payants. Requêtes courtes : deux mots en général, ou un nom complet entre guillemets, avec ses variantes. Certains quotidiens ont une rubrique d'état civil qui donne les décès du jour avec l'âge. Lire l'image, pas le texte automatique |
 | Gallica | Livres, annuaires, presse | Peu pratiqué. **Refuse les requêtes automatiques hors navigateur** (constaté fin décembre 2026) |
 | Archives nationales | Instruments de recherche, notaires de Paris | Certaines copies sont payantes. Les minutes de notaires cherchées n'avaient qu'une notice en ligne. Une notice peut se tromper : l'une donnait un mauvais prénom au père de la mariée. Lire l'acte |
@@ -76,6 +78,41 @@ Si une collection où vous n'aviez rien trouvé y figure, refaites la recherche.
 - **Chercher le patron.** Quand un recensement donne l'employeur, chercher son nom avec la commune, décennie par décennie, puis avec « grève » ou « incendie ».
 - **Un résultat vide ne prouve rien.** La couverture est inégale selon les départements, et plusieurs recherches avec une petite commune n'ont rien donné.
 
+## Chercher dans Socface
+
+Socface est un index des recensements de 1836 à 1936, lu par une machine et ouvert dans la [base de noms de FranceArchives](https://francearchives.gouv.fr/basedenoms). **Premier essai le 2 janvier 2027**, sur une quinzaine de foyers déjà lus sur l'image. C'est trop peu pour donner un taux d'erreur.
+
+**Ce qui a été constaté**
+
+- La plupart des foyers sortent avec la bonne orthographe du nom, souvent en partie seulement. Quelques-uns sont restés introuvables, même quand l'image est bien lisible.
+- La page indiquée était juste dans tous les cas vérifiés. Le suffixe `-1` ou `-2` désigne la page de gauche ou de droite.
+- Le ménage est complet dans la plupart des notices ouvertes, parfois avec un voisin en trop.
+
+**Chercher**
+
+- Le lieu accepte une commune, un département entier, ou rien.
+- Saisir le début du nom suivi de `*` : dans un essai, tout le foyer est sorti, contre une partie seulement avec le nom exact. Le joker `?` au milieu n'a rien donné.
+- Nom introuvable : essayer le prénom, la commune et l'année.
+- Ouvrir un membre du foyer montre les autres, même si leur nom est mal lu.
+- Regarder le nombre total de résultats : il y en a 100 par page.
+- Le lien mène au site des archives, pas à l'image. Y refaire la recherche avec la commune, l'année, la cote et la page.
+
+**Pièges**
+
+- Le nom de famille peut changer d'une ligne à l'autre dans un même foyer. En haut de page, le nom de la commune peut remplacer celui d'une personne.
+- La nationalité indiquée peut être fausse. Ne pas s'y fier.
+- Les prénoms et les lieux de naissance sont souvent déformés. Les années de naissance comparées étaient justes.
+- À Paris, l'« âge » d'une notice semblait être l'année de naissance à deux chiffres. Pas vérifié sur l'image.
+
+**Ce qu'on peut en conclure**
+
+- Une notice est une piste : ouvrir l'image du recensement avant d'enregistrer quoi que ce soit.
+- Une absence ne prouve rien : le nom a pu être mal lu, ou le département manquer. D'après le site, il n'y avait rien pour la Corse, le Maine-et-Loire, la Manche et les Pyrénées-Atlantiques. L'Indre-et-Loire, le Jura, la Loire-Atlantique et le Nord étaient attendus début 2027, et Paris n'avait que 1926, 1931 et 1936.
+- Un lien avec le chef de ménage n'est pas une filiation prouvée : un « fils » peut être celui d'un seul des deux époux.
+- Les recensements les plus récents nomment des personnes peut-être vivantes : voir [Vie privée](vie-privee.md).
+
+**Accès** : sans connexion. Les mentions légales et l'aide, lues le 2 janvier 2027, ne parlent pas de limite pour les outils automatiques : ce silence ne vaut pas autorisation. Le site est lent et renvoie parfois des erreurs : une requête à la fois, avec une pause.
+
 ## Éclairer la vie d'un ancêtre
 
 Ces pistes ont servi dans le projet d'origine, certaines une seule fois. Elles éclairent surtout un lieu et une époque : **ce qui est vrai du village ne l'est pas forcément de l'ancêtre.**
@@ -105,6 +142,30 @@ Certaines listes se téléchargent en entier. L'agent les compare à l'arbre sur
 - [Dossiers nominatifs du fichier central de la Sûreté nationale (1870-1940)](https://www.data.gouv.fr/datasets/dossiers-nominatifs-du-fichier-central-de-la-surete-nationale-1870-1940) : plus de 600 000 dossiers, sans naissance ni lieu, donc beaucoup d'homonymes. Un dossier de police est un sujet délicat : l'agent vous demande avant de l'écrire.
 
 L'agent vous demande avant de télécharger, et garde les fichiers hors du dépôt.
+
+## Pistes pas encore essayées
+
+**Repérées en ligne le 2 janvier 2027, jamais utilisées dans un projet.** Ce qui suit vient de pages qui les présentent, pas de l'usage. Les conditions d'utilisation n'ont pas été lues : l'agent commence par là. Après un vrai essai, déplacer la source dans la section qui convient, avec ce qui a été constaté.
+
+### À essayer en premier
+
+| Source | Utile pour | À savoir |
+|---|---|---|
+| [Tables des successions et absences](https://www.filae.com/recherche-genealogique/tables-successions-absences-271.html), série Q des archives départementales | Un décès introuvable : date, lieu, âge, conjoint, domicile. Elles peuvent mener à la déclaration de succession, donc aux héritiers | Classées par bureau d'enregistrement, pas par commune. Mise en ligne variable selon le département. Voir aussi [Archives notariales](notaires.md#si-le-notaire-ou-la-date-sont-inconnus) |
+
+### Selon la famille
+
+| Source | Quand y penser | À savoir |
+|---|---|---|
+| [Dossiers de naturalisation](https://www.rfgenealogie.com/dossiers/naturalisation-la-recherche-du-dossier-de-a-a-z), Archives nationales | Ancêtre immigré | Trouver le décret, puis le numéro du dossier, puis la cote. Dossiers communicables en général 50 ans après leur clôture, d'après une [fiche des archives de l'Isère](https://archives.isere.fr/sites/isere-archives-fr/files/inline-files/fiche_naturalisation_2.pdf) |
+| [Léonore](https://www.culture.gouv.fr/rechercher-une-publication-du-ministere-de-la-culture/bases-de-donnees/leonore-l-index-des-titulaires-de-l-ordre-de-la-legion-d-honneur) | Ancêtre décoré de la Légion d'honneur, mort avant 1977 | Des dossiers ont été perdus : une absence ne prouve rien |
+| [Prisonniers de 1914-1918](https://grandeguerre.icrc.org), Croix-Rouge | Soldat capturé ou porté disparu | Une fiche d'index peut renvoyer à d'autres documents |
+| [Arolsen Archives](https://arolsen-archives.org/en/search-explore) | Déporté ou travailleur forcé | Une partie seulement du fonds est en ligne ; une demande écrite va plus loin. Sujet délicat : l'agent demande avant d'écrire |
+| [Archives nationales d'outre-mer](https://www.culture.gouv.fr/rechercher-une-publication-du-ministere-de-la-culture/repertoire-des-informations-publiques/Archives/archives-nationales-d-outre-mer-anom) | Algérie, autres colonies, bagne | Pour l'état civil « européen » d'Algérie, recherche par nom de 1830 à 1904 seulement, d'après [Geneawiki](https://fr.geneawiki.com/wiki/ANOM_-_Alg%C3%A9rie) |
+| [GeneaBank](https://fr.geneawiki.com/wiki/GeneaBank) et cercles locaux | Registre difficile à lire ou sans index | Relevés de bénévoles, à vérifier sur l'acte. L'accès complet passe par une association, avec un système de points |
+| [Open Archives](https://www.openarchieven.nl/?lang=en) | Ancêtres néerlandais ou belges | Index fourni par des services d'archives et des associations. **A refusé une requête automatique hors navigateur** |
+
+Les arbres en ligne (WikiTree, Geni, WeRelate, Rodovid) sont des pistes, comme ceux de Geneanet : remonter toujours à l'acte.
 
 ## Hors de France
 
