@@ -97,6 +97,15 @@ Lire les conditions de chaque base avant d'y faire travailler l'agent : ces phot
 
 Certaines bases recensent des personnes décorées, victimes ou poursuivies, avec leur commune. Lisez la liste entière du village, puis croisez-la avec **les témoins de vos actes**, pas seulement avec vos ancêtres : dans notre essai, seul un témoin a été retrouvé. Un même nom dans le même village reste une hypothèse. Si le sujet est délicat, l'agent vous demande avant de l'écrire.
 
+## Listes nominatives à télécharger
+
+Certaines listes se téléchargent en entier. L'agent les compare à l'arbre sur votre ordinateur, avec [`namelist.mjs`](outils.md#comparer-une-liste-de-noms), sans rien envoyer. Deux ont été essayées, sous Licence Ouverte 2.0 :
+
+- [Moulins et meuniers en 1801](https://www.data.gouv.fr/datasets/moulins-et-meuniers-en-1801) : environ 5 000 lignes, avec la commune, pour des départements autour de Paris.
+- [Dossiers nominatifs du fichier central de la Sûreté nationale (1870-1940)](https://www.data.gouv.fr/datasets/dossiers-nominatifs-du-fichier-central-de-la-surete-nationale-1870-1940) : plus de 600 000 dossiers, sans naissance ni lieu, donc beaucoup d'homonymes. Un dossier de police est un sujet délicat : l'agent vous demande avant de l'écrire.
+
+L'agent vous demande avant de télécharger, et garde les fichiers hors du dépôt.
+
 ## Hors de France
 
 Pour la Pologne, voir la [fiche dédiée](pologne.md), tirée de l'usage.
