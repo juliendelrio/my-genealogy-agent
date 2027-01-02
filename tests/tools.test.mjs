@@ -271,3 +271,16 @@ test('the blind review list hides names', (t) => {
   assert.match(result.stdout, /A01 : Acte de naissance, 1850, Villefictive/);
   assert.doesNotMatch(result.stdout, /MODÈLE/);
 });
+
+test('the edit examples of the documentation work on the fictional family', (t) => {
+  const doc = fs.readFileSync(path.join(template, '..', 'docs', 'outils.md'), 'utf8').replaceAll('\r\n', '\n');
+  const examples = [...doc.matchAll(/```js\n(export default [^]*?)```/g)].map((m) => m[1]);
+  assert.equal(examples.length, 2);
+  for (const example of examples) {
+    const { root, run } = project(t);
+    const file = path.join(root, 'example.mjs');
+    fs.writeFileSync(file, example);
+    const result = run('apply.mjs', file);
+    assert.equal(result.status, 0, result.stderr);
+  }
+});
