@@ -28,7 +28,7 @@ Il ne couvre jamais :
 | Fichier des décès INSEE, via matchID | Décès depuis 1970 | API publique, accès anonyme limité. Une piste, pas une preuve |
 | FamilySearch | Registres numérisés et index | Compte gratuit. Conditions qui limitent les logiciels : voir l'exemple ci-dessus. Index parfois faux : ouvrir l'image. Certains boutons écrivent dans l'arbre public : ne pas y toucher |
 | Mémoire des hommes | Morts pour la France, journaux d'unités | Un soldat revenu vivant n'a pas de fiche de mort pour la France |
-| [Grand Mémorial](https://donnees.culture.gouv.fr/) | Matricules militaires de plusieurs départements à la fois, classes 1887 à 1921 environ | Sans connexion. Premier essai : deux soldats connus sur deux trouvés, dont un revenu vivant, avec la bonne cote. Un mort pour la France peut avoir deux fiches, Armée et département. Certaines bases départementales sont très petites : une absence ne prouve rien |
+| [Grand Mémorial](https://www.culture.gouv.fr/rechercher-une-publication-du-ministere-de-la-culture/bases-de-donnees/grand-memorial) | Matricules militaires de plusieurs départements à la fois, classes 1887 à 1921 | Sans connexion. Premier essai, sur très peu de cas : des soldats déjà connus ont été retrouvés, avec la bonne cote. Un soldat revenu vivant peut y figurer. Un mort pour la France peut avoir deux fiches, Armée et département. Certaines bases départementales sont très petites : une absence ne prouve rien |
 | Socface, sur FranceArchives | Recensements de 1836 à 1936, par nom | Utile quand la commune est inconnue. Lecture automatique, avec des pièges : voir [Chercher dans Socface](#chercher-dans-socface) |
 | RetroNews | Presse ancienne | Recherche simple gratuite, filtres payants. Requêtes courtes : deux mots en général, ou un nom complet entre guillemets, avec ses variantes. Certains quotidiens ont une rubrique d'état civil qui donne les décès du jour avec l'âge. Lire l'image, pas le texte automatique |
 | Gallica | Livres, annuaires, presse | Peu pratiqué. **Refuse les requêtes automatiques hors navigateur** (constaté fin décembre 2026) |
@@ -80,18 +80,18 @@ Si une collection où vous n'aviez rien trouvé y figure, refaites la recherche.
 
 ## Chercher dans Socface
 
-Socface est un index des recensements de 1836 à 1936, lu par une machine et ouvert dans la [base de noms de FranceArchives](https://francearchives.gouv.fr/basedenoms). **Premier essai le 2 janvier 2027** : 14 foyers déjà lus sur l'image, dans 3 départements. C'est trop peu pour donner un taux d'erreur.
+Socface est un index des recensements de 1836 à 1936, lu par une machine et ouvert dans la [base de noms de FranceArchives](https://francearchives.gouv.fr/basedenoms). **Premier essai le 2 janvier 2027**, sur une quinzaine de foyers déjà lus sur l'image. C'est trop peu pour donner un taux d'erreur.
 
 **Ce qui a été constaté**
 
-- 11 foyers sur 14 sortent avec la bonne orthographe du nom, souvent en partie seulement. Un autre a été retrouvé par le prénom, et deux sont restés introuvables, dont un bien lisible sur l'image.
-- La page indiquée était juste dans les 8 cas vérifiés. Le suffixe `-1` ou `-2` désigne la page de gauche ou de droite.
+- La plupart des foyers sortent avec la bonne orthographe du nom, souvent en partie seulement. Quelques-uns sont restés introuvables, même quand l'image est bien lisible.
+- La page indiquée était juste dans tous les cas vérifiés. Le suffixe `-1` ou `-2` désigne la page de gauche ou de droite.
 - Le ménage est complet dans la plupart des notices ouvertes, parfois avec un voisin en trop.
 
 **Chercher**
 
 - Le lieu accepte une commune, un département entier, ou rien.
-- Saisir le début du nom suivi de `*` : dans un essai, 7 personnes retrouvées sur 7, contre 2 avec le nom exact. Le joker `?` au milieu n'a rien donné.
+- Saisir le début du nom suivi de `*` : dans un essai, tout le foyer est sorti, contre une partie seulement avec le nom exact. Le joker `?` au milieu n'a rien donné.
 - Nom introuvable : essayer le prénom, la commune et l'année.
 - Ouvrir un membre du foyer montre les autres, même si leur nom est mal lu.
 - Regarder le nombre total de résultats : il y en a 100 par page.
@@ -99,8 +99,8 @@ Socface est un index des recensements de 1836 à 1936, lu par une machine et ouv
 
 **Pièges**
 
-- Le nom de famille peut changer d'une ligne à l'autre dans un même foyer. En haut de page, le nom de la commune a remplacé celui de deux enfants.
-- La nationalité « française » était fausse dans les deux notices de foyers étrangers vérifiées. Ne pas s'y fier.
+- Le nom de famille peut changer d'une ligne à l'autre dans un même foyer. En haut de page, le nom de la commune peut remplacer celui d'une personne.
+- La nationalité indiquée peut être fausse. Ne pas s'y fier.
 - Les prénoms et les lieux de naissance sont souvent déformés. Les années de naissance comparées étaient justes.
 - À Paris, l'« âge » d'une notice semblait être l'année de naissance à deux chiffres. Pas vérifié sur l'image.
 
@@ -157,11 +157,11 @@ L'agent vous demande avant de télécharger, et garde les fichiers hors du dép�
 
 | Source | Quand y penser | À savoir |
 |---|---|---|
-| [Dossiers de naturalisation](https://www.rfgenealogie.com/dossiers/naturalisation-la-recherche-du-dossier-de-a-a-z), Archives nationales | Ancêtre immigré | Trouver le décret, puis le numéro du dossier, puis la cote. Dossiers communicables après 50 ans |
+| [Dossiers de naturalisation](https://www.rfgenealogie.com/dossiers/naturalisation-la-recherche-du-dossier-de-a-a-z), Archives nationales | Ancêtre immigré | Trouver le décret, puis le numéro du dossier, puis la cote. Dossiers communicables en général 50 ans après leur clôture, d'après une [fiche des archives de l'Isère](https://archives.isere.fr/sites/isere-archives-fr/files/inline-files/fiche_naturalisation_2.pdf) |
 | [Léonore](https://www.culture.gouv.fr/rechercher-une-publication-du-ministere-de-la-culture/bases-de-donnees/leonore-l-index-des-titulaires-de-l-ordre-de-la-legion-d-honneur) | Ancêtre décoré de la Légion d'honneur, mort avant 1977 | Des dossiers ont été perdus : une absence ne prouve rien |
 | [Prisonniers de 1914-1918](https://grandeguerre.icrc.org), Croix-Rouge | Soldat capturé ou porté disparu | Une fiche d'index peut renvoyer à d'autres documents |
 | [Arolsen Archives](https://arolsen-archives.org/en/search-explore) | Déporté ou travailleur forcé | Une partie seulement du fonds est en ligne ; une demande écrite va plus loin. Sujet délicat : l'agent demande avant d'écrire |
-| [Archives nationales d'outre-mer](https://www.culture.gouv.fr/rechercher-une-publication-du-ministere-de-la-culture/repertoire-des-informations-publiques/Archives/archives-nationales-d-outre-mer-anom) | Algérie, autres colonies, bagne | Pour l'Algérie, recherche par nom de 1830 à 1904 seulement. Pannes signalées en novembre 2026 |
+| [Archives nationales d'outre-mer](https://www.culture.gouv.fr/rechercher-une-publication-du-ministere-de-la-culture/repertoire-des-informations-publiques/Archives/archives-nationales-d-outre-mer-anom) | Algérie, autres colonies, bagne | Pour l'état civil « européen » d'Algérie, recherche par nom de 1830 à 1904 seulement, d'après [Geneawiki](https://fr.geneawiki.com/wiki/ANOM_-_Alg%C3%A9rie) |
 | [GeneaBank](https://fr.geneawiki.com/wiki/GeneaBank) et cercles locaux | Registre difficile à lire ou sans index | Relevés de bénévoles, à vérifier sur l'acte. L'accès complet passe par une association, avec un système de points |
 | [Open Archives](https://www.openarchieven.nl/?lang=en) | Ancêtres néerlandais ou belges | Index fourni par des services d'archives et des associations. **A refusé une requête automatique hors navigateur** |
 
